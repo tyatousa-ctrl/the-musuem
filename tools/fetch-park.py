@@ -51,6 +51,8 @@ GBFS = 'https://gbfs.citibikenyc.com/gbfs/en/station_information.json'
 TILES = 'https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'
 TILE_Z = 15
 
+FIFTH_NAMES = ('Fifth Avenue', '5th Avenue')
+EDGE_NAMES = (*FIFTH_NAMES, 'Central Park West', 'Central Park South', 'Central Park North', 'West 59th Street', 'West 110th Street', 'Cathedral Parkway', 'Frederick Douglass Circle', 'Duke Ellington Circle')
 AVENUE_X = 69.0      # existing Fifth Avenue centreline in game x
 AVENUE_Y = -2.4      # existing avenue level
 HEIGHT_RES = 4.0     # metres per height sample
@@ -397,8 +399,8 @@ def main():
   way["building"]({bb});
   relation["building"]({bb});
   node["natural"="tree"]({bb});
-  way["name"~"Metropolitan Museum of Art"];
-  relation["name"~"Metropolitan Museum of Art"];
+  way["name"~"Metropolitan Museum of Art"]({bb});
+  relation["name"~"Metropolitan Museum of Art"]({bb});
 );
 out geom;
 """
@@ -413,9 +415,13 @@ out geom;
     met_rings = [r for el in met for r in polygons(el, fr)]
     if not met_rings:
         raise RuntimeError('Met footprint not found in OSM')
+    # The main building: the biggest footprint near the middle of the box.
+    met_rings = [r for r in met_rings if np.linalg.norm(r.mean(0)) < 3000] or met_rings
     met_ring = max(met_rings, key=lambda r: abs(poly_area(r)))
+    print(f'Met footprint: {len(met_rings)} candidates, chosen area {abs(poly_area(met_ring)):.0f} m2')
     met_c = met_ring.mean(0)
-    fifth = [way_pts(el, fr) for el in els if el['type'] == 'way' and el.get('tags', {}).get('name') == 'Fifth Avenue' and el.get('tags', {}).get('highway')]
+    fifth = [way_pts(el, fr) for el in els if el['type'] == 'way' and el.get('tags', {}).get('name') in FIFTH_NAMES and el.get('tags', {}).get('highway')]
+    print(f'Fifth Avenue ways: {len(fifth)}')
     fifth_pts = np.vstack([p for p in fifth if len(p)]) if fifth else np.zeros((0, 2))
     near = fifth_pts[np.linalg.norm(fifth_pts - met_c, axis=1) < 900] if len(fifth_pts) else fifth_pts
     if len(near) < 4:
@@ -502,7 +508,7 @@ out geom;
         elif inside and hw in ('footway', 'path', 'cycleway', 'pedestrian', 'track', 'service', 'living_street'):
             out['paths'].append(rec)
         elif not inside and in_box(mid) and hw in ('primary', 'secondary', 'tertiary', 'residential', 'unclassified', 'trunk'):
-            rec['w'] = 18 if name in ('Fifth Avenue', 'Central Park West', 'Central Park South', 'Central Park North') or hw in ('primary', 'secondary') else 11
+            rec['w'] = 18 if name in EDGE_NAMES or hw in ('primary', 'secondary') else 11
             out['streets'].append(rec)
     print('drives by name:', {k: round(v) for k, v in sorted(stats.items())})
 
