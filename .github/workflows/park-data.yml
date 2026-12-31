@@ -1,0 +1,39 @@
+# Builds Central Park data from OpenStreetMap, terrain tiles and the Citi Bike
+# feed (tools/fetch-park.py) and commits it. Runs when the script changes, or by hand.
+name: Park data
+
+on:
+  push:
+    branches: ['park/**']
+    paths: ['tools/fetch-park.py', '.github/workflows/park-data.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: park-data-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build park data
+        run: |
+          pip install --quiet numpy pillow
+          python tools/fetch-park.py --force | tee /tmp/park.log
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          mkdir -p docs/park
+          cp /tmp/park.log docs/park/build-log.txt
+          git add client/public/assets/park shared/src/park docs/CREDITS.md docs/park/build-log.txt
+          git commit -m "Central Park data from OpenStreetMap ($(git rev-parse --short HEAD)) [skip ci]" || exit 0
+          git push origin "HEAD:$GITHUB_REF_NAME"
