@@ -45,7 +45,7 @@ jobs:
         run: npx -w tools playwright install --with-deps chromium
 
       - name: Typecheck, lint, test
-        run: npm run typecheck && npm run lint && npm test
+        run: npm run build -w shared && npm run typecheck && npm run lint && npm test
 
       - name: Capture after
         run: |
