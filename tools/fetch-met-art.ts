@@ -34,17 +34,19 @@ const PLAN: [string, string, string, number][] = [
 ];
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+const HEADERS = { 'User-Agent': 'the-museum-build/1.0 (github.com/tyatousa-ctrl/the-musuem; game art, public-domain works only)', Accept: 'application/json' };
 let last = 0;
 async function get<T>(url: string): Promise<T> {
   // Polite: at most ~8 requests per second.
   const wait = last + 125 - Date.now();
   if (wait > 0) await sleep(wait);
   last = Date.now();
-  for (let attempt = 0; attempt < 4; attempt++) {
-    const res = await fetch(url);
+  for (let attempt = 0; attempt < 6; attempt++) {
+    const res = await fetch(url, { headers: HEADERS });
     if (res.ok) return (await res.json()) as T;
     if (res.status === 404) throw new Error(`404 ${url}`);
-    await sleep(1000 * (attempt + 1));
+    console.warn(`  ${res.status} ${url} (attempt ${attempt + 1})`);
+    await sleep(3000 * (attempt + 1));
   }
   throw new Error(`failed ${url}`);
 }
@@ -63,11 +65,17 @@ const seen = new Set<number>();
 for (const [group, dept, q, want] of PLAN) {
   const id = deptId(dept);
   if (!id) { console.warn(`department not found: ${dept}`); continue; }
-  const search = await get<{ objectIDs: number[] | null }>(`${API}/search?departmentId=${id}&hasImages=true&isHighlight=true&q=${encodeURIComponent(q)}`);
-  let ids = search.objectIDs ?? [];
+  // A search that keeps failing skips this group rather than the whole run.
+  let ids: number[] = [];
+  try {
+    const search = await get<{ objectIDs: number[] | null }>(`${API}/search?departmentId=${id}&hasImages=true&isHighlight=true&q=${encodeURIComponent(q)}`);
+    ids = search.objectIDs ?? [];
+  } catch (e) { console.warn(`highlight search failed for ${group}/${q}: ${e}`); }
   if (ids.length < want) {
-    const more = await get<{ objectIDs: number[] | null }>(`${API}/search?departmentId=${id}&hasImages=true&q=${encodeURIComponent(q)}`);
-    ids = [...ids, ...(more.objectIDs ?? [])];
+    try {
+      const more = await get<{ objectIDs: number[] | null }>(`${API}/search?departmentId=${id}&hasImages=true&q=${encodeURIComponent(q)}`);
+      ids = [...ids, ...(more.objectIDs ?? [])];
+    } catch (e) { console.warn(`search failed for ${group}/${q}: ${e}`); }
   }
   let got = 0;
   for (const oid of ids) {
@@ -99,7 +107,8 @@ for (let a = 0; a * perAtlas < chosen.length; a++) {
   // Fetch bytes in Node (no CORS issues), hand them to the page as data URLs.
   const dataUrls: string[] = [];
   for (const u of urls) {
-    const res = await fetch(u);
+    const res = await fetch(u, { headers: { 'User-Agent': HEADERS['User-Agent'] } });
+    if (!res.ok) { console.warn(`  image ${res.status} ${u}`); }
     const buf = Buffer.from(await res.arrayBuffer());
     dataUrls.push(`data:${res.headers.get('content-type') ?? 'image/jpeg'};base64,${buf.toString('base64')}`);
     await sleep(100);
