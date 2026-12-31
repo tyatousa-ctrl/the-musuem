@@ -78,7 +78,7 @@ export function material(key: MatKey): THREE.Material {
     depthWrite: !spec.transparent,
   });
   // Per-pixel displacement on stone, marble and block (desktop: parallax; Quest: relief shading only).
-  if (spec.tex && hasHeight(spec.tex) && !spec.transparent) applyDisplacement(m, spec.tex, spec.metres!);
+  if (spec.tex && hasHeight(spec.tex) && !spec.transparent) applyDisplacement(m as THREE.MeshBasicMaterial, spec.tex, spec.metres!);
   m.name = key;
   matCache.set(key, m);
   return m;
