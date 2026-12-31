@@ -39,6 +39,8 @@ export const flags = {
   noNormal: params.has('nonormal'),
   /** Use procedural textures instead of photo surfaces. */
   noPhoto: params.has('nophoto'),
+  /** Skip the baked ambient occlusion (and bake it fresh: tools/bake-ao.ts). */
+  noAO: params.has('noao'),
   /** Show the controller button-index readout (milestone 2 menu-button test). */
   buttons: params.has('buttons'),
 };

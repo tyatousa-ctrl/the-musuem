@@ -8,6 +8,7 @@ import { buildWorld, type World } from './world/world';
 import { loadPhotoSurfaces, radialTexture } from './world/textures';
 import { setSurfaceQuality } from './world/surface';
 import { BikeController } from './player/riding';
+import { applyAO, bakeAO } from './world/ao';
 import { BOOKMARKS } from './debug/bookmarks';
 import { PerfHud } from './debug/perf';
 import { DesktopInput, XRInput, emptyActions, type Actions } from './player/input';
@@ -121,6 +122,7 @@ export class Game {
     const parkDraw = this.tier === 'quest' ? 280 : this.tier === 'desktop-high' ? 900 : 650;
     this.world = await buildWorld(museum, (s) => this.overlay.status(s), { parkDrawDistance: parkDraw });
     this.parkFog = new THREE.Fog(0xd5dbe1, parkDraw * 0.35, parkDraw);
+    if (!flags.noAO) await applyAO(this.world);
     // Breaking a painting or an exhibit removes it from the museum's own geometry (and puts it back next round).
     this.breakables.onFixture = (id, broken) => { if (broken) this.world.collapse(id); else this.world.restore(id); };
     this.scene.add(this.world.scene);
@@ -267,6 +269,9 @@ export class Game {
   }
 
   private hands() { return this.player.hands; }
+
+  /** CI only (tools/bake-ao.ts): bake ambient occlusion for the rooms. */
+  bakeAO(onProgress?: (f: number) => void) { return bakeAO(this.world, onProgress); }
 
   private enterDesktop() {
     this.audio.start();

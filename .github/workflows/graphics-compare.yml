@@ -26,8 +26,9 @@ jobs:
       # The branch this change builds on (its "before"). gfx/normal-maps builds on
       # gfx/displacement, which is not merged yet; set back to feat/first-playable after.
       # park/central-park builds on gfx/normal-maps (not merged yet).
-      BASE_REF: gfx/normal-maps
-      SHOTS: park.fifth park.eastdrive park.reservoir park.greatlawn park.bethesda park.aerial bikes.met exterior.steps
+      # gfx/ao builds on park/central-park (not merged yet).
+      BASE_REF: park/central-park
+      SHOTS: greathall.length gfx.wall dino.nave egypt.mastaba sculpture.court grandstair.foot
     steps:
       - uses: actions/checkout@v4
         with:
@@ -64,6 +65,8 @@ jobs:
           npm run build -w shared
           npm run dev -w client -- --port 5173 --strictPort > /tmp/after-vite.log 2>&1 &
           for i in $(seq 60); do curl -sf http://localhost:5173 >/dev/null && break; sleep 2; done
+          # Bake ambient occlusion first (only on branches that have the bake tool).
+          if grep -q '"bake-ao"' tools/package.json; then SCREENS_BASE=http://localhost:5173 npm run bake-ao -w tools; fi
           SCREENS_BASE=http://localhost:5173 npm run screens -- $SHOTS
 
       - name: Capture before
@@ -90,6 +93,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
           git add "$OUT" client/public/assets/textures docs/CREDITS.md
+          git add client/public/assets/bake 2>/dev/null || true
           git commit -m "Before/after screenshots: $CHANGE ($(git rev-parse --short HEAD)) [skip ci]" || exit 0
           git push origin "HEAD:$GITHUB_REF_NAME"
 
