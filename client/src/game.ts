@@ -181,6 +181,7 @@ export class Game {
       setNameFilter: (f) => { this.avatars.hideName = f; },
       visited: this.visited,
       setAtmosphere: (a) => this.setAtmosphere(a),
+      groundAt: (x, z) => this.world.park?.groundAt(x, z) ?? NaN,
     };
 
     // VR entry button; audio starts on the same gesture (brief §10).
@@ -341,7 +342,7 @@ export class Game {
     // Late joiners in a timed mode spectate with a free-fly camera on desktop (brief §12.3).
     const spectating = me?.status === 'spectating';
 
-    this.bikes?.update(dt, a, this.net?.state, this.net?.playerId ?? '', this.player.hands, xr, this.player.headPosition(this.bikeHead));
+    this.bikes?.update(dt, a, this.net?.state, this.net?.playerId ?? '', this.player.hands, xr, this.player.headPosition(this.bikeHead), this.net?.state?.phase === 'countdown');
     if ((this.spectate || spectating) && !xr) this.flyCamera(dt, a);
     else this.player.update(dt, a, this.menu.open);
 

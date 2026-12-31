@@ -85,6 +85,21 @@ export class BikeSystem {
     this.emit('bike', { type: 'docked', bikeId: b.id, pos: [s.x, b.y + 0.5, s.z], playerId: p.id });
   }
 
+  /** A race: put the player on a fresh bike of their own (not from a dock). */
+  giveRaceBike(p: PlayerT, kind: 'classic' | 'ebike', x: number, z: number, yaw: number) {
+    this.leave(p);
+    const id = `race-${p.id}`;
+    let b = this.state.bikes.get(id);
+    if (!b) { b = new BikeT(); b.id = id; this.state.bikes.set(id, b); }
+    b.kind = kind; b.status = 'ridden'; b.rider = p.id; b.dockId = ''; b.slot = -1;
+    b.x = x; b.z = z; b.yaw = yaw; b.y = this.groundY(x, z); b.speed = 0; b.battery = 100; b.unlockBy = ''; b.until = 0;
+  }
+
+  /** After a race: race bikes go away (the docks keep theirs). */
+  removeRaceBikes() {
+    for (const id of [...this.state.bikes.keys()]) if (id.startsWith('race-')) this.state.bikes.delete(id);
+  }
+
   /** A rider left the party: their bike is left parked. */
   dropRider(p: PlayerT) { this.leave(p); }
 

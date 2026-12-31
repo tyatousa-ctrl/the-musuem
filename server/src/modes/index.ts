@@ -6,6 +6,7 @@ import { createFraudMode } from './fraud/index.js';
 import { createHideSeekMode } from './hideSeek/index.js';
 import { createHuntMode } from './hunt/index.js';
 import { createTourMode } from './tour/index.js';
+import { createRaceMode } from './race/index.js';
 import type { ServerMode } from './types.js';
 
 /**
@@ -21,4 +22,5 @@ export const MODE_FACTORIES: Partial<Record<ModeId, () => ServerMode>> = {
   hideSeek: createHideSeekMode,
   fixExhibit: createFixExhibitMode,
   tour: createTourMode,
+  loopRace: createRaceMode,
 };

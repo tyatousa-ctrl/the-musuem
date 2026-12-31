@@ -1,6 +1,7 @@
 import {
   DESTRUCTIBLE_CENTER, drainDaze, groundHeightAt, resolveHit, roomAt, type Hand, type MuseumMap, type Team, type Tunables,
 } from '@museum/shared';
+import { BikeSystem } from './bikes.js';
 import { AgentT, BreakableT, ElevatorT, ObjectT, type PartyState, type PlayerT, PoseT } from '../state/schema.js';
 import type { ModeContext, ServerMode } from '../modes/types.js';
 
@@ -19,6 +20,7 @@ export class Systems {
   readonly teams: TeamSystem;
   readonly agents: AgentSystem;
   readonly elevators: ElevatorSystem;
+  readonly bikes: BikeSystem;
 
   constructor(state: PartyState, map: MuseumMap, tunables: Tunables, ctx: () => ModeContext, mode: () => ServerMode | null) {
     this.objects = new ObjectSystem(state, map, tunables, ctx, mode);
@@ -27,12 +29,14 @@ export class Systems {
     this.teams = new TeamSystem(state);
     this.agents = new AgentSystem(state);
     this.elevators = new ElevatorSystem(state, map, tunables, ctx);
+    this.bikes = new BikeSystem(state, (type, msg) => ctx().broadcast(type, msg));
   }
 
   tick(dtMs: number) {
     this.objects.tick(dtMs);
     this.combat.tick(dtMs);
     this.elevators.tick();
+    this.bikes.tick();
   }
 }
 

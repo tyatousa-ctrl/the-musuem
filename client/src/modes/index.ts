@@ -8,6 +8,7 @@ import { crowdControl } from './crowd';
 import { insuranceFraud } from './fraud';
 import { hideSeek } from './hideSeek';
 import { fixExhibit } from './fixExhibit';
+import { loopRace } from './race';
 
 /** What a client mode can touch (brief §14). */
 export interface ClientModeCtx {
@@ -24,6 +25,8 @@ export interface ClientModeCtx {
   visited: Set<string>;
   /** Light the museum by day or at sunset after closing (reset to day when a mode exits). */
   setAtmosphere: (a: 'day' | 'sunset') => void;
+  /** Outdoor ground height (Central Park), NaN where the museum's floors apply. */
+  groundAt?: (x: number, z: number) => number;
 }
 
 export interface ClientMode {
@@ -79,7 +82,7 @@ const tour: ClientMode = {
     const seen = GALLERIES.filter((r) => ctx.visited.has(r.id)).length;
     return [
       'Free Roam',
-      room && !room.open ? `You're in: ${room.name}` : 'Outside on Fifth Avenue',
+      room && !room.open ? `You're in: ${room.name}` : room ? 'Outside on Fifth Avenue' : 'In Central Park · grab a Citi Bike at a dock',
       seen === GALLERIES.length ? `You've visited every room! (${seen})` : `${seen} of ${GALLERIES.length} rooms visited · M for the map`,
     ];
   },
@@ -156,7 +159,7 @@ const artifactHunt: ClientMode = {
 };
 
 /** Client mode registry; one line per mode. */
-export const CLIENT_MODES: Partial<Record<ModeId, ClientMode>> = { ctr, artifactHunt, crowdControl, insuranceFraud, hideSeek, fixExhibit, tour };
+export const CLIENT_MODES: Partial<Record<ModeId, ClientMode>> = { ctr, artifactHunt, crowdControl, insuranceFraud, hideSeek, fixExhibit, tour, loopRace };
 
 export function lobbyHud(ctx: ClientModeCtx): string[] {
   const s = ctx.net.state;

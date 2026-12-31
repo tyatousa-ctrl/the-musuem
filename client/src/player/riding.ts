@@ -58,6 +58,8 @@ export class BikeController {
   private hintCooldown = 0;
   private time = 0;
   private offline: [string, BikeState][] | null = null;
+  /** Race countdown: brakes on, no pedalling. */
+  private frozen = false;
 
   constructor(private player: Player, private env: BikeEnv) {
     this.group.name = 'bikes';
@@ -84,8 +86,9 @@ export class BikeController {
   private hint(t: string) { if (this.hintCooldown <= 0) { this.env.hint(t); this.hintCooldown = 4; } }
 
   /** Call before Player.update each frame. */
-  update(dt: number, a: Actions, state: { bikes?: { forEach(fn: (b: BikeState, id: string) => void): void } } | undefined, myId: string, hands: Record<Hand, TrackedHand>, xr: boolean, head: THREE.Vector3) {
+  update(dt: number, a: Actions, state: { bikes?: { forEach(fn: (b: BikeState, id: string) => void): void } } | undefined, myId: string, hands: Record<Hand, TrackedHand>, xr: boolean, head: THREE.Vector3, frozen = false) {
     this.time += dt;
+    this.frozen = frozen;
     this.hintCooldown -= dt;
     this.myId = myId;
     const bikes: [string, BikeState][] = [];
@@ -266,6 +269,7 @@ export class BikeController {
       if (a.useRight) effort = 1;
       if (a.useLeft) brake = 1;
     } else if (effort > 0) effort = a.sprint ? 1 : 0.75;
+    if (this.frozen) { effort = 0; brake = 1; }
     r.steer += (steerTarget - r.steer) * Math.min(1, dt * 8);
 
     // Hills: rise over the next metre.
