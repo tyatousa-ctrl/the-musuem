@@ -3,7 +3,7 @@
 # branch (what is live) and this branch. It captures the same camera bookmarks
 # from both, and commits them to docs/screens/compare/<change>/{before,after}/.
 # The base copy gets this branch's bookmarks.ts so new close-up cameras exist in
-# both; bookmarks are debug-only and do not affect rendering.
+# both, and the same capture script; neither affects rendering.
 name: Graphics before/after
 
 on:
@@ -40,6 +40,7 @@ jobs:
         run: |
           git worktree add ../before "origin/$BASE_REF"
           cp client/src/debug/bookmarks.ts ../before/client/src/debug/bookmarks.ts
+          cp tools/capture-screens.ts ../before/tools/capture-screens.ts
           cd ../before && npm ci
       - name: Install Chromium
         run: npx -w tools playwright install --with-deps chromium

@@ -18,12 +18,13 @@ const browser = await chromium.launch({
   executablePath: process.env.CHROMIUM_PATH || undefined,
   args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'],
 });
-const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
-page.on('pageerror', (e) => console.error('[page]', e.message));
 const report: string[] = [];
 for (const b of BOOKMARKS) {
   if (only.length && !only.includes(b.id)) continue;
-  await page.goto(`${base}/?offline&clean&perf&quality=${quality}&cam=${b.id}`);
+  // A fresh page per bookmark: a previous page still busy software-rendering can stall navigation.
+  const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
+  page.on('pageerror', (e) => console.error('[page]', e.message));
+  await page.goto(`${base}/?offline&clean&perf&quality=${quality}&cam=${b.id}`, { timeout: 180_000 });
   await page.waitForFunction(() => window.__museum?.ready === true, undefined, { timeout: 120_000 });
   await page.waitForTimeout(700);
   await page.evaluate(() => { const p = document.getElementById('perf'); if (p) p.style.display = 'none'; });
@@ -39,6 +40,7 @@ for (const b of BOOKMARKS) {
   const over = r.calls > 150 || r.tris > 350_000 ? '  OVER BUDGET' : '';
   console.log(`${b.id.padEnd(20)} draws ${String(r.calls).padStart(4)}  tris ${(r.tris / 1000).toFixed(0).padStart(4)}k  rooms ${r.rooms}${over}`);
   report.push(`${b.id}\t${r.calls}\t${r.tris}\t${r.rooms}`);
+  await page.close();
 }
 writeFileSync(`${out}perf.tsv`, 'bookmark\tdraws\ttris\trooms\n' + report.join('\n') + '\n');
 await browser.close();
