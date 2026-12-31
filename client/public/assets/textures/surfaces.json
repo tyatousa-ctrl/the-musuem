@@ -1,0 +1,125 @@
+{
+  "stamp": "f77205c2554b1b51",
+  "materials": {
+    "limestone": {
+      "col": "textures/limestone_col.jpg",
+      "nor": "textures/limestone_nor.jpg",
+      "metres": 2.4,
+      "source": {
+        "id": "beige_wall_001",
+        "name": "Beige Wall 001",
+        "authors": "Dimitrios Savva, Rico Cilliers",
+        "url": "https://polyhaven.com/a/beige_wall_001"
+      },
+      "hgt": "textures/limestone_hgt.png",
+      "depth": 0.03
+    },
+    "marble": {
+      "col": "textures/marble_col.jpg",
+      "nor": "textures/marble_nor.jpg",
+      "metres": 2.4,
+      "source": {
+        "id": "marble_01",
+        "name": "Marble 01",
+        "authors": "Rob Tuytel",
+        "url": "https://polyhaven.com/a/marble_01"
+      },
+      "hgt": "textures/marble_hgt.png",
+      "depth": 0.008
+    },
+    "block": {
+      "col": "textures/block_col.jpg",
+      "nor": "textures/block_nor.jpg",
+      "metres": 2,
+      "source": {
+        "id": "painted_concrete_02",
+        "name": "Painted Concrete 02",
+        "authors": "Rob Tuytel",
+        "url": "https://polyhaven.com/a/painted_concrete_02"
+      },
+      "hgt": "textures/block_hgt.png",
+      "depth": 0.014
+    },
+    "sandstone": {
+      "col": "textures/sandstone_col.jpg",
+      "nor": "textures/sandstone_nor.jpg",
+      "metres": 3.0,
+      "source": {
+        "id": "large_sandstone_blocks",
+        "name": "Large Sandstone Blocks",
+        "authors": "Rob Tuytel",
+        "url": "https://polyhaven.com/a/large_sandstone_blocks"
+      },
+      "hgt": "textures/sandstone_hgt.png",
+      "depth": 0.035
+    },
+    "parquet": {
+      "col": "textures/parquet_col.jpg",
+      "nor": "textures/parquet_nor.jpg",
+      "metres": 3.4,
+      "source": {
+        "id": "herringbone_parquet",
+        "name": "Herringbone Parquet",
+        "authors": "Jenelle van Heerden, Sergej Majboroda",
+        "url": "https://polyhaven.com/a/herringbone_parquet"
+      }
+    },
+    "wood": {
+      "col": "textures/wood_col.jpg",
+      "nor": "textures/wood_nor.jpg",
+      "metres": 1.5,
+      "source": {
+        "id": "wood_table_001",
+        "name": "Wood Table 001",
+        "authors": "Dimitrios Savva, Rico Cilliers",
+        "url": "https://polyhaven.com/a/wood_table_001"
+      }
+    },
+    "plaster": {
+      "col": "textures/plaster_col.jpg",
+      "nor": "textures/plaster_nor.jpg",
+      "metres": 2.0,
+      "source": {
+        "id": "plastered_wall",
+        "name": "Plastered Wall",
+        "authors": "Amal Kumar",
+        "url": "https://polyhaven.com/a/plastered_wall"
+      }
+    },
+    "concrete": {
+      "col": "textures/concrete_col.jpg",
+      "nor": "textures/concrete_nor.jpg",
+      "metres": 2.71,
+      "source": {
+        "id": "concrete_wall_008",
+        "name": "Concrete Wall 008",
+        "authors": "Dario Barresi, Charlotte Baglioni",
+        "url": "https://polyhaven.com/a/concrete_wall_008"
+      },
+      "hgt": "textures/concrete_hgt.png",
+      "depth": 0.006
+    },
+    "terrazzo": {
+      "col": "textures/terrazzo_col.jpg",
+      "nor": "textures/terrazzo_nor.jpg",
+      "metres": 2.0,
+      "source": {
+        "id": "terrazzo_tiles",
+        "name": "Terrazzo Tiles",
+        "authors": "Amal Kumar",
+        "url": "https://polyhaven.com/a/terrazzo_tiles"
+      }
+    },
+    "asphalt": {
+      "col": "textures/asphalt_col.jpg",
+      "nor": "textures/asphalt_nor.jpg",
+      "metres": 3.0,
+      "source": {
+        "id": "asphalt_02",
+        "name": "Asphalt 02",
+        "authors": "Rob Tuytel",
+        "url": "https://polyhaven.com/a/asphalt_02"
+      }
+    }
+  }
+}
