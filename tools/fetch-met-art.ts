@@ -52,9 +52,29 @@ async function get<T>(url: string): Promise<T> {
 }
 
 interface MetObject {
-  objectID: number; isPublicDomain: boolean; primaryImage: string; primaryImageSmall: string;
+  objectID: number; isPublicDomain: boolean; primaryImage: string; primaryImageSmall: string; classification?: string; isHighlight?: boolean;
   title: string; artistDisplayName: string; objectDate: string; medium: string; objectURL: string;
   measurements?: { elementName: string; elementMeasurements: { Height?: number; Width?: number } }[] | null;
+}
+
+/** What each group hangs, when choosing from a whole department's list. */
+const CLASS_OK: Record<string, (o: MetObject) => boolean> = {
+  european: (o) => o.classification === 'Paintings' && !/portrait/i.test(o.title),
+  portrait: (o) => o.classification === 'Paintings' && /portrait|self-portrait|madame|lady|gentleman|man |woman/i.test(o.title),
+  egypt: (o) => /relief|papyri|papyrus|stelae|stela|paintings/i.test(o.classification ?? '') || /relief|papyrus|stela/i.test(o.title),
+  cultures: (o) => !!o.primaryImageSmall,
+};
+const deptCache = new Map<number, number[]>();
+async function departmentObjects(id: number): Promise<number[]> {
+  let ids = deptCache.get(id);
+  if (!ids) { ids = (await get<{ objectIDs: number[] | null }>(`${API}/objects?departmentIds=${id}`)).objectIDs ?? []; deptCache.set(id, ids); }
+  return ids;
+}
+function shuffled<T>(a: T[], seed: number): T[] {
+  const out = a.slice();
+  let s = seed >>> 0 || 1;
+  for (let i = out.length - 1; i > 0; i--) { s = (s * 1664525 + 1013904223) >>> 0; const j = s % (i + 1); [out[i], out[j]] = [out[j], out[i]]; }
+  return out;
 }
 
 const departments = await get<{ departments: { departmentId: number; displayName: string }[] }>(`${API}/departments`);
@@ -77,14 +97,25 @@ for (const [group, dept, q, want] of PLAN) {
       ids = [...ids, ...(more.objectIDs ?? [])];
     } catch (e) { console.warn(`search failed for ${group}/${q}: ${e}`); }
   }
+  // The search endpoint has been retired (410 Gone). Fall back to the department's
+  // object list, shuffled deterministically, and filter each object below.
+  const filterByClass = ids.length === 0;
+  if (filterByClass) {
+    const all = await departmentObjects(id);
+    ids = shuffled(all, group.length * 7919 + q.length);
+    console.log(`  ${dept}: ${all.length} objects listed; sampling for ${group}/${q}`);
+  }
   let got = 0;
+  let tries = 0;
   for (const oid of ids) {
     if (got >= want) break;
+    if (filterByClass && ++tries > 450) { console.warn(`  ${group}/${q}: stopped after ${tries - 1} lookups with ${got} works`); break; }
     if (seen.has(oid)) continue;
     seen.add(oid);
     try {
       const o = await get<MetObject>(`${API}/objects/${oid}`);
       if (!o.isPublicDomain || !(o.primaryImageSmall || o.primaryImage)) continue;
+      if (filterByClass && !CLASS_OK[group](o)) continue;
       const overall = o.measurements?.find((m) => m.elementName === 'Overall')?.elementMeasurements;
       chosen.push({ ...o, group, widthCm: overall?.Width ?? 0, heightCm: overall?.Height ?? 0 });
       got++;
