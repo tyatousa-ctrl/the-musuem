@@ -33,6 +33,8 @@ export const flags = {
   offline: params.has('offline'),
   /** Hide UI chrome for screenshots. */
   clean: params.has('clean'),
+  /** Turn off per-pixel displacement (before/after comparisons). */
+  noDisp: params.has('nodisp'),
   /** Show the controller button-index readout (milestone 2 menu-button test). */
   buttons: params.has('buttons'),
 };

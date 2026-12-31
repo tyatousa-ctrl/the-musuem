@@ -32,4 +32,7 @@ export const BOOKMARKS: Bookmark[] = [
   { id: 'north.pool', pos: [4, 11, -51], yaw: 0, pitch: -38 },
   { id: 'south.court', pos: [-12, 1.65, 51.5], yaw: 180, pitch: 10 },
   { id: 'service.corridor', pos: [24, -4.35, -40], yaw: 180, pitch: 0 },
+  // Graphics close-ups: surface detail at the distances where players notice it.
+  { id: 'gfx.wall', pos: [36, 1.65, -26.2], yaw: 72, pitch: 4 },
+  { id: 'gfx.floor', pos: [25.5, 1.65, 10], yaw: 30, pitch: -38 },
 ];

@@ -121,6 +121,12 @@ const damask: Paint = (g, s, rand) => {
   noise(g, s, rand, 700, 0.05, false);
 };
 
+/** Carved glyph positions, shared by the sandstone colour map and its height map so they line up. */
+function sandstoneGlyphs(s: number): [number, number, number, number][] {
+  const r = seeded(4242);
+  return Array.from({ length: 26 }, () => [r() * s, r() * s, 3 + r() * 6, 6 + r() * 10]);
+}
+
 const sandstone: Paint = (g, s, rand) => {
   g.fillStyle = '#c9a77a';
   g.fillRect(0, 0, s, s);
@@ -131,7 +137,7 @@ const sandstone: Paint = (g, s, rand) => {
   for (let r = 0; r < 3; r++) for (let c = 0; c < 2; c++) g.fillRect(((c + (r % 2) * 0.5) / 2) * s, (r / 3) * s, 2, s / 3);
   // Faint carved glyph bands.
   g.fillStyle = 'rgba(80,50,25,0.22)';
-  for (let i = 0; i < 26; i++) g.fillRect(rand() * s, rand() * s, 3 + rand() * 6, 6 + rand() * 10);
+  for (const [x, y, w, h] of sandstoneGlyphs(s)) g.fillRect(x, y, w, h);
 };
 
 const concreteBlock: Paint = (g, s, rand) => {
@@ -220,6 +226,95 @@ export function texture(key: TexKey): THREE.Texture {
   }
   return t;
 }
+
+// ─── Height maps (displacement) ───────────────────────────────────────────────
+/**
+ * Grey height maps for per-pixel displacement (see displacement.ts). White is
+ * the stone face, black the bottom of a joint. Each one draws its joints at the
+ * same pixel positions as the matching colour map above, so relief and colour
+ * line up. Linear data, not sRGB.
+ */
+export type HeightKey = 'limestone' | 'marble' | 'sandstone' | 'block' | 'concrete';
+
+const grey = (v: number) => { const c = Math.max(0, Math.min(255, Math.round(v))); return `rgb(${c},${c},${c})`; };
+
+/** A V-shaped groove centred on a line: widest and shallowest first, darkest in the middle. */
+function groove(g: CanvasRenderingContext2D, x0: number, y0: number, x1: number, y1: number, width: number, depth: number) {
+  const prev = g.globalCompositeOperation;
+  g.globalCompositeOperation = 'darken'; // grooves only ever cut into the face
+  const steps = Math.max(3, Math.ceil(width));
+  for (let i = steps; i >= 1; i--) {
+    const t = i / steps;
+    g.strokeStyle = grey(255 * (1 - depth * (1 - t) ** 0.7));
+    g.lineWidth = width * t;
+    g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke();
+  }
+  g.globalCompositeOperation = prev;
+}
+
+/** Running-bond courses: joints at the colour map's positions (band y..y+2, x-1..x+1), wrapped so the tile is seamless. */
+function coursedHeight(g: CanvasRenderingContext2D, s: number, rand: () => number, rows: number, cols: number, jointPx: number, jointDepth: number, faceLo: number, faceHi: number) {
+  g.fillStyle = grey(245); g.fillRect(0, 0, s, s);
+  const bw = s / cols, rh = s / rows;
+  for (let r = 0; r < rows; r++) for (let c = -1; c <= cols; c++) {
+    const x = ((c + (r % 2) * 0.5) / cols) * s;
+    g.fillStyle = grey(faceLo + rand() * (faceHi - faceLo)); // slight per-block lippage
+    g.fillRect(x, r * rh, bw, rh);
+  }
+  for (let r = 0; r <= rows; r++) groove(g, 0, r * rh + 1, s, r * rh + 1, jointPx, jointDepth);
+  for (let r = 0; r < rows; r++) for (let c = -1; c <= cols; c++) {
+    const x = ((c + (r % 2) * 0.5) / cols) * s;
+    groove(g, x, r * rh, x, (r + 1) * rh, jointPx, jointDepth);
+  }
+}
+
+/** Chisel and tooling marks: small soft dabs above and below the face. */
+function tooling(g: CanvasRenderingContext2D, s: number, rand: () => number, n: number, amp: number) {
+  for (let i = 0; i < n; i++) {
+    const up = rand() < 0.5;
+    g.fillStyle = up ? `rgba(255,255,255,${rand() * amp})` : `rgba(0,0,0,${rand() * amp})`;
+    const r = 1 + rand() * 3;
+    g.beginPath(); g.arc(rand() * s, rand() * s, r, 0, Math.PI * 2); g.fill();
+  }
+}
+
+const heightPainters: Record<HeightKey, Paint> = {
+  // Ashlar courses (4 rows x 2 blocks per 2.4 m tile): ~3 cm V-joints and tooled faces.
+  limestone: (g, s, rand) => { coursedHeight(g, s, rand, 4, 2, 7, 0.9, 228, 252); tooling(g, s, rand, 2600, 0.07); },
+  // Polished slabs (2 x 2 per tile): a narrow bevelled joint, faint lippage, no tooling.
+  marble: (g, s, rand) => {
+    g.fillStyle = grey(248); g.fillRect(0, 0, s, s);
+    const n = 2;
+    for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { g.fillStyle = grey(238 + rand() * 17); g.fillRect((i * s) / n, (j * s) / n, s / n, s / n); }
+    for (let i = 0; i <= n; i++) { groove(g, (i * s) / n, 0, (i * s) / n, s, 6, 0.85); groove(g, 0, (i * s) / n, s, (i * s) / n, 6, 0.85); }
+  },
+  // Temple blocks (3 rows x 2) with incised glyphs and a rough, weathered face.
+  sandstone: (g, s, rand) => {
+    coursedHeight(g, s, rand, 3, 2, 8, 0.9, 215, 250);
+    tooling(g, s, rand, 4200, 0.12);
+    for (const [x, y, w, h] of sandstoneGlyphs(s)) {
+      g.fillStyle = grey(150); g.fillRect(x - 1, y - 1, w + 2, h + 2);
+      g.fillStyle = grey(95); g.fillRect(x, y, w, h);
+    }
+  },
+  // Painted concrete block (5 rows x 2): recessed mortar joints.
+  block: (g, s, rand) => { coursedHeight(g, s, rand, 5, 2, 5, 0.8, 238, 252); tooling(g, s, rand, 1500, 0.06); },
+  // Cast concrete: pitting only.
+  concrete: (g, s, rand) => { g.fillStyle = grey(240); g.fillRect(0, 0, s, s); tooling(g, s, rand, 3500, 0.12); },
+};
+const heightSizes: Record<HeightKey, number> = { limestone: 512, marble: 512, sandstone: 512, block: 256, concrete: 256 };
+
+const heightCache = new Map<HeightKey, THREE.Texture>();
+export function hasHeight(key: TexKey): key is HeightKey { return key in heightPainters; }
+export function heightTexture(key: HeightKey): THREE.Texture {
+  let t = heightCache.get(key);
+  if (!t) {
+    t = canvasTexture(heightSizes[key], heightPainters[key], key.length * 104729, false);
+    heightCache.set(key, t);
+  }
+  return t;
+}
+export function heightTextureSize(key: HeightKey): number { return heightSizes[key]; }
 
 /** Soft radial gradient used for light shafts, blob shadows and glows. */
 export function radialTexture(inner = 'rgba(255,255,255,1)', outer = 'rgba(255,255,255,0)'): THREE.CanvasTexture {

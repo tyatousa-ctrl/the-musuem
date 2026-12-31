@@ -1,0 +1,86 @@
+# Before/after screenshots for graphics changes.
+# Every push to a gfx/<change> branch builds two copies of the client: the base
+# branch (what is live) and this branch. It captures the same camera bookmarks
+# from both, and commits them to docs/screens/compare/<change>/{before,after}/.
+# The base copy gets this branch's bookmarks.ts so new close-up cameras exist in
+# both; bookmarks are debug-only and do not affect rendering.
+name: Graphics before/after
+
+on:
+  push:
+    branches: ['gfx/**']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gfx-compare-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      BASE_REF: feat/first-playable
+      SHOTS: gfx.wall gfx.floor greathall.length egypt.mastaba north.temple service.corridor
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install (this branch)
+        run: npm ci
+      - name: Install (base branch)
+        run: |
+          git worktree add ../before "origin/$BASE_REF"
+          cp client/src/debug/bookmarks.ts ../before/client/src/debug/bookmarks.ts
+          cd ../before && npm ci
+      - name: Install Chromium
+        run: npx -w tools playwright install --with-deps chromium
+
+      - name: Typecheck, lint, test
+        run: npm run typecheck && npm run lint && npm test
+
+      - name: Capture after
+        run: |
+          npm run build -w shared
+          npm run dev -w client -- --port 5173 --strictPort > /tmp/after-vite.log 2>&1 &
+          for i in $(seq 60); do curl -sf http://localhost:5173 >/dev/null && break; sleep 2; done
+          SCREENS_BASE=http://localhost:5173 npm run screens -- $SHOTS
+
+      - name: Capture before
+        working-directory: ../before
+        run: |
+          npm run build -w shared
+          npm run dev -w client -- --port 5174 --strictPort > /tmp/before-vite.log 2>&1 &
+          for i in $(seq 60); do curl -sf http://localhost:5174 >/dev/null && break; sleep 2; done
+          SCREENS_BASE=http://localhost:5174 npm run screens -- $SHOTS
+
+      - name: Commit screenshots
+        run: |
+          CHANGE="${GITHUB_REF_NAME#gfx/}"
+          OUT="docs/screens/compare/$CHANGE"
+          mkdir -p "$OUT/before" "$OUT/after"
+          for id in $SHOTS; do
+            cp "../before/docs/screens/$id.png" "$OUT/before/$id.png"
+            cp "docs/screens/$id.png" "$OUT/after/$id.png"
+          done
+          cp ../before/docs/screens/perf.tsv "$OUT/before/perf.tsv"
+          cp docs/screens/perf.tsv "$OUT/after/perf.tsv"
+          git checkout -- docs/screens/*.png docs/screens/perf.tsv 2>/dev/null || true
+          git clean -fq docs/screens/*.png || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add "$OUT"
+          git commit -m "Before/after screenshots: $CHANGE ($(git rev-parse --short HEAD)) [skip ci]" || exit 0
+          git push origin "HEAD:$GITHUB_REF_NAME"
+
+      - name: Vite logs on failure
+        if: failure()
+        run: tail -50 /tmp/after-vite.log /tmp/before-vite.log 2>/dev/null || true

@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
-import { texture, type TexKey } from './textures';
+import { hasHeight, texture, type TexKey } from './textures';
+import { applyDisplacement } from './displacement';
 
 /**
  * Static world geometry is collected per material, given world-space UVs,
@@ -76,6 +77,8 @@ export function material(key: MatKey): THREE.Material {
     side: spec.side ?? THREE.FrontSide,
     depthWrite: !spec.transparent,
   });
+  // Per-pixel displacement on stone, marble and block (desktop: parallax; Quest: relief shading only).
+  if (spec.tex && hasHeight(spec.tex) && !spec.transparent) applyDisplacement(m, spec.tex, spec.metres!);
   m.name = key;
   matCache.set(key, m);
   return m;

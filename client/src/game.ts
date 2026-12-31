@@ -6,6 +6,7 @@ import { createRenderer } from './core/renderer';
 import { getIdentity } from './core/identity';
 import { buildWorld, type World } from './world/world';
 import { radialTexture } from './world/textures';
+import { setDisplacementQuality } from './world/displacement';
 import { BOOKMARKS } from './debug/bookmarks';
 import { PerfHud } from './debug/perf';
 import { DesktopInput, XRInput, emptyActions, type Actions } from './player/input';
@@ -110,6 +111,7 @@ export class Game {
 
   async start() {
     this.overlay.status('Building the museum…');
+    setDisplacementQuality(this.tier, flags.noDisp);
     this.world = await buildWorld(museum, (s) => this.overlay.status(s));
     // Breaking a painting or an exhibit removes it from the museum's own geometry (and puts it back next round).
     this.breakables.onFixture = (id, broken) => { if (broken) this.world.collapse(id); else this.world.restore(id); };
