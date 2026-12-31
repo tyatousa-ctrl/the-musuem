@@ -93,6 +93,11 @@ for (const [group, dept, q, want] of PLAN) {
   }
 }
 console.log(`\nselected ${chosen.length} public-domain works`);
+if (chosen.length < 12) {
+  // Keep the procedural placeholders rather than ship a near-empty catalogue.
+  console.error('too few works fetched; leaving the art catalogue unchanged');
+  process.exit(1);
+}
 
 // Download, resize and pack atlases in headless Chromium.
 mkdirSync(OUT, { recursive: true });
