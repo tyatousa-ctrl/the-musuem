@@ -431,6 +431,27 @@ def loop_via_waypoints(drive_ways: list[dict], fr: Frame) -> tuple[np.ndarray, l
             names[(a, b)] = names[(b, a)] = nm
     if not adj:
         return np.zeros((0, 2)), []
+    # Drives that nearly touch without sharing a node (a common mapping gap): join each
+    # dead end to the nearest node of another way within 25 m.
+    way_of: dict[int, int] = {}
+    for wi, w in enumerate(drive_ways):
+        for nid in w.get('nodes') or []:
+            way_of.setdefault(nid, wi)
+    all_ids = list(pos)
+    allP = np.array([pos[i] for i in all_ids])
+    joined = 0
+    for nid in [n for n, nb in adj.items() if len(nb) == 1]:
+        dd = np.linalg.norm(allP - pos[nid], axis=1)
+        for j in np.argsort(dd)[:12]:
+            other = all_ids[int(j)]
+            if other == nid or other in adj[nid] or way_of.get(other) == way_of.get(nid):
+                continue
+            if dd[j] < 25:
+                adj[nid][other] = adj.setdefault(other, {})[nid] = float(dd[j])
+                names[(nid, other)] = names[(other, nid)] = names.get(next(iter(((nid, k) for k in adj[nid] if k != other)), (0, 0)), '')
+                joined += 1
+            break
+    print(f'loop: joined {joined} near-touching drive ends')
     wps = []
     for la, lo, want in LOOP_WAYPOINTS:
         x, z = fr.xz(la, lo)
