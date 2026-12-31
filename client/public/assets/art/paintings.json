@@ -1,0 +1,1886 @@
+{
+ "source": "The Metropolitan Museum of Art Collection API (Open Access, CC0)",
+ "atlases": [
+  "atlas-0.jpg",
+  "atlas-1.jpg",
+  "atlas-2.jpg",
+  "atlas-3.jpg",
+  "atlas-4.jpg",
+  "atlas-5.jpg",
+  "atlas-6.jpg"
+ ],
+ "paintings": [
+  {
+   "id": "met.435873",
+   "title": "Gustave Boyer (born 1840) in a Straw Hat",
+   "artist": "Paul Cézanne",
+   "date": "1870–71",
+   "medium": "Oil on paper, laid down on canvas",
+   "widthCm": 38.7,
+   "heightCm": 54.9,
+   "atlas": 0,
+   "rect": [
+    0.038818359375,
+    0.75390625,
+    0.17236328125,
+    0.2421875
+   ],
+   "objectUrl": "https://www.metmuseum.org/art/collection/search/435873",
+   "group": "european"
+  },
+  {
+   "id": "met.436418",
+   "title": "Jerusalem from the Mount of Olives",
+   "artist": "Charles-Théodore Frère",
+   "date": "by 1880",
+   "medium": "Oil on canvas",
+   "widthCm": 110.5,
+   "heightCm": 74.9,
+   "atlas": 0,
+   "rect": [
+    0.25390625,
+    0.79248046875,
+    0.2421875,
+    0.1650390625
+   ],
+   "objectUrl": "https://www.metmuseum.org/art/collection/search/436418",
+   "group": "european"
+  },
+  {
+   "id": "met.659875",
+   "title": "The Execution of Saint John the Baptist",
+   "artist": "Ubaldo Gandolfi",
+   "date": "ca. 1770",
+   "medium": "Oil on canvas",
+   "widthCm": 43.180088,
+   "heightCm": 61.912624,
+   "atlas": 0,
+   "rect": [
+    0.540771484375,
+    0.75390625,
+    0.16845703125,
+    0.2421875
+   ],
+   "objectUrl": "https://www.metmuseum.org/art/collection/search/659875",
+   "group": "european"
+  },
+  {
+   "id": "met.435831",
+   "title": "The Birth of Venus",
+   "artist": "Alexandre Cabanel",
+   "date": "1875",
+   "medium": "Oil on canvas",
+   "widthCm": 182.6,
+   "heightCm": 106,
+   "atlas": 0,
+   "rect": [
+    0.75390625,
+    0.80322265625,
+    0.2421875,
+    0.1435546875
+   ],
+   "objectUrl": "https://www.metmuseum.org/art/collection/search/435831",
+   "group": "european"
+  },
+  {
+   "id": "met.437302",
+   "title": "Barges at Pontoise",
+   "artist": "Camille Pissarro",
+   "date": "1876",
+   "medium": "Oil on canvas",
+   "widthCm": 54.9,
+   "heightCm": 46,
+   "atlas": 0,
+   "rect": [
+    0.00390625,
+    0.5244140625,
+    0.2421875,
+    0.201171875
+   ],
+   "objectUrl": "https://www.metmuseum.org/art/collection/search/437302",
+   "group": "european"
+  },
+  {
+   "id": "met.436118",
+   "title": "The Forge",
+   "artist": "Léonard Defrance",
+   "date": "",
+   "medium": "Oil on wood",
+   "widthCm": 41.9,
+   "heightCm": 32.1,
+   "atlas": 0,
+   "rect": [
+    0.25390625,
+    0.531494140625,
+    0.2421875,
+    0.18701171875
+   ],
+   "objectUrl": "https://www.metmuseum.org/art/collection/search/436118",
+   "group": "european"
+  },
+  {
+   "id": "met.436023",
+   "title": "The Source of the Loue",
+   "artist": "Gustave Courbet",
+   "date": "1864",
+   "medium": "Oil on canvas",
+   "widthCm": 142.2,
+   "heightCm": 99.7,
+   "atlas": 0,
+   "rect": [
+    0.50390625,
+    0.5400390625,
+    0.2421875,
+    0.169921875
+   ],
+   "objectUrl": "https://www.metmuseum.org/art/collection/search/436023",
+   "group": "european"
+  },
+  {
+   "id": "met.437161",
+   "title": "The Bell Inn",
+   "artist": "George Morland",
+   "date": "late 1780s",
+   "medium": "Oil on canvas",
+   "widthCm": 66.7,
+   "heightCm": 52.1,
+   "atlas": 0,
+   "rect": [
+    0.75390625,
+    0.530517578125,
+    0.2421875,
+    0.18896484375
+   ],
+   "objectUrl": "https://www.metmuseum.org/art/collection/search/437161",
+   "group": "european"
+  },
+  {
+   "id": "met.436271",
+   "title": "The Crucifixion with Donors and Saints Peter and Margaret of Antioch",
+   "artist": "Cornelis Engebrechtsz",
+   "date": "ca. 1525–30",
+   "medium": "Oil on wood",
+   "widthCm": 89.5,
+   "heightCm": 61.6,
+   "atlas": 0,
+   "rect": [
+    0.00390625,
+    0.28271484375,
+    0.2421875,
+    0.1845703125
+   ],
+   "objectUrl": "https://www.metmuseum.org/art/collection/search/436271",
+   "group": "european"
+  },
+  {
+   "id": "met.437159",
+   "title": "Young Woman Knitting",
+   "artist": "Berthe Morisot",
+   "date": "ca. 1883",
+   "medium": "Oil on canvas",
+   "widthCm": 60,
+   "heightCm": 50.2,
+   "atlas": 0,
+   "rect": [
+    0.25390625,
+    0.273681640625,
+    0.2421875,
+    0.20263671875
+   ],
+   "objectUrl": "https://www.metmuseum.org/art/collection/search/437159",
+   "group": "european"
+  },
+  {
+   "id": "met.435963",
+   "title": "Bacchante by the Sea",
+   "artist": "Camille Corot",
+   "date": "1865",
+   "medium": "Oil on wood",
+   "widthCm": 59.4,
+   "heightCm": 38.7,
+   "atlas": 0,
+   "rect": [
+    0.50390625,
+    0.289306640625,
+    0.2421875,
+    0.17138671875
+   ],
+   "objectUrl": "https://www.metmuseum.org/art/collection/search/435963",
+   "group": "european"
+  },
+  {
+   "id": "met.441373",
+   "title": "Girl in a Courtyard, Algiers (formerly Courtyard in Tangier)",
+   "artist": "Philippe Pavy",
+   "date": "1886",
+   "medium": "Oil on wood",
+   "widthCm": 28.575058,
+   "heightCm": 45.720093,
+   "atlas": 0,
+   "rect": [
+    0.79638671875,
+    0.25390625,
+    0.1572265625,
+    0.2421875
+   ],
+   "objectUrl": "https://www.metmuseum.org/art/collection/search/441373",
+   "group": "european"
+  },
+  {
+   "id": "met.438028",
+   "title": "The Crucifixion",
+   "artist": "Paolo Uccello (Paolo di Dono)",
+   "date": "probably mid-1450s",
+   "medium": "Tempera on wood, gold ground",
+   "widthCm": 27.9,
+   "heightCm": 45.7,
+   "atlas": 0,
+   "rect": [
+    0.00390625,
+    0.024658203125,
+    0.2421875,
+    0.20068359375
+   ],
+   "objectUrl": "https://www.metmuseum.org/art/collection/search/438028",
+   "group": "european"
+  },
+  {
+   "id": "met.436637",
+   "title": "Still Life: A Banqueting Scene",
+   "artist": "Jan Davidsz de Heem",
+   "date": "ca. 1640–41",
+   "medium": "Oil on canvas",
+   "widthCm": 185.4,
+   "heightCm": 135.3,
+   "atlas": 0,
+   "rect": [
+    0.25390625,
+    0.0361328125,
+    0.2421875,
+    0.177734375
+   ],
+   "objectUrl": "https://www.metmuseum.org/art/collection/search/436637",
+   "group": "european"
+  },
+  {
+   "id": "met.441378",
+   "title": "Arab Warrior",
+   "artist": "Horace Vernet",
+   "date": "ca. 1817–22",
+   "medium": "Oil on canvas",
+   "widthCm": 22.225044,
+   "heightCm": 31.750063,
+   "atlas": 0,
+   "rect": [
+    0.533447265625,
+    0.00390625,
+    0.18310546875,
+    0.2421875
+   ],
+   "objectUrl": "https://www.metmuseum.org/art/collection/search/441378",
+   "group": "european"
+  },
+  {
+   "id": "met.435714",
+   "title": "Curiosity",
+   "artist": "Gerard ter Borch the Younger",
+   "date": "ca. 1660–62",
+   "medium": "Oil on canvas",
+   "widthCm": 62.2,
+   "heightCm": 76.2,
+   "atlas": 0,
+   "rect": [
+    0.776611328125,
+    0.00390625,
+    0.19677734375,
+    0.2421875
+   ],
+   "objectUrl": "https://www.metmuseum.org/art/collection/search/435714",
+   "group": "european"
+  },
+  {
+   "id": "met.435871",
+   "title": "Gardanne",
+   "artist": "Paul Cézanne",
+   "date": "1885–86",
+   "medium": "Oil on canvas",
+   "widthCm": 64.1,
+   "heightCm": 80,
+   "atlas": 1,
+   "rect": [
+    0.02880859375,
+    0.75390625,
+    0.1923828125,
+    0.2421875
+   ],
+   "objectUrl": "https://www.metmuseum.org/art/collection/search/435871",
+   "group": "european"
+  },
+  {
+   "id": "met.436311",
+   "title": "Madonna and Child",
+   "artist": "Vincenzo Foppa",
+   "date": "ca. 1480",
+   "medium": "Tempera, oil, and gold on wood",
+   "widthCm": 32.1,
+   "heightCm": 43.8,
+   "atlas": 1,
+   "rect": [
+    0.285888671875,
+    0.75390625,
+    0.17822265625,
+    0.2421875
+   ],
+   "objectUrl": "https://www.metmuseum.org/art/collection/search/436311",
+   "group": "european"
+  },
+  {
+   "id": "met.435875",
+   "title": "Madame Cézanne (Hortense Fiquet, 1850–1922) in the Conservatory",
+   "artist": "Paul Cézanne",
+   "date": "1891",
+   "medium": "Oil on canvas",
+   "widthCm": 73,
+   "heightCm": 92.1,
+   "atlas": 1,
+   "rect": [
+    0.528564453125,
+    0.75390625,
+    0.19287109375,
+    0.2421875
+   ],
+   "objectUrl": "https://www.metmuseum.org/art/collection/search/435875",
+   "group": "european"
+  },
+  {
+   "id": "met.435947",
+   "title": "Jean d'Albon de Saint-André (1472–1549)",
+   "artist": "Corneille de Lyon",
+   "date": "",
+   "medium": "Oil on wood",
+   "widthCm": 14.6,
+   "heightCm": 17.5,
+   "atlas": 1,
+   "rect": [
+    0.771728515625,
+    0.75390625,
+    0.20654296875,
+    0.2421875
+   ],
+   "objectUrl": "https://www.metmuseum.org/art/collection/search/435947",
+   "group": "european"
+  },
+  {
+   "id": "met.436677",
+   "title": "Paying the Hostess",
+   "artist": "Pieter de Hooch",
+   "date": "ca. 1670",
+   "medium": "Oil on canvas",
+   "widthCm": 111.1,
+   "heightCm": 94.6,
+   "atlas": 1,
+   "rect": [
+    0.00390625,
+    0.521728515625,
+    0.2421875,
+    0.20654296875
+   ],
+   "objectUrl": "https://www.metmuseum.org/art/collection/search/436677",
+   "group": "european"
+  },
+  {
+   "id": "met.435817",
+   "title": "The Crucifixion with the Virgin and Saint John",
+   "artist": "Hendrick ter Brugghen",
+   "date": "ca. 1624–25",
+   "medium": "Oil on canvas",
+   "widthCm": 102.2,
+   "heightCm": 154.9,
+   "atlas": 1,
+   "rect": [
+    0.294189453125,
+    0.50390625,
+    0.16162109375,
+    0.2421875
+   ],
+   "objectUrl": "https://www.metmuseum.org/art/collection/search/435817",
+   "group": "european"
+  },
+  {
+   "id": "met.437414",
+   "title": "Pilate Washing His Hands",
+   "artist": "Rembrandt",
+   "date": "probably 1660s",
+   "medium": "Oil on canvas",
+   "widthCm": 167,
+   "heightCm": 130.2,
+   "atlas": 1,
+   "rect": [
+    0.50390625,
+    0.530517578125,
+    0.2421875,
+    0.18896484375
+   ],
+   "objectUrl": "https://www.metmuseum.org/art/collection/search/437414",
+   "group": "european"
+  },
+  {
+   "id": "met.437172",
+   "title": "The Crucifixion",
+   "artist": "Bartolomé Estebán Murillo",
+   "date": "ca. 1675",
+   "medium": "Oil on canvas",
+   "widthCm": 33,
+   "heightCm": 50.8,
+   "atlas": 1,
+   "rect": [
+    0.796142578125,
+    0.50390625,
+    0.15771484375,
+    0.2421875
+   ],
+   "objectUrl": "https://www.metmuseum.org/art/collection/search/437172",
+   "group": "european"
+  },
+  {
+   "id": "met.437083",
+   "title": "The Marriage of the Virgin",
+   "artist": "Michelino da Besozzo (Michelino de Mulinari)",
+   "date": "ca. 1430",
+   "medium": "Tempera and gold on wood",
+   "widthCm": 47.6,
+   "heightCm": 65.1,
+   "atlas": 1,
+   "rect": [
+    0.035888671875,
+    0.25390625,
+    0.17822265625,
+    0.2421875
+   ],
+   "objectUrl": "https://www.metmuseum.org/art/collection/search/437083",
+   "group": "european"
+  },
+  {
+   "id": "met.437394",
+   "title": "Aristotle with a Bust of Homer",
+   "artist": "Rembrandt (Rembrandt van Rijn)",
+   "date": "1653",
+   "medium": "Oil on canvas",
+   "widthCm": 136.5,
+   "heightCm": 143.5,
+   "atlas": 1,
+   "rect": [
+    0.260009765625,
+    0.25390625,
+    0.22998046875,
+    0.2421875
+   ],
+   "objectUrl": "https://www.metmuseum.org/art/collection/search/437394",
+   "group": "european"
+  },
+  {
+   "id": "met.436563",
+   "title": "Saint Peter and Simon Magus",
+   "artist": "Benozzo Gozzoli (Benozzo di Lese di Sandro)",
+   "date": "",
+   "medium": "Tempera on wood",
+   "widthCm": 45.7,
+   "heightCm": 40,
+   "atlas": 1,
+   "rect": [
+    0.50390625,
+    0.2685546875,
+    0.2421875,
+    0.212890625
+   ],
+   "objectUrl": "https://www.metmuseum.org/art/collection/search/436563",
+   "group": "european"
+  },
+  {
+   "id": "met.436041",
+   "title": "Samson and Delilah",
+   "artist": "Lucas Cranach the Elder",
+   "date": "ca. 1528–30",
+   "medium": "Oil on beech",
+   "widthCm": 37.8,
+   "heightCm": 57.2,
+   "atlas": 1,
+   "rect": [
+    0.79541015625,
+    0.25390625,
+    0.1591796875,
+    0.2421875
+   ],
+   "objectUrl": "https://www.metmuseum.org/art/collection/search/436041",
+   "group": "european"
+  },
+  {
+   "id": "met.437343",
+   "title": "The Allegory of the Sorbonne",
+   "artist": "Pierre Puvis de Chavannes",
+   "date": "1889",
+   "medium": "Oil on canvas",
+   "widthCm": 457.8,
+   "heightCm": 82.9,
+   "atlas": 1,
+   "rect": [
+    0.00390625,
+    0.103759765625,
+    0.2421875,
+    0.04248046875
+   ],
+   "objectUrl": "https://www.metmuseum.org/art/collection/search/437343",
+   "group": "european"
+  },
+  {
+   "id": "met.441768",
+   "title": "A Section of the Via Sacra, Rome (The Church of Saints Cosmas and Damian)",
+   "artist": "Christoffer Wilhelm Eckersberg",
+   "date": "ca. 1814–15",
+   "medium": "Oil on canvas",
+   "widthCm": 43.497585,
+   "heightCm": 31.432564,
+   "atlas": 1,
+   "rect": [
+    0.25390625,
+    0.03564453125,
+    0.2421875,
+    0.1787109375
+   ],
+   "objectUrl": "https://www.metmuseum.org/art/collection/search/441768",
+   "group": "european"
+  },
+  {
+   "id": "met.437330",
+   "title": "Saints Peter and John Healing the Lame Man",
+   "artist": "Nicolas Poussin",
+   "date": "1655",
+   "medium": "Oil on canvas",
+   "widthCm": 165.1,
+   "heightCm": 125.7,
+   "atlas": 1,
+   "rect": [
+    0.50390625,
+    0.033447265625,
+    0.2421875,
+    0.18310546875
+   ],
+   "objectUrl": "https://www.metmuseum.org/art/collection/search/437330",
+   "group": "european"
+  },
+  {
+   "id": "met.436939",
+   "title": "The Peddler",
+   "artist": "Vladimir Egorovich Makovsky",
+   "date": "1880",
+   "medium": "Oil on wood",
+   "widthCm": 14.6,
+   "heightCm": 25.4,
+   "atlas": 1,
+   "rect": [
+    0.806396484375,
+    0.00390625,
+    0.13720703125,
+    0.2421875
+   ],
+   "objectUrl": "https://www.metmuseum.org/art/collection/search/436939",
+   "group": "european"
+  },
+  {
+   "id": "met.437686",
+   "title": "Rue Eugène Moussoir at Moret: Winter",
+   "artist": "Alfred Sisley",
+   "date": "1891",
+   "medium": "Oil on canvas",
+   "widthCm": 56.5,
+   "heightCm": 46.7,
+   "atlas": 2,
+   "rect": [
+    0.00390625,
+    0.774658203125,
+    0.2421875,
+    0.20068359375
+   ],
+   "objectUrl": "https://www.metmuseum.org/art/collection/search/437686",
+   "group": "european"
+  },
+  {
+   "id": "met.437915",
+   "title": "Interior of the Oude Kerk, Delft",
+   "artist": "Hendrick van Vliet",
+   "date": "1660",
+   "medium": "Oil on canvas",
+   "widthCm": 66,
+   "heightCm": 82.6,
+   "atlas": 2,
+   "rect": [
+    0.278076171875,
+    0.75390625,
+    0.19384765625,
+    0.2421875
+   ],
+   "objectUrl": "https://www.metmuseum.org/art/collection/search/437915",
+   "group": "european"
+  },
+  {
+   "id": "met.816515",
+   "title": "Allegory of Sacred and Profane Love",
+   "artist": "Michele Desubleo",
+   "date": "1665–75",
+   "medium": "Oil on canvas",
+   "widthCm": 194.3104,
+   "heightCm": 149.8603,
+   "atlas": 2,
+   "rect": [
+    0.50390625,
+    0.7802734375,
+    0.2421875,
+    0.189453125
+   ],
+   "objectUrl": "https://www.metmuseum.org/art/collection/search/816515",
+   "group": "european"
+  },
+  {
+   "id": "met.435739",
+   "title": "The Toilette of Venus",
+   "artist": "François Boucher",
+   "date": "1751",
+   "medium": "Oil on canvas",
+   "widthCm": 85.1,
+   "heightCm": 108.3,
+   "atlas": 2,
+   "rect": [
+    0.779541015625,
+    0.75390625,
+    0.19091796875,
+    0.2421875
+   ],
+   "objectUrl": "https://www.metmuseum.org/art/collection/search/435739",
+   "group": "european"
+  },
+  {
+   "id": "met.437869",
+   "title": "Juan de Pareja (ca. 1608–1670)",
+   "artist": "Velázquez (Diego Rodríguez de Silva y Velázquez)",
+   "date": "1650",
+   "medium": "Oil on canvas",
+   "widthCm": 69.9,
+   "heightCm": 81.3,
+   "atlas": 2,
+   "rect": [
+    0.0205078125,
+    0.50390625,
+    0.208984375,
+    0.2421875
+   ],
+   "objectUrl": "https://www.metmuseum.org/art/collection/search/437869",
+   "group": "european"
+  },
+  {
+   "id": "met.436892",
+   "title": "Madonna and Child",
+   "artist": "Filippino Lippi",
+   "date": "ca. 1483–84",
+   "medium": "Tempera, oil, and gold on wood",
+   "widthCm": 59.7,
+   "heightCm": 81.3,
+   "atlas": 2,
+   "rect": [
+    0.284912109375,
+    0.50390625,
+    0.18017578125,
+    0.2421875
+   ],
+   "objectUrl": "https://www.metmuseum.org/art/collection/search/436892",
+   "group": "european"
+  },
+  {
+   "id": "met.435967",
+   "title": "The Burning of Sodom (formerly \"The Destruction of Sodom\")",
+   "artist": "Camille Corot",
+   "date": "1843 and 1857",
+   "medium": "Oil on canvas",
+   "widthCm": 181.3,
+   "heightCm": 92.4,
+   "atlas": 2,
+   "rect": [
+    0.50390625,
+    0.562744140625,
+    0.2421875,
+    0.12451171875
+   ],
+   "objectUrl": "https://www.metmuseum.org/art/collection/search/435967",
+   "group": "european"
+  },
+  {
+   "id": "met.441363",
+   "title": "The Arab Sage",
+   "artist": "German Painter",
+   "date": "",
+   "medium": "Oil on canvas",
+   "widthCm": 26.670053,
+   "heightCm": 34.92507,
+   "atlas": 2,
+   "rect": [
+    0.780029296875,
+    0.50390625,
+    0.18994140625,
+    0.2421875
+   ],
+   "objectUrl": "https://www.metmuseum.org/art/collection/search/441363",
+   "group": "european"
+  },
+  {
+   "id": "met.435832",
+   "title": "Florentine Poet",
+   "artist": "Alexandre Cabanel",
+   "date": "1861",
+   "medium": "Oil on wood",
+   "widthCm": 50.5,
+   "heightCm": 30.5,
+   "atlas": 2,
+   "rect": [
+    0.00390625,
+    0.302490234375,
+    0.2421875,
+    0.14501953125
+   ],
+   "objectUrl": "https://www.metmuseum.org/art/collection/search/435832",
+   "group": "european"
+  },
+  {
+   "id": "met.437195",
+   "title": "Madonna and Child with Saints Jerome and Mary Magdalen",
+   "artist": "Neroccio de' Landi",
+   "date": "ca. 1490",
+   "medium": "Tempera on wood",
+   "widthCm": 43.8,
+   "heightCm": 61,
+   "atlas": 2,
+   "rect": [
+    0.310791015625,
+    0.25390625,
+    0.12841796875,
+    0.2421875
+   ],
+   "objectUrl": "https://www.metmuseum.org/art/collection/search/437195",
+   "group": "european"
+  },
+  {
+   "id": "met.435574",
+   "title": "The Crucifixion",
+   "artist": "Andrea di Bartolo",
+   "date": "",
+   "medium": "Tempera on wood, gold ground",
+   "widthCm": 97.8,
+   "heightCm": 52.7,
+   "atlas": 2,
+   "rect": [
+    0.50390625,
+    0.31005859375,
+    0.2421875,
+    0.1298828125
+   ],
+   "objectUrl": "https://www.metmuseum.org/art/collection/search/435574",
+   "group": "european"
+  },
+  {
+   "id": "met.438379",
+   "title": "Young Woman with a Red Necklace",
+   "artist": "Rembrandt",
+   "date": "ca. 1645",
+   "medium": "Oil on wood",
+   "widthCm": 18.415,
+   "heightCm": 21.59,
+   "atlas": 2,
+   "rect": [
+    0.769775390625,
+    0.25390625,
+    0.21044921875,
+    0.2421875
+   ],
+   "objectUrl": "https://www.metmuseum.org/art/collection/search/438379",
+   "group": "european"
+  },
+  {
+   "id": "met.436914",
+   "title": "Noah",
+   "artist": "Lorenzo Monaco (Piero di Giovanni)",
+   "date": "ca. 1408–10",
+   "medium": "Tempera on wood, gold ground",
+   "widthCm": 44.1,
+   "heightCm": 65.7,
+   "atlas": 2,
+   "rect": [
+    0.04296875,
+    0.00390625,
+    0.1640625,
+    0.2421875
+   ],
+   "objectUrl": "https://www.metmuseum.org/art/collection/search/436914",
+   "group": "european"
+  },
+  {
+   "id": "met.435902",
+   "title": "Three Saints: Roch, Anthony Abbot, and Lucy",
+   "artist": "Cima da Conegliano (Giovanni Battista Cima)",
+   "date": "ca. 1513",
+   "medium": "Oil on canvas, transferred from wood",
+   "widthCm": 121.9,
+   "heightCm": 128.3,
+   "atlas": 2,
+   "rect": [
+    0.26025390625,
+    0.00390625,
+    0.2294921875,
+    0.2421875
+   ],
+   "objectUrl": "https://www.metmuseum.org/art/collection/search/435902",
+   "group": "european"
+  },
+  {
+   "id": "met.437674",
+   "title": "Madonna and Child",
+   "artist": "Luca Signorelli (Luca d'Egidio di Luca di Ventura)",
+   "date": "ca. 1505–7",
+   "medium": "Oil and gold on wood",
+   "widthCm": 47.6,
+   "heightCm": 51.4,
+   "atlas": 2,
+   "rect": [
+    0.5146484375,
+    0.00390625,
+    0.220703125,
+    0.2421875
+   ],
+   "objectUrl": "https://www.metmuseum.org/art/collection/search/437674",
+   "group": "european"
+  },
+  {
+   "id": "met.436625",
+   "title": "The Smoker",
+   "artist": "Frans Hals",
+   "date": "ca. 1623–25",
+   "medium": "Oil on wood",
+   "widthCm": 49.5,
+   "heightCm": 46.7,
+   "atlas": 2,
+   "rect": [
+    0.75390625,
+    0.010498046875,
+    0.2421875,
+    0.22900390625
+   ],
+   "objectUrl": "https://www.metmuseum.org/art/collection/search/436625",
+   "group": "european"
+  },
+  {
+   "id": "met.435853",
+   "title": "The Coronation of the Virgin",
+   "artist": "Annibale Carracci",
+   "date": "after 1595",
+   "medium": "Oil on canvas",
+   "widthCm": 141.3,
+   "heightCm": 117.8,
+   "atlas": 3,
+   "rect": [
+    0.00390625,
+    0.771484375,
+    0.2421875,
+    0.20703125
+   ],
+   "objectUrl": "https://www.metmuseum.org/art/collection/search/435853",
+   "group": "european"
+  },
+  {
+   "id": "met.436496",
+   "title": "Saint John the Evangelist with Acteus and Eugenius",
+   "artist": "Francescuccio Ghissi (Francesco di Cecco Ghissi)",
+   "date": "ca. 1370",
+   "medium": "Tempera on wood, gold ground",
+   "widthCm": 41.3,
+   "heightCm": 36.5,
+   "atlas": 3,
+   "rect": [
+    0.25390625,
+    0.76708984375,
+    0.2421875,
+    0.2158203125
+   ],
+   "objectUrl": "https://www.metmuseum.org/art/collection/search/436496",
+   "group": "european"
+  },
+  {
+   "id": "met.437817",
+   "title": "Group Portrait: A Wedding Celebration",
+   "artist": "Gillis van Tilborgh",
+   "date": "",
+   "medium": "Oil on canvas",
+   "widthCm": 160.7,
+   "heightCm": 115.6,
+   "atlas": 3,
+   "rect": [
+    0.50390625,
+    0.78466796875,
+    0.2421875,
+    0.1806640625
+   ],
+   "objectUrl": "https://www.metmuseum.org/art/collection/search/437817",
+   "group": "portrait"
+  },
+  {
+   "id": "met.906341",
+   "title": "Portrait of a Man with a Hebrew Tablet",
+   "artist": "Antonio Campi",
+   "date": "ca. 1575",
+   "medium": "Oil on canvas",
+   "widthCm": 81.6,
+   "heightCm": 100.4,
+   "atlas": 3,
+   "rect": [
+    0.775390625,
+    0.75390625,
+    0.19921875,
+    0.2421875
+   ],
+   "objectUrl": "https://www.metmuseum.org/art/collection/search/906341",
+   "group": "portrait"
+  },
+  {
+   "id": "met.436264",
+   "title": "A Man Riding a Horse",
+   "artist": "Anthony van Dyck",
+   "date": "ca. 1630",
+   "medium": "Oil on wood",
+   "widthCm": 22.5,
+   "heightCm": 25.7,
+   "atlas": 3,
+   "rect": [
+    0.019775390625,
+    0.50390625,
+    0.21044921875,
+    0.2421875
+   ],
+   "objectUrl": "https://www.metmuseum.org/art/collection/search/436264",
+   "group": "portrait"
+  },
+  {
+   "id": "met.435991",
+   "title": "A Woman Reading",
+   "artist": "Camille Corot",
+   "date": "1869 and 1870",
+   "medium": "Oil on canvas",
+   "widthCm": 37.5,
+   "heightCm": 54.3,
+   "atlas": 3,
+   "rect": [
+    0.286376953125,
+    0.50390625,
+    0.17724609375,
+    0.2421875
+   ],
+   "objectUrl": "https://www.metmuseum.org/art/collection/search/435991",
+   "group": "portrait"
+  },
+  {
+   "id": "met.437388",
+   "title": "Portrait of a Woman, probably a Member of the Van Beresteyn Family",
+   "artist": "Rembrandt (Rembrandt van Rijn)",
+   "date": "1632",
+   "medium": "Oil on canvas",
+   "widthCm": 88.9,
+   "heightCm": 111.8,
+   "atlas": 3,
+   "rect": [
+    0.528564453125,
+    0.50390625,
+    0.19287109375,
+    0.2421875
+   ],
+   "objectUrl": "https://www.metmuseum.org/art/collection/search/437388",
+   "group": "portrait"
+  },
+  {
+   "id": "met.435670",
+   "title": "A Young Woman and a Cavalier",
+   "artist": "Cornelis Bisschop",
+   "date": "early 1660s",
+   "medium": "Oil on canvas",
+   "widthCm": 88.3,
+   "heightCm": 97.8,
+   "atlas": 3,
+   "rect": [
+    0.765625,
+    0.50390625,
+    0.21875,
+    0.2421875
+   ],
+   "objectUrl": "https://www.metmuseum.org/art/collection/search/435670",
+   "group": "portrait"
+  },
+  {
+   "id": "met.436212",
+   "title": "Young Woman with a Pearl Necklace",
+   "artist": "Willem Drost",
+   "date": "",
+   "medium": "Oil on canvas",
+   "widthCm": 62.2,
+   "heightCm": 84.1,
+   "atlas": 3,
+   "rect": [
+    0.034912109375,
+    0.25390625,
+    0.18017578125,
+    0.2421875
+   ],
+   "objectUrl": "https://www.metmuseum.org/art/collection/search/436212",
+   "group": "portrait"
+  },
+  {
+   "id": "met.435711",
+   "title": "An Egyptian Peasant Woman and Her Child",
+   "artist": "Léon Bonnat",
+   "date": "1869–70",
+   "medium": "Oil on canvas",
+   "widthCm": 105.4,
+   "heightCm": 186.7,
+   "atlas": 3,
+   "rect": [
+    0.30908203125,
+    0.25390625,
+    0.1318359375,
+    0.2421875
+   ],
+   "objectUrl": "https://www.metmuseum.org/art/collection/search/435711",
+   "group": "portrait"
+  },
+  {
+   "id": "met.436789",
+   "title": "Portrait of a Woman",
+   "artist": "Cornelis Jonson van Ceulen the Elder",
+   "date": "1648",
+   "medium": "Oil on canvas",
+   "widthCm": 80,
+   "heightCm": 103.5,
+   "atlas": 3,
+   "rect": [
+    0.531005859375,
+    0.25390625,
+    0.18798828125,
+    0.2421875
+   ],
+   "objectUrl": "https://www.metmuseum.org/art/collection/search/436789",
+   "group": "portrait"
+  },
+  {
+   "id": "met.436040",
+   "title": "Portrait of a Man with a Rosary",
+   "artist": "Lucas Cranach the Elder",
+   "date": "ca. 1508",
+   "medium": "Oil on oak",
+   "widthCm": 35.2,
+   "heightCm": 47.6,
+   "atlas": 3,
+   "rect": [
+    0.784423828125,
+    0.25390625,
+    0.18115234375,
+    0.2421875
+   ],
+   "objectUrl": "https://www.metmuseum.org/art/collection/search/436040",
+   "group": "portrait"
+  },
+  {
+   "id": "met.436829",
+   "title": "Hugo van der Goes Making a Portrait of Mary of Burgundy",
+   "artist": "Wilhelm (Guillaume) Koller",
+   "date": "ca. 1872",
+   "medium": "Oil on wood",
+   "widthCm": 86.4,
+   "heightCm": 59.4,
+   "atlas": 3,
+   "rect": [
+    0.00390625,
+    0.040771484375,
+    0.2421875,
+    0.16845703125
+   ],
+   "objectUrl": "https://www.metmuseum.org/art/collection/search/436829",
+   "group": "portrait"
+  },
+  {
+   "id": "met.436439",
+   "title": "Portrait of a Young Woman, Called Miss Sparrow",
+   "artist": "Thomas Gainsborough",
+   "date": "1770s",
+   "medium": "Oil on canvas",
+   "widthCm": 63.2,
+   "heightCm": 76.5,
+   "atlas": 3,
+   "rect": [
+    0.274658203125,
+    0.00390625,
+    0.20068359375,
+    0.2421875
+   ],
+   "objectUrl": "https://www.metmuseum.org/art/collection/search/436439",
+   "group": "portrait"
+  },
+  {
+   "id": "met.438113",
+   "title": "Horsewoman",
+   "artist": "Théodore Géricault",
+   "date": "1820 or later",
+   "medium": "Oil on canvas",
+   "widthCm": 34.9,
+   "heightCm": 44.5,
+   "atlas": 3,
+   "rect": [
+    0.529052734375,
+    0.00390625,
+    0.19189453125,
+    0.2421875
+   ],
+   "objectUrl": "https://www.metmuseum.org/art/collection/search/438113",
+   "group": "portrait"
+  },
+  {
+   "id": "met.435954",
+   "title": "Portrait of a Man with a Pointed Collar",
+   "artist": "Corneille de Lyon",
+   "date": "",
+   "medium": "Oil on wood",
+   "widthCm": 12.1,
+   "heightCm": 14.3,
+   "atlas": 3,
+   "rect": [
+    0.77392578125,
+    0.00390625,
+    0.2021484375,
+    0.2421875
+   ],
+   "objectUrl": "https://www.metmuseum.org/art/collection/search/435954",
+   "group": "portrait"
+  },
+  {
+   "id": "met.437403",
+   "title": "Christ and the Woman of Samaria",
+   "artist": "Rembrandt",
+   "date": "",
+   "medium": "Oil on wood",
+   "widthCm": 48.9,
+   "heightCm": 63.5,
+   "atlas": 4,
+   "rect": [
+    0.0302734375,
+    0.75390625,
+    0.189453125,
+    0.2421875
+   ],
+   "objectUrl": "https://www.metmuseum.org/art/collection/search/437403",
+   "group": "portrait"
+  },
+  {
+   "id": "met.437397",
+   "title": "Self-Portrait",
+   "artist": "Rembrandt (Rembrandt van Rijn)",
+   "date": "1660",
+   "medium": "Oil on canvas",
+   "widthCm": 67.3,
+   "heightCm": 80.3,
+   "atlas": 4,
+   "rect": [
+    0.275146484375,
+    0.75390625,
+    0.19970703125,
+    0.2421875
+   ],
+   "objectUrl": "https://www.metmuseum.org/art/collection/search/437397",
+   "group": "portrait"
+  },
+  {
+   "id": "met.437387",
+   "title": "Portrait of a Man",
+   "artist": "Rembrandt (Rembrandt van Rijn)",
+   "date": "1632",
+   "medium": "Oil on wood",
+   "widthCm": 52.1,
+   "heightCm": 75.6,
+   "atlas": 4,
+   "rect": [
+    0.5341796875,
+    0.75390625,
+    0.181640625,
+    0.2421875
+   ],
+   "objectUrl": "https://www.metmuseum.org/art/collection/search/437387",
+   "group": "portrait"
+  },
+  {
+   "id": "met.435684",
+   "title": "Roman Landscape",
+   "artist": "Arnold Böcklin",
+   "date": "ca. 1850–52",
+   "medium": "Oil on canvas, several pieces joined",
+   "widthCm": 46,
+   "heightCm": 31.8,
+   "atlas": 4,
+   "rect": [
+    0.75390625,
+    0.77978515625,
+    0.2421875,
+    0.1904296875
+   ],
+   "objectUrl": "https://www.metmuseum.org/art/collection/search/435684",
+   "group": "portrait"
+  },
+  {
+   "id": "met.435960",
+   "title": "Portrait of a Widow",
+   "artist": "Corneille de Lyon",
+   "date": "",
+   "medium": "Oil on wood",
+   "widthCm": 17.8,
+   "heightCm": 22.2,
+   "atlas": 4,
+   "rect": [
+    0.025634765625,
+    0.50390625,
+    0.19873046875,
+    0.2421875
+   ],
+   "objectUrl": "https://www.metmuseum.org/art/collection/search/435960",
+   "group": "portrait"
+  },
+  {
+   "id": "met.436641",
+   "title": "Portrait of a Man",
+   "artist": "Bartholomeus van der Helst",
+   "date": "1647",
+   "medium": "Oil on wood",
+   "widthCm": 54.9,
+   "heightCm": 66.7,
+   "atlas": 4,
+   "rect": [
+    0.27587890625,
+    0.50390625,
+    0.1982421875,
+    0.2421875
+   ],
+   "objectUrl": "https://www.metmuseum.org/art/collection/search/436641",
+   "group": "portrait"
+  },
+  {
+   "id": "met.436002",
+   "title": "Woman with a Parrot",
+   "artist": "Gustave Courbet",
+   "date": "1866",
+   "medium": "Oil on canvas",
+   "widthCm": 195.6,
+   "heightCm": 129.5,
+   "atlas": 4,
+   "rect": [
+    0.50390625,
+    0.54345703125,
+    0.2421875,
+    0.1630859375
+   ],
+   "objectUrl": "https://www.metmuseum.org/art/collection/search/436002",
+   "group": "portrait"
+  },
+  {
+   "id": "met.435717",
+   "title": "A Woman Playing the Theorbo-Lute and a Cavalier",
+   "artist": "Gerard ter Borch the Younger",
+   "date": "ca. 1658",
+   "medium": "Oil on wood",
+   "widthCm": 32.4,
+   "heightCm": 36.8,
+   "atlas": 4,
+   "rect": [
+    0.766845703125,
+    0.50390625,
+    0.21630859375,
+    0.2421875
+   ],
+   "objectUrl": "https://www.metmuseum.org/art/collection/search/435717",
+   "group": "portrait"
+  },
+  {
+   "id": "met.437843",
+   "title": "Portrait of a Man",
+   "artist": "Italian Painter",
+   "date": "",
+   "medium": "Oil on canvas",
+   "widthCm": 44.5,
+   "heightCm": 55.9,
+   "atlas": 4,
+   "rect": [
+    0.0263671875,
+    0.25390625,
+    0.197265625,
+    0.2421875
+   ],
+   "objectUrl": "https://www.metmuseum.org/art/collection/search/437843",
+   "group": "portrait"
+  },
+  {
+   "id": "met.437205",
+   "title": "Portrait of a Young Woman",
+   "artist": "Netherlandish Painter",
+   "date": "",
+   "medium": "Oil on wood",
+   "widthCm": 21,
+   "heightCm": 26.7,
+   "atlas": 4,
+   "rect": [
+    0.280517578125,
+    0.25390625,
+    0.18896484375,
+    0.2421875
+   ],
+   "objectUrl": "https://www.metmuseum.org/art/collection/search/437205",
+   "group": "portrait"
+  },
+  {
+   "id": "met.685040",
+   "title": "Woman at a Balcony",
+   "artist": "Jean-Léon Gérôme",
+   "date": "1887–88",
+   "medium": "Oil on canvas",
+   "widthCm": 41.592583,
+   "heightCm": 50.1651,
+   "atlas": 4,
+   "rect": [
+    0.52490234375,
+    0.25390625,
+    0.2001953125,
+    0.2421875
+   ],
+   "objectUrl": "https://www.metmuseum.org/art/collection/search/685040",
+   "group": "portrait"
+  },
+  {
+   "id": "met.435958",
+   "title": "Portrait of a Man",
+   "artist": "Corneille de Lyon",
+   "date": "",
+   "medium": "Oil on wood",
+   "widthCm": 12.1,
+   "heightCm": 14.6,
+   "atlas": 4,
+   "rect": [
+    0.766845703125,
+    0.25390625,
+    0.21630859375,
+    0.2421875
+   ],
+   "objectUrl": "https://www.metmuseum.org/art/collection/search/435958",
+   "group": "portrait"
+  },
+  {
+   "id": "met.437413",
+   "title": "Man in a Red Cloak",
+   "artist": "Rembrandt",
+   "date": "",
+   "medium": "Oil on wood",
+   "widthCm": 31.1,
+   "heightCm": 38.4,
+   "atlas": 4,
+   "rect": [
+    0.023193359375,
+    0.00390625,
+    0.20361328125,
+    0.2421875
+   ],
+   "objectUrl": "https://www.metmuseum.org/art/collection/search/437413",
+   "group": "portrait"
+  },
+  {
+   "id": "met.437424",
+   "title": "Madame Édouard Bernier (Marie-Octavie-Stéphanie Laurens, 1838–1920)",
+   "artist": "Auguste Renoir",
+   "date": "1871",
+   "medium": "Oil on canvas",
+   "widthCm": 62.2,
+   "heightCm": 78.1,
+   "atlas": 4,
+   "rect": [
+    0.27734375,
+    0.00390625,
+    0.1953125,
+    0.2421875
+   ],
+   "objectUrl": "https://www.metmuseum.org/art/collection/search/437424",
+   "group": "portrait"
+  },
+  {
+   "id": "met.436121",
+   "title": "A Woman Seated beside a Vase of Flowers (Madame Paul Valpinçon?)",
+   "artist": "Edgar Degas",
+   "date": "1865",
+   "medium": "Oil on canvas",
+   "widthCm": 92.7,
+   "heightCm": 73.7,
+   "atlas": 4,
+   "rect": [
+    0.50390625,
+    0.026611328125,
+    0.2421875,
+    0.19677734375
+   ],
+   "objectUrl": "https://www.metmuseum.org/art/collection/search/436121",
+   "group": "portrait"
+  },
+  {
+   "id": "met.436246",
+   "title": "Portrait of an Italian Woman",
+   "artist": "German Painter",
+   "date": "",
+   "medium": "Oil on linden",
+   "widthCm": 34.9,
+   "heightCm": 45.1,
+   "atlas": 4,
+   "rect": [
+    0.782958984375,
+    0.00390625,
+    0.18408203125,
+    0.2421875
+   ],
+   "objectUrl": "https://www.metmuseum.org/art/collection/search/436246",
+   "group": "portrait"
+  },
+  {
+   "id": "met.545596",
+   "title": "Stela of Tetu and Nefertjentet",
+   "artist": "Unknown artist",
+   "date": "ca. 2124–1981 BC",
+   "medium": "Limestone, red, yellow and black paint",
+   "widthCm": 41,
+   "heightCm": 22.7,
+   "atlas": 5,
+   "rect": [
+    0.00390625,
+    0.795166015625,
+    0.2421875,
+    0.15966796875
+   ],
+   "objectUrl": "https://www.metmuseum.org/art/collection/search/545596",
+   "group": "egypt"
+  },
+  {
+   "id": "met.548014",
+   "title": "Raised relief fragment",
+   "artist": "Unknown artist",
+   "date": "664–610 BCE",
+   "medium": "Limestone",
+   "widthCm": 8.5,
+   "heightCm": 11.5,
+   "atlas": 5,
+   "rect": [
+    0.25390625,
+    0.761962890625,
+    0.2421875,
+    0.22607421875
+   ],
+   "objectUrl": "https://www.metmuseum.org/art/collection/search/548014",
+   "group": "egypt"
+  },
+  {
+   "id": "met.557123",
+   "title": "Scarab with Papyrus Plants and Signs",
+   "artist": "Unknown artist",
+   "date": "ca. 1740–1640 B.C.",
+   "medium": "Green glazed steatite",
+   "widthCm": 0.7,
+   "heightCm": 0.5,
+   "atlas": 5,
+   "rect": [
+    0.50390625,
+    0.778076171875,
+    0.2421875,
+    0.19384765625
+   ],
+   "objectUrl": "https://www.metmuseum.org/art/collection/search/557123",
+   "group": "egypt"
+  },
+  {
+   "id": "met.555634",
+   "title": "Relief with Head of a Goddess (or Queen)",
+   "artist": "Unknown artist",
+   "date": "ca. 1961–1917 B.C.",
+   "medium": "Limestone",
+   "widthCm": 20,
+   "heightCm": 25,
+   "atlas": 5,
+   "rect": [
+    0.79443359375,
+    0.75390625,
+    0.1611328125,
+    0.2421875
+   ],
+   "objectUrl": "https://www.metmuseum.org/art/collection/search/555634",
+   "group": "egypt"
+  },
+  {
+   "id": "met.590818",
+   "title": "Relief fragment possibly from the tomb of Mereri",
+   "artist": "Unknown artist",
+   "date": "ca. 2100–2090 BCE",
+   "medium": "Stone",
+   "widthCm": 11.4,
+   "heightCm": 11,
+   "atlas": 5,
+   "rect": [
+    0.044189453125,
+    0.50390625,
+    0.16162109375,
+    0.2421875
+   ],
+   "objectUrl": "https://www.metmuseum.org/art/collection/search/590818",
+   "group": "egypt"
+  },
+  {
+   "id": "met.587457",
+   "title": "Relief of feet of ox - see 26.3.353-3",
+   "artist": "Unknown artist",
+   "date": "ca. 2051–2030 B.C.",
+   "medium": "Limestone, paint",
+   "widthCm": 28,
+   "heightCm": 18,
+   "atlas": 5,
+   "rect": [
+    0.25390625,
+    0.544189453125,
+    0.2421875,
+    0.16162109375
+   ],
+   "objectUrl": "https://www.metmuseum.org/art/collection/search/587457",
+   "group": "egypt"
+  },
+  {
+   "id": "met.549862",
+   "title": "Pictorial relief, Aten rays",
+   "artist": "Unknown artist",
+   "date": "ca. 1347–1330 BCE",
+   "medium": "Indurated limestone",
+   "widthCm": 11.4,
+   "heightCm": 8.3,
+   "atlas": 5,
+   "rect": [
+    0.50390625,
+    0.5283203125,
+    0.2421875,
+    0.193359375
+   ],
+   "objectUrl": "https://www.metmuseum.org/art/collection/search/549862",
+   "group": "egypt"
+  },
+  {
+   "id": "met.562171",
+   "title": "Relief fragment, tomb of Meketre",
+   "artist": "Unknown artist",
+   "date": "ca. 1981–1975 B.C.",
+   "medium": "Limestone, paint",
+   "widthCm": 90,
+   "heightCm": 46.65,
+   "atlas": 5,
+   "rect": [
+    0.75390625,
+    0.562255859375,
+    0.2421875,
+    0.12548828125
+   ],
+   "objectUrl": "https://www.metmuseum.org/art/collection/search/562171",
+   "group": "egypt"
+  },
+  {
+   "id": "met.547970",
+   "title": "Raised relief fragment",
+   "artist": "Unknown artist",
+   "date": "664–610 BCE",
+   "medium": "Limestone, varnish",
+   "widthCm": 3.6,
+   "heightCm": 3.6,
+   "atlas": 5,
+   "rect": [
+    0.00390625,
+    0.262939453125,
+    0.2421875,
+    0.22412109375
+   ],
+   "objectUrl": "https://www.metmuseum.org/art/collection/search/547970",
+   "group": "egypt"
+  },
+  {
+   "id": "met.549363",
+   "title": "Relief of Hatiay",
+   "artist": "Unknown artist",
+   "date": "ca. 1328–1300 BCE",
+   "medium": "Limestone",
+   "widthCm": 23.3,
+   "heightCm": 25.5,
+   "atlas": 5,
+   "rect": [
+    0.278076171875,
+    0.25390625,
+    0.19384765625,
+    0.2421875
+   ],
+   "objectUrl": "https://www.metmuseum.org/art/collection/search/549363",
+   "group": "egypt"
+  },
+  {
+   "id": "met.543883",
+   "title": "Relief with running troops",
+   "artist": "Unknown artist",
+   "date": "ca. 2465–2458 BCE",
+   "medium": "Limestone, paint",
+   "widthCm": 127,
+   "heightCm": 85,
+   "atlas": 5,
+   "rect": [
+    0.50390625,
+    0.293701171875,
+    0.2421875,
+    0.16259765625
+   ],
+   "objectUrl": "https://www.metmuseum.org/art/collection/search/543883",
+   "group": "egypt"
+  },
+  {
+   "id": "met.562107",
+   "title": "Relief fragment, tomb of Meketre",
+   "artist": "Unknown artist",
+   "date": "ca. 1981–1975 B.C.",
+   "medium": "Limestone, paint",
+   "widthCm": 90,
+   "heightCm": 57.75,
+   "atlas": 5,
+   "rect": [
+    0.75390625,
+    0.29736328125,
+    0.2421875,
+    0.1552734375
+   ],
+   "objectUrl": "https://www.metmuseum.org/art/collection/search/562107",
+   "group": "egypt"
+  },
+  {
+   "id": "met.544592",
+   "title": "Men Splitting Papyrus",
+   "artist": "Hugh R. Hopgood",
+   "date": "1914–1916; original ca. 1473–1458 BCE",
+   "medium": "Tempera on Paper",
+   "widthCm": 51.5,
+   "heightCm": 40,
+   "atlas": 5,
+   "rect": [
+    0.00390625,
+    0.02880859375,
+    0.2421875,
+    0.1923828125
+   ],
+   "objectUrl": "https://www.metmuseum.org/art/collection/search/544592",
+   "group": "egypt"
+  },
+  {
+   "id": "met.543997",
+   "title": "Relief from the Offering Niche of Inpuemhat",
+   "artist": "Unknown artist",
+   "date": "ca. 2100–2010 B.C.",
+   "medium": "Limestone",
+   "widthCm": 29,
+   "heightCm": 69,
+   "atlas": 5,
+   "rect": [
+    0.300537109375,
+    0.00390625,
+    0.14892578125,
+    0.2421875
+   ],
+   "objectUrl": "https://www.metmuseum.org/art/collection/search/543997",
+   "group": "egypt"
+  },
+  {
+   "id": "met.548052",
+   "title": "Raised relief fragment",
+   "artist": "Unknown artist",
+   "date": "664–610 BCE",
+   "medium": "Limestone",
+   "widthCm": 7.5,
+   "heightCm": 9,
+   "atlas": 5,
+   "rect": [
+    0.5146484375,
+    0.00390625,
+    0.220703125,
+    0.2421875
+   ],
+   "objectUrl": "https://www.metmuseum.org/art/collection/search/548052",
+   "group": "egypt"
+  },
+  {
+   "id": "met.548022",
+   "title": "Raised relief fragment",
+   "artist": "Unknown artist",
+   "date": "664–610 BCE",
+   "medium": "Limestone",
+   "widthCm": 4,
+   "heightCm": 9.5,
+   "atlas": 5,
+   "rect": [
+    0.75390625,
+    0.055908203125,
+    0.2421875,
+    0.13818359375
+   ],
+   "objectUrl": "https://www.metmuseum.org/art/collection/search/548022",
+   "group": "egypt"
+  },
+  {
+   "id": "met.545329",
+   "title": "Relief fragments from tomb of Meketre",
+   "artist": "Unknown artist",
+   "date": "ca. 1981–1975 B.C.",
+   "medium": "Limestone, paint",
+   "widthCm": 40.5,
+   "heightCm": 30.1,
+   "atlas": 6,
+   "rect": [
+    0.00390625,
+    0.773193359375,
+    0.2421875,
+    0.20361328125
+   ],
+   "objectUrl": "https://www.metmuseum.org/art/collection/search/545329",
+   "group": "egypt"
+  },
+  {
+   "id": "met.545456",
+   "title": "Papyrus inscribed with an account and a religious text",
+   "artist": "Unknown artist",
+   "date": "ca. 1961–1917 B.C.",
+   "medium": "Papyrus, ink",
+   "widthCm": 12.5,
+   "heightCm": 15.5,
+   "atlas": 6,
+   "rect": [
+    0.25390625,
+    0.77880859375,
+    0.2421875,
+    0.1923828125
+   ],
+   "objectUrl": "https://www.metmuseum.org/art/collection/search/545456",
+   "group": "egypt"
+  },
+  {
+   "id": "met.553274",
+   "title": "Relief-decorated Lentoid Bottle (\"New Year's Bottle\"); Horus falcon in marshes on one side; cow goddess in marshes on the other",
+   "artist": "Unknown artist",
+   "date": "664–525 BCE",
+   "medium": "Faience",
+   "widthCm": 90,
+   "heightCm": 90,
+   "atlas": 6,
+   "rect": [
+    0.50390625,
+    0.75390625,
+    0.2421875,
+    0.2421875
+   ],
+   "objectUrl": "https://www.metmuseum.org/art/collection/search/553274",
+   "group": "egypt"
+  },
+  {
+   "id": "met.545018",
+   "title": "Relief with a construction scene",
+   "artist": "Unknown artist",
+   "date": "ca. 1347–1330 BCE",
+   "medium": "Limestone, paint (mostly modern)",
+   "widthCm": 33.020065,
+   "heightCm": 22.860046,
+   "atlas": 6,
+   "rect": [
+    0.75390625,
+    0.794189453125,
+    0.2421875,
+    0.16162109375
+   ],
+   "objectUrl": "https://www.metmuseum.org/art/collection/search/545018",
+   "group": "egypt"
+  },
+  {
+   "id": "met.668898",
+   "title": "Relief fragment from the tomb of Meketre",
+   "artist": "Unknown artist",
+   "date": "ca. 1981–1975 B.C.",
+   "medium": "Limestone, paint",
+   "widthCm": 19,
+   "heightCm": 12.1,
+   "atlas": 6,
+   "rect": [
+    0.00390625,
+    0.534423828125,
+    0.2421875,
+    0.18115234375
+   ],
+   "objectUrl": "https://www.metmuseum.org/art/collection/search/668898",
+   "group": "egypt"
+  },
+  {
+   "id": "met.545378",
+   "title": "Miniature Cippus (magical stela) with Horus in profile wearing gazelle head on the forehead",
+   "artist": "Unknown artist",
+   "date": "ca. 721–30 BCE",
+   "medium": "Anhydrite",
+   "widthCm": 2.3,
+   "heightCm": 3.8,
+   "atlas": 6,
+   "rect": [
+    0.25390625,
+    0.50390625,
+    0.2421875,
+    0.2421875
+   ],
+   "objectUrl": "https://www.metmuseum.org/art/collection/search/545378",
+   "group": "egypt"
+  },
+  {
+   "id": "met.668893",
+   "title": "Reliefs from the tomb of Meketre",
+   "artist": "Unknown artist",
+   "date": "ca. 1981–1975 B.C.",
+   "medium": "Limestone, paint",
+   "widthCm": 8.9,
+   "heightCm": 13.8,
+   "atlas": 6,
+   "rect": [
+    0.534423828125,
+    0.50390625,
+    0.18115234375,
+    0.2421875
+   ],
+   "objectUrl": "https://www.metmuseum.org/art/collection/search/668893",
+   "group": "egypt"
+  },
+  {
+   "id": "met.571362",
+   "title": "Fragment of relief plaque with a child god, inscribed on reverse",
+   "artist": "Unknown artist",
+   "date": "500–200 BCE",
+   "medium": "Limestone",
+   "widthCm": 9.2,
+   "heightCm": 15,
+   "atlas": 6,
+   "rect": [
+    0.7841796875,
+    0.50390625,
+    0.181640625,
+    0.2421875
+   ],
+   "objectUrl": "https://www.metmuseum.org/art/collection/search/571362",
+   "group": "egypt"
+  }
+ ]
+}
