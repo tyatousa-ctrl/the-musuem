@@ -392,16 +392,18 @@ def find_loop(drive_ways: list[dict], fr: Frame) -> tuple[np.ndarray, list[str]]
 # off the cross drives. The result is reversed to run counter-clockwise, the direction
 # riders use (uptown on the East Drive).
 LOOP_WAYPOINTS = [
-    (40.7790, -73.9665),  # East Drive behind the Met
-    (40.7700, -73.9715),  # East Drive at 66th
-    (40.7663, -73.9760),  # south end, near 6th Avenue
-    (40.7690, -73.9800),  # West Drive at 63rd
-    (40.7770, -73.9745),  # West Drive at 72nd
-    (40.7880, -73.9660),  # West Drive at 86th
-    (40.7975, -73.9590),  # Harlem Hill, north end
-    (40.7950, -73.9530),  # East Drive at 104th
-    (40.7860, -73.9580),  # East Drive at 90th
+    (40.7790, -73.9665, 'East Drive'),   # behind the Met
+    (40.7700, -73.9715, 'East Drive'),   # 66th
+    (40.7663, -73.9760, None),           # south end, near 6th Avenue
+    (40.7690, -73.9800, 'West Drive'),   # 63rd
+    (40.7770, -73.9745, 'West Drive'),   # 72nd
+    (40.7880, -73.9660, 'West Drive'),   # 86th
+    (40.7975, -73.9590, None),           # Harlem Hill, north end
+    (40.7950, -73.9530, 'East Drive'),   # 104th
+    (40.7860, -73.9580, 'East Drive'),   # 90th
 ]
+# Cross drives and spurs that are not part of the loop.
+NOT_LOOP = ('Terrace Drive', 'Former Drive', 'Central Park Driveway')
 
 
 def loop_via_waypoints(drive_ways: list[dict], fr: Frame) -> tuple[np.ndarray, list[str]]:
@@ -410,26 +412,31 @@ def loop_via_waypoints(drive_ways: list[dict], fr: Frame) -> tuple[np.ndarray, l
     adj: dict[int, dict[int, float]] = {}
     pos: dict[int, np.ndarray] = {}
     names: dict[tuple[int, int], str] = {}
+    node_names: dict[int, set[str]] = {}
     for w in drive_ways:
+        nm = w.get('tags', {}).get('name', '')
+        if nm in NOT_LOOP:
+            continue
         ids = w.get('nodes') or []
         pts = way_pts(w, fr)
         if len(ids) != len(pts):
             continue
         for i, nid in enumerate(ids):
             pos[nid] = pts[i]
+            node_names.setdefault(nid, set()).add(nm)
         for a, b in zip(ids, ids[1:]):
             d = float(np.linalg.norm(pos[a] - pos[b]))
             adj.setdefault(a, {})[b] = d
             adj.setdefault(b, {})[a] = d
-            names[(a, b)] = names[(b, a)] = w.get('tags', {}).get('name', '')
+            names[(a, b)] = names[(b, a)] = nm
     if not adj:
         return np.zeros((0, 2)), []
-    ids = list(pos)
-    P = np.array([pos[i] for i in ids])
     wps = []
-    for la, lo in LOOP_WAYPOINTS:
+    for la, lo, want in LOOP_WAYPOINTS:
         x, z = fr.xz(la, lo)
-        wps.append(ids[int(np.argmin(np.linalg.norm(P - np.array([float(x), float(z)]), axis=1)))])
+        cand = [i for i in pos if want is None or want in node_names.get(i, ())]
+        P = np.array([pos[i] for i in cand])
+        wps.append(cand[int(np.argmin(np.linalg.norm(P - np.array([float(x), float(z)]), axis=1)))])
     used: set[tuple[int, int]] = set()
     route = [wps[0]]
     for a, b in zip(wps, wps[1:] + wps[:1]):
