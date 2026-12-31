@@ -1,5 +1,5 @@
 {
- "stamp": "71d18e049e2d3bc3",
+ "stamp": "e6b6a46818a61852",
  "frame": {
   "lat0": 40.781499999999994,
   "lon0": -73.965,
@@ -290,46 +290,11 @@
    "cap": 51
   },
   {
-   "id": "50575cba-95ac-4134-9da1-3eec8253afc4",
-   "name": "Central Park W & W 85 St",
-   "x": -800.5,
-   "z": -248.6,
-   "cap": 38
-  },
-  {
    "id": "66dd4bf7-0aca-11e7-82f6-3863bb44ef7c",
    "name": "Central Park W & W 68 St",
    "x": -779.0,
    "z": 1174.4,
    "cap": 43
-  },
-  {
-   "id": "a93cb1ec-fb37-4faf-a7e7-d1e5a9e9af95",
-   "name": "Central Park W & W 91 St",
-   "x": -784.2,
-   "z": -751.3,
-   "cap": 48
-  },
-  {
-   "id": "66dd4ac1-0aca-11e7-82f6-3863bb44ef7c",
-   "name": "Central Park W & W 76 St",
-   "x": -776.5,
-   "z": 470.1,
-   "cap": 39
-  },
-  {
-   "id": "66dc9068-0aca-11e7-82f6-3863bb44ef7c",
-   "name": "Central Park S & 6 Ave",
-   "x": -267.7,
-   "z": 1838.6,
-   "cap": 73
-  },
-  {
-   "id": "66dd43bd-0aca-11e7-82f6-3863bb44ef7c",
-   "name": "5 Ave & E 78 St",
-   "x": 63.8,
-   "z": 338.7,
-   "cap": 47
   },
   {
    "id": "2218677133489064082",
@@ -339,11 +304,53 @@
    "cap": 44
   },
   {
+   "id": "66dc9068-0aca-11e7-82f6-3863bb44ef7c",
+   "name": "Central Park S & 6 Ave",
+   "x": -267.7,
+   "z": 1838.6,
+   "cap": 73
+  },
+  {
+   "id": "50575cba-95ac-4134-9da1-3eec8253afc4",
+   "name": "Central Park W & W 85 St",
+   "x": -800.5,
+   "z": -248.6,
+   "cap": 38
+  },
+  {
+   "id": "66dd43bd-0aca-11e7-82f6-3863bb44ef7c",
+   "name": "5 Ave & E 78 St",
+   "x": 63.8,
+   "z": 338.7,
+   "cap": 47
+  },
+  {
+   "id": "66dd4ac1-0aca-11e7-82f6-3863bb44ef7c",
+   "name": "Central Park W & W 76 St",
+   "x": -776.5,
+   "z": 470.1,
+   "cap": 39
+  },
+  {
+   "id": "a93cb1ec-fb37-4faf-a7e7-d1e5a9e9af95",
+   "name": "Central Park W & W 91 St",
+   "x": -784.2,
+   "z": -751.3,
+   "cap": 48
+  },
+  {
    "id": "1964061627836181486",
    "name": "Central Park S & Grand Army Plaza",
    "x": 16.4,
    "z": 1852.2,
    "cap": 96
+  },
+  {
+   "id": "0e003543-3656-448f-8a93-029d265f2e26",
+   "name": "Lenox Ave & W 111 St",
+   "x": -257.8,
+   "z": -2322.4,
+   "cap": 36
   },
   {
    "id": "66dc2238-0aca-11e7-82f6-3863bb44ef7c",
@@ -353,11 +360,18 @@
    "cap": 79
   },
   {
-   "id": "0e003543-3656-448f-8a93-029d265f2e26",
-   "name": "Lenox Ave & W 111 St",
-   "x": -257.8,
-   "z": -2322.4,
-   "cap": 36
+   "id": "66dd4051-0aca-11e7-82f6-3863bb44ef7c",
+   "name": "5 Ave & E 63 St",
+   "x": 63.3,
+   "z": 1597.0,
+   "cap": 51
+  },
+  {
+   "id": "66de2131-0aca-11e7-82f6-3863bb44ef7c",
+   "name": "5 Ave & E 103 St",
+   "x": 77.6,
+   "z": -1683.0,
+   "cap": 39
   },
   {
    "id": "50e05a9f-dce6-4315-a10d-1fa786fc18ee",
@@ -372,34 +386,6 @@
    "x": -804.0,
    "z": 7.3,
    "cap": 45
-  },
-  {
-   "id": "66dd4051-0aca-11e7-82f6-3863bb44ef7c",
-   "name": "5 Ave & E 63 St",
-   "x": 63.3,
-   "z": 1597.0,
-   "cap": 51
-  },
-  {
-   "id": "66dd40dd-0aca-11e7-82f6-3863bb44ef7c",
-   "name": "5 Ave & E 72 St",
-   "x": 60.9,
-   "z": 781.8,
-   "cap": 33
-  },
-  {
-   "id": "66de2131-0aca-11e7-82f6-3863bb44ef7c",
-   "name": "5 Ave & E 103 St",
-   "x": 77.6,
-   "z": -1683.0,
-   "cap": 39
-  },
-  {
-   "id": "66de2625-0aca-11e7-82f6-3863bb44ef7c",
-   "name": "Central Park N & Adam Clayton Powell Blvd",
-   "x": -539.5,
-   "z": -2254.5,
-   "cap": 57
   },
   {
    "id": "0f51cb84-e386-44ac-947f-a969f7617d17",
@@ -423,11 +409,25 @@
    "cap": 52
   },
   {
-   "id": "7d41ac98-df88-497a-aef9-968660e6da0f",
-   "name": "Central Park W & W 103 St",
-   "x": -793.0,
-   "z": -1621.7,
-   "cap": 40
+   "id": "66de2625-0aca-11e7-82f6-3863bb44ef7c",
+   "name": "Central Park N & Adam Clayton Powell Blvd",
+   "x": -539.5,
+   "z": -2254.5,
+   "cap": 57
+  },
+  {
+   "id": "66dd40dd-0aca-11e7-82f6-3863bb44ef7c",
+   "name": "5 Ave & E 72 St",
+   "x": 60.9,
+   "z": 781.8,
+   "cap": 33
+  },
+  {
+   "id": "66de1a1f-0aca-11e7-82f6-3863bb44ef7c",
+   "name": "E 66 St & Madison Ave",
+   "x": 201.3,
+   "z": 1313.1,
+   "cap": 37
   },
   {
    "id": "66de077f-0aca-11e7-82f6-3863bb44ef7c",
@@ -437,11 +437,11 @@
    "cap": 59
   },
   {
-   "id": "66de1a1f-0aca-11e7-82f6-3863bb44ef7c",
-   "name": "E 66 St & Madison Ave",
-   "x": 201.3,
-   "z": 1313.1,
-   "cap": 37
+   "id": "7d41ac98-df88-497a-aef9-968660e6da0f",
+   "name": "Central Park W & W 103 St",
+   "x": -793.0,
+   "z": -1621.7,
+   "cap": 40
   },
   {
    "id": "met",
