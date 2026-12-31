@@ -124,7 +124,21 @@ class Frame:
 
 
 def simplify(pts: np.ndarray, tol: float) -> np.ndarray:
-    """Douglas-Peucker on an (N, 2) array."""
+    """Douglas-Peucker on an (N, 2) array. Closed rings are split at their farthest point first."""
+    if len(pts) < 3:
+        return pts
+    if np.linalg.norm(pts[0] - pts[-1]) < 1e-6:
+        ring = pts[:-1]
+        if len(ring) < 3:
+            return pts
+        far = int(np.argmax(np.linalg.norm(ring - ring[0], axis=1)))
+        a = _dp(ring[:far + 1], tol)
+        b = _dp(np.vstack([ring[far:], ring[:1]]), tol)
+        return np.vstack([a, b[1:]])
+    return _dp(pts, tol)
+
+
+def _dp(pts: np.ndarray, tol: float) -> np.ndarray:
     if len(pts) < 3:
         return pts
     keep = np.zeros(len(pts), bool)
@@ -272,6 +286,10 @@ class Elevation:
                 raw = get(TILES.format(z=TILE_Z, x=tx, y=ty), timeout=60)
                 a = np.asarray(Image.open(io.BytesIO(raw)).convert('RGB'), np.float32)
                 elev = a[..., 0] * 256 + a[..., 1] + a[..., 2] / 256 - 32768
+                # No-data pixels decode to -32768: fill with the tile's median.
+                bad = elev < -200
+                if bad.any():
+                    elev[bad] = float(np.median(elev[~bad])) if (~bad).any() else 0.0
                 oy, ox = (ty - self.ty0) * 256, (tx - self.tx0) * 256
                 self.img[oy:oy + 256, ox:ox + 256] = elev
         print(f'elevation: {(tx1 - self.tx0 + 1) * (ty1 - self.ty0 + 1)} tiles, {self.img.min():.1f}..{self.img.max():.1f} m')
