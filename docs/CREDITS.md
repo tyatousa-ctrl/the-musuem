@@ -39,7 +39,6 @@ Processed by `tools/fetch-surfaces.py` from `tools/surfaces.json`.
 | Material | Source | Author | Licence |
 |---|---|---|---|
 | limestone | [Beige Wall 001](https://polyhaven.com/a/beige_wall_001) | Dimitrios Savva, Rico Cilliers | CC0 (Poly Haven) |
-| marble | [Marble 01](https://polyhaven.com/a/marble_01) | Rob Tuytel | CC0 (Poly Haven) |
 | block | [Painted Concrete 02](https://polyhaven.com/a/painted_concrete_02) | Rob Tuytel | CC0 (Poly Haven) |
 | sandstone | [Large Sandstone Blocks](https://polyhaven.com/a/large_sandstone_blocks) | Rob Tuytel | CC0 (Poly Haven) |
 | parquet | [Herringbone Parquet](https://polyhaven.com/a/herringbone_parquet) | Jenelle van Heerden, Sergej Majboroda | CC0 (Poly Haven) |
@@ -48,4 +47,5 @@ Processed by `tools/fetch-surfaces.py` from `tools/surfaces.json`.
 | concrete | [Concrete Wall 008](https://polyhaven.com/a/concrete_wall_008) | Dario Barresi, Charlotte Baglioni | CC0 (Poly Haven) |
 | terrazzo | [Terrazzo Tiles](https://polyhaven.com/a/terrazzo_tiles) | Amal Kumar | CC0 (Poly Haven) |
 | asphalt | [Asphalt 02](https://polyhaven.com/a/asphalt_02) | Rob Tuytel | CC0 (Poly Haven) |
+| damask | [Fabric Pattern 05](https://polyhaven.com/a/fabric_pattern_05) | Rob Tuytel | CC0 (Poly Haven) |
 <!-- surfaces:end -->

@@ -1,5 +1,5 @@
 {
-  "stamp": "f77205c2554b1b51",
+  "stamp": "68bca5d617d0d55f",
   "materials": {
     "limestone": {
       "col": "textures/limestone_col.jpg",
@@ -13,19 +13,6 @@
       },
       "hgt": "textures/limestone_hgt.png",
       "depth": 0.03
-    },
-    "marble": {
-      "col": "textures/marble_col.jpg",
-      "nor": "textures/marble_nor.jpg",
-      "metres": 2.4,
-      "source": {
-        "id": "marble_01",
-        "name": "Marble 01",
-        "authors": "Rob Tuytel",
-        "url": "https://polyhaven.com/a/marble_01"
-      },
-      "hgt": "textures/marble_hgt.png",
-      "depth": 0.008
     },
     "block": {
       "col": "textures/block_col.jpg",
@@ -119,6 +106,17 @@
         "name": "Asphalt 02",
         "authors": "Rob Tuytel",
         "url": "https://polyhaven.com/a/asphalt_02"
+      }
+    },
+    "damask": {
+      "col": "textures/damask_col.jpg",
+      "nor": "textures/damask_nor.jpg",
+      "metres": 1.2,
+      "source": {
+        "id": "fabric_pattern_05",
+        "name": "Fabric Pattern 05",
+        "authors": "Rob Tuytel",
+        "url": "https://polyhaven.com/a/fabric_pattern_05"
       }
     }
   }
