@@ -10,7 +10,7 @@ import { shaftTexture, skyTexture, sunsetSkyTexture } from './textures';
 import { assets } from '../core/assets';
 import { pendingModels } from './build/exhibits';
 import { loadPark } from './park/data';
-import { buildPark, type Park } from './park/build';
+import { buildPark, tickWater, type Park } from './park/build';
 
 export interface World {
   scene: THREE.Group;
@@ -260,6 +260,7 @@ export async function buildWorld(map: MuseumMap, onProgress?: (label: string) =>
     update(dt, t, camera) {
       sky.position.copy(camera.getWorldPosition(new THREE.Vector3()));
       if (rooms.get('exterior')?.visible) exteriorDyn?.update(dt, t);
+      if (park?.group.visible) tickWater(t);
     },
   };
   return world;

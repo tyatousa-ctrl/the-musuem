@@ -39,7 +39,7 @@ export const BOOKMARKS: Bookmark[] = [
   // Central Park (heights from the park's ground grid).
   { id: 'park.fifth', pos: [58.5, -0.75, -110], yaw: 0, pitch: 0 },
   { id: 'park.eastdrive', pos: [-191.2, 3.33, 176.8], yaw: -9, pitch: 0 },
-  { id: 'park.reservoir', pos: [-126.6, 7.35, -399.9], yaw: 39, pitch: 2 },
+  { id: 'park.reservoir', pos: [-133.1, 9.23, -291.1], yaw: 20, pitch: -2 },
   { id: 'park.greatlawn', pos: [-371.9, 7.05, -251.2], yaw: 169, pitch: 2 },
   { id: 'park.bethesda', pos: [-290.2, -10.08, 834.7], yaw: 35, pitch: 2 },
   { id: 'park.bowbridge', pos: [-466.4, -11.01, 742.9], yaw: -12, pitch: 2 },

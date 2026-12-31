@@ -173,7 +173,7 @@ export async function buildPark(data: ParkData, opts: { drawDistance: number; on
 
   // ── Ribbons: drives, paths, streets.
   opts.onProgress?.('Paving the drives and paths…');
-  const ribbon = (l: Line, width: number, mat: MatKey, colour: number, lift: number, skipMuseum = true) => {
+  const ribbon = (l: Line, width: number, mat: MatKey, colour: number, lift: number, gain = 1, skipMuseum = true) => {
     const p = pts(l.p);
     if (p.length < 2) return;
     // Resample every 2 m so the ribbon follows the ground.
@@ -186,7 +186,7 @@ export async function buildPark(data: ParkData, opts: { drawDistance: number; on
     s.push(p[p.length - 1]);
     // Bridges span between their ends instead of following the ground below.
     const h0 = data.heightAt(s[0][0], s[0][1]), h1 = data.heightAt(s[s.length - 1][0], s[s.length - 1][1]);
-    const base = new THREE.Color(colour);
+    const base = new THREE.Color(colour).multiplyScalar(gain);
     let prev: [number, number] | null = null;
     let run: Acc | null = null;
     let lastL = -1, lastR = -1;
@@ -208,12 +208,14 @@ export async function buildPark(data: ParkData, opts: { drawDistance: number; on
       lastL = L; lastR = R; prev = [x, z];
     }
   };
-  for (const l of J.streets) ribbon(l, l.w ?? 11, 'asphalt', 0x77787a, 0.06);
-  for (const l of J.transverse) ribbon(l, 9, 'asphalt', 0x6d6f72, 0.08);
-  for (const l of J.drives) ribbon(l, 9, 'asphalt', 0x7a7c7f, 0.1);
+  // The asphalt photo is balanced dark (city streets); vertex colours above 1 lift it
+  // to the mid-grey of the park's drives and the paler grey of its footpaths.
+  for (const l of J.streets) ribbon(l, l.w ?? 11, 'asphalt', 0xffffff, 0.06, 1.25);
+  for (const l of J.transverse) ribbon(l, 9, 'asphalt', 0xffffff, 0.08, 1.4);
+  for (const l of J.drives) ribbon(l, 9, 'asphalt', 0xf4f2ee, 0.1, 1.85);
   await yield_();
-  for (const l of J.paths) ribbon(l, 3.2, 'asphalt', 0xb4b0a8, 0.12);
-  for (const l of J.bridle) ribbon(l, 3.6, 'concrete', 0xc8a77c, 0.11);
+  for (const l of J.paths) ribbon(l, 3.2, 'asphalt', 0xf2efe8, 0.12, 2.45);
+  for (const l of J.bridle) ribbon(l, 3.6, 'concrete', 0xd9b98c, 0.11, 1.05);
   for (const l of J.steps) ribbon(l, 3, 'stone', 0xd2cab8, 0.14);
   await yield_();
 
@@ -231,7 +233,7 @@ export async function buildPark(data: ParkData, opts: { drawDistance: number; on
     for (const [i, j, k] of tris) a.idx.push(vs[i], vs[k], vs[j]);
     if (a.empty) continue;
     const g = a.geometry();
-    const mesh = new THREE.Mesh(g, material('water'));
+    const mesh = new THREE.Mesh(g, waterMaterial());
     mesh.name = `park:water:${w.n ?? ''}`;
     mesh.renderOrder = 2;
     group.add(mesh);
@@ -464,6 +466,44 @@ export async function buildPark(data: ParkData, opts: { drawDistance: number; on
     },
   };
 }
+
+let waterMat: THREE.MeshBasicMaterial | null = null;
+/**
+ * Lake water: deep green-blue looking down, the sky at grazing angles (Fresnel), with
+ * slow ripples that break up the reflection. Unlit and cheap: no reflection pass.
+ */
+function waterMaterial(): THREE.MeshBasicMaterial {
+  if (waterMat) return waterMat;
+  const m = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.94 });
+  const uniforms = { uTime: { value: 0 } };
+  m.onBeforeCompile = (sh) => {
+    sh.uniforms.uTime = uniforms.uTime;
+    sh.vertexShader = sh.vertexShader
+      .replace('#include <common>', '#include <common>\nvarying vec3 vWPos;')
+      .replace('#include <project_vertex>', '#include <project_vertex>\n  vWPos = (modelMatrix * vec4(transformed, 1.0)).xyz;');
+    sh.fragmentShader = sh.fragmentShader
+      .replace('#include <common>', '#include <common>\nvarying vec3 vWPos;\nuniform float uTime;')
+      .replace('#include <color_fragment>', `
+        vec2 p = vWPos.xz;
+        float r1 = sin(p.x * 0.9 + uTime * 0.8) * sin(p.y * 0.7 - uTime * 0.6);
+        float r2 = sin(p.x * 2.3 - p.y * 1.7 + uTime * 1.3) * 0.5;
+        vec3 n = normalize(vec3((r1 + r2) * 0.05, 1.0, (r1 - r2) * 0.05));
+        vec3 V = normalize(cameraPosition - vWPos);
+        float fres = 0.08 + 0.92 * pow(1.0 - max(dot(n, V), 0.0), 4.0);
+        vec3 deep = vec3(0.16, 0.27, 0.27);
+        vec3 sky = vec3(0.78, 0.86, 0.93);
+        vec3 c = mix(deep, sky, fres);
+        // A soft sun glint.
+        vec3 R = reflect(-V, n);
+        c += vec3(1.0, 0.95, 0.85) * pow(max(dot(R, normalize(vec3(-0.55, 0.75, 0.35))), 0.0), 120.0) * 0.6;
+        diffuseColor.rgb = c;`);
+  };
+  m.userData.tick = (t: number) => { uniforms.uTime.value = t; };
+  waterMat = m;
+  return m;
+}
+/** Advance the lake ripples. */
+export function tickWater(t: number) { (waterMat?.userData.tick as ((t: number) => void) | undefined)?.(t); }
 
 /** A soft tree silhouette for the far cards: canopy blob over a trunk, white so instance colour tints it. */
 function treeCardTexture(): THREE.CanvasTexture {
