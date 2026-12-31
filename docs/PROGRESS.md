@@ -242,6 +242,7 @@ Found and fixed during the pass:
 - **Throwing off catwalks.** Catwalk and balcony railings collide, so a shove can't knock a carrier off a catwalk yet (brief §19).
 - **Physics.** Thrown objects use simple server kinematics with a crude wall test. They can rest on top of exhibits but do not bounce.
 - **Audio.** Remote footsteps use the remote player's height to pick the surface. Audio is fully synthesised: no recorded SFX or music yet.
+- **Displacement.** Stone, marble, sandstone, block and concrete have per-pixel displacement (desktop: parallax; Quest: relief shading). Verified by screenshot; not verified in headset. Before/after shots in `docs/screens/compare/displacement/`.
 - **Atmosphere.** Not done: dust motes, floor reflections/sheen cubemap, LOD.
 - **Quality tiers.** `desktop-high` differs only in pixel ratio: no real-time shadows or bloom yet.
 - **Placeholder name.** The facade inscription reads "THE MUSEUM" until a name is chosen.

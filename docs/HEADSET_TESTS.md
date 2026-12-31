@@ -135,3 +135,9 @@ I can't put on a Quest, so this is your checklist. Run it after each milestone, 
 
 - [ ] **After hours.** Start Insurance Fraud: does the museum feel closed and sunset-lit, yet still bright enough to see the price tags, the guards and their vision cones?
 - [ ] **Back to day.** After the round, is the lobby back to full daylight?
+
+## Displacement
+
+- [ ] **Quest frame rate.** Stand in the Great Hall facing a wall, then in the Egyptian corridor. Still 72 fps? Quest only does relief shading, but this is the first per-pixel cost on world materials.
+- [ ] **Wall joints (desktop).** Walk past a limestone wall at arm's length. Do the joints look cut into the stone, and do they shift as you move rather than swim?
+- [ ] **Grazing angles.** Look along a wall almost edge-on. Any shimmering or smearing near the far end?

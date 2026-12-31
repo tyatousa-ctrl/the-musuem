@@ -268,13 +268,23 @@ function coursedHeight(g: CanvasRenderingContext2D, s: number, rand: () => numbe
   }
 }
 
-/** Chisel and tooling marks: small soft dabs above and below the face. */
+/**
+ * Stone surface: broad soft undulation, then fine grain and short chisel
+ * strokes. Kept small and shallow; round pits read as foam, not stone.
+ */
 function tooling(g: CanvasRenderingContext2D, s: number, rand: () => number, n: number, amp: number) {
-  for (let i = 0; i < n; i++) {
-    const up = rand() < 0.5;
-    g.fillStyle = up ? `rgba(255,255,255,${rand() * amp})` : `rgba(0,0,0,${rand() * amp})`;
-    const r = 1 + rand() * 3;
-    g.beginPath(); g.arc(rand() * s, rand() * s, r, 0, Math.PI * 2); g.fill();
+  const dab = (x: number, y: number, r: number, a: number) => {
+    g.fillStyle = rand() < 0.5 ? `rgba(255,255,255,${a})` : `rgba(0,0,0,${a})`;
+    g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill();
+  };
+  for (let i = 0; i < n / 40; i++) dab(rand() * s, rand() * s, s * (0.02 + rand() * 0.05), amp * 0.35 * rand());
+  for (let i = 0; i < n; i++) dab(rand() * s, rand() * s, 0.5 + rand() * 0.9, amp * 0.6 * rand());
+  g.lineCap = 'round';
+  for (let i = 0; i < n / 8; i++) {
+    const x = rand() * s, y = rand() * s, a = (rand() - 0.5) * 0.6 + (rand() < 0.5 ? 0 : Math.PI / 2), l = 2 + rand() * 5;
+    g.strokeStyle = `rgba(0,0,0,${amp * 0.5 * rand()})`;
+    g.lineWidth = 0.8 + rand() * 0.8;
+    g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); g.stroke();
   }
 }
 
