@@ -26,8 +26,8 @@ jobs:
       # The branch this change builds on (its "before"). gfx/normal-maps builds on
       # gfx/displacement, which is not merged yet; set back to feat/first-playable after.
       # park/central-park builds on gfx/normal-maps (not merged yet).
-      BASE_REF: gfx/normal-maps
-      SHOTS: park.fifth park.eastdrive park.reservoir park.greatlawn park.bethesda park.aerial bikes.met exterior.steps
+      BASE_REF: park/central-park
+      SHOTS: paintings.enfilade gfx.gallery modern.gallery american.wing egypt.mastaba cultures.hall
     steps:
       - uses: actions/checkout@v4
         with:
@@ -47,6 +47,12 @@ jobs:
 
       - name: Install (this branch)
         run: npm ci
+      - name: Fetch Met art (only when it isn't in the repo yet)
+        run: |
+          if [ ! -f client/public/assets/art/paintings.json ]; then
+            npx -w tools playwright install --with-deps chromium
+            npm run fetch-art -w tools
+          fi
       - name: Install (base branch)
         run: |
           git worktree add ../before "origin/$BASE_REF"
@@ -90,6 +96,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
           git add "$OUT" client/public/assets/textures docs/CREDITS.md
+          git add client/public/assets/art docs/CREDITS-art.md 2>/dev/null || true
           git commit -m "Before/after screenshots: $CHANGE ($(git rev-parse --short HEAD)) [skip ci]" || exit 0
           git push origin "HEAD:$GITHUB_REF_NAME"
 
