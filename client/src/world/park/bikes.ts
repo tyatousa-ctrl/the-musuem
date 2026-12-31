@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
-import { DOCKS, consolePos, slotsOf, type BikeKind, type Slot } from '@museum/shared';
+import { DOCKS, consolePos, slotsOf, type BikeKind, type DockSlot } from '@museum/shared';
 
 /**
  * Citi Bike models and docks, built from simple parts with colours baked into
@@ -125,10 +125,10 @@ export const bikeMaterial = new THREE.MeshBasicMaterial({ vertexColors: true });
  * console beside each slot (screen, key slot), and a kiosk at one end. Returns the
  * meshes and where each slot's status light is, for the light instances.
  */
-export function buildDocks(groundAt: (x: number, z: number) => number): { group: THREE.Group; lights: { slot: Slot; pos: THREE.Vector3 }[] } {
+export function buildDocks(groundAt: (x: number, z: number) => number): { group: THREE.Group; lights: { slot: DockSlot; pos: THREE.Vector3 }[] } {
   const group = new THREE.Group();
   group.name = 'bikes:docks';
-  const lights: { slot: Slot; pos: THREE.Vector3 }[] = [];
+  const lights: { slot: DockSlot; pos: THREE.Vector3 }[] = [];
   for (const d of DOCKS) {
     const slots = slotsOf(d.id);
     if (!slots.length) continue;

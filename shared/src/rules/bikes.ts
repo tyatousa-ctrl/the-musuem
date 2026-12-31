@@ -22,27 +22,27 @@ export const BIKE = {
   consoleReach: 2.4,
   /** Ride within this of an empty slot to dock, m. */
   dockReach: 1.4,
-  /** Slot spacing along the dock, m. */
+  /** DockSlot spacing along the dock, m. */
   slotSpacing: 0.9,
   /** Share of each dock filled at the start, and of those, every Nth is an e-bike. */
   fill: 0.55,
   ebikeEvery: 3,
 } as const;
 
-export interface Slot { dockId: string; index: number; x: number; z: number; /** facing of a docked bike (front wheel into the dock) */ yaw: number }
+export interface DockSlot { dockId: string; index: number; x: number; z: number; /** facing of a docked bike (front wheel into the dock) */ yaw: number }
 
 /**
  * Slots for a dock. Stations on the avenues (Fifth, Central Park West) run north-south
  * along the kerb; on 59th and 110th Streets they run east-west. Bikes face the kerb.
  */
-export function dockSlots(d: Dock): Slot[] {
+export function dockSlots(d: Dock): DockSlot[] {
   const { x0, x1, z0, z1 } = PARK_BOUNDS;
   // Nearest edge of the data box decides the orientation (the box is the park plus a margin on each side).
   const dx = Math.min(Math.abs(d.x - x0), Math.abs(d.x - x1)) / (x1 - x0);
   const dz = Math.min(Math.abs(d.z - z0), Math.abs(d.z - z1)) / (z1 - z0);
   const alongZ = d.id === 'met' || dx < dz;
   const n = Math.max(1, d.cap);
-  const out: Slot[] = [];
+  const out: DockSlot[] = [];
   for (let i = 0; i < n; i++) {
     const t = (i - (n - 1) / 2) * BIKE.slotSpacing;
     // Front wheels toward the street side: east (+x) faces yaw -90° in the museum's frame.
@@ -72,8 +72,8 @@ export function initialFleet(docks: readonly Dock[] = DOCKS): BikeInit[] {
   return out;
 }
 
-const slotCache = new Map<string, Slot[]>();
-export function slotsOf(dockId: string): Slot[] {
+const slotCache = new Map<string, DockSlot[]>();
+export function slotsOf(dockId: string): DockSlot[] {
   let s = slotCache.get(dockId);
   if (!s) {
     const d = DOCKS.find((x) => x.id === dockId);
@@ -84,14 +84,14 @@ export function slotsOf(dockId: string): Slot[] {
 }
 
 /** Console position for a slot: beside the bike's front wheel, toward the kerb. */
-export function consolePos(s: Slot): [number, number] {
+export function consolePos(s: DockSlot): [number, number] {
   const f = 0.95; // m ahead of the slot centre along the bike's facing
   return [s.x - Math.sin(s.yaw) * f, s.z - Math.cos(s.yaw) * f];
 }
 
 /** Nearest empty slot within reach of (x, z), given which slots are taken. */
-export function nearestFreeSlot(x: number, z: number, taken: (dockId: string, index: number) => boolean, reach: number = BIKE.dockReach): Slot | null {
-  let best: Slot | null = null, bestD = reach;
+export function nearestFreeSlot(x: number, z: number, taken: (dockId: string, index: number) => boolean, reach: number = BIKE.dockReach): DockSlot | null {
+  let best: DockSlot | null = null, bestD = reach;
   for (const d of DOCKS) {
     if (Math.abs(d.x - x) > 30 || Math.abs(d.z - z) > 30) continue;
     for (const s of slotsOf(d.id)) {

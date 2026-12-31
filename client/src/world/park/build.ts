@@ -64,7 +64,7 @@ class Acc {
   }
 }
 
-interface Chunk { cx: number; cz: number; center: THREE.Vector3; group: THREE.Group; near: THREE.Object3D[]; far: THREE.Object3D[] }
+interface Chunk { cx: number; cz: number; center: THREE.Vector3; group: THREE.Group; near: THREE.Object3D[]; mid: THREE.Object3D[]; far: THREE.Object3D[] }
 
 const UP = new THREE.Vector3(0, 1, 0);
 const tmpN = new THREE.Vector3();
@@ -355,7 +355,7 @@ export async function buildPark(data: ParkData, opts: { drawDistance: number; on
       g.add(mesh);
     }
     group.add(g);
-    chunks.push({ cx, cz, center: new THREE.Vector3(bx0 + (cx + 0.5) * CHUNK, 0, bz0 + (cz + 0.5) * CHUNK), group: g, near: [], far: [] });
+    chunks.push({ cx, cz, center: new THREE.Vector3(bx0 + (cx + 0.5) * CHUNK, 0, bz0 + (cz + 0.5) * CHUNK), group: g, near: [], mid: [], far: [] });
   }
   // Ribbons are lifted 6-14 cm above the ground (shared materials: no polygon offset, it would move the museum's walls too).
 
@@ -376,19 +376,55 @@ export async function buildPark(data: ParkData, opts: { drawDistance: number; on
     const p = cov === COVER.woods ? 0.3 : cov === COVER.ground ? 0.05 : cov === COVER.lawn ? 0.004 : 0;
     if (p && rand() < p) addTree(data.x0 + (ix + rand() - 0.5) * data.res, data.z0 + (iz + rand() - 0.5) * data.res, 0.75 + rand() * 0.7);
   }
-  const treeNear = (() => {
-    const trunk = new THREE.CylinderGeometry(0.22, 0.32, 5, 5); trunk.translate(0, 2.5, 0);
-    const canopy = new THREE.IcosahedronGeometry(4.2, 1); canopy.scale(1, 0.9, 1); canopy.translate(0, 8, 0);
-    const paint = (g: THREE.BufferGeometry, c: number, dark: number) => {
-      const n = g.attributes.normal as THREE.BufferAttribute, cols: number[] = [];
-      const base = new THREE.Color(c);
-      for (let i = 0; i < n.count; i++) { tmpN.fromBufferAttribute(n, i); shade(tmpN, base, tmpC); tmpC.multiplyScalar(dark); cols.push(tmpC.r, tmpC.g, tmpC.b); }
-      g.setAttribute('color', new THREE.Float32BufferAttribute(cols, 3));
-      g.deleteAttribute('uv');
+  // A broadleaf park tree (oak, plane, elm): a forked trunk and a canopy of irregular
+  // clumps, lit brighter on top and darker underneath. Two levels of detail plus cards.
+  const treeModel = (clumps: [number, number, number, number][], branches: boolean) => {
+    const parts: THREE.BufferGeometry[] = [];
+    const bark = new THREE.Color(0x4f4032);
+    const paintTo = (g: THREE.BufferGeometry, fn: (y: number, n: THREE.Vector3) => THREE.Color) => {
+      const geo = g.index ? g.toNonIndexed() : g;
+      geo.deleteAttribute('uv');
+      const pos = geo.attributes.position as THREE.BufferAttribute, nor = geo.attributes.normal as THREE.BufferAttribute;
+      const cols = new Float32Array(pos.count * 3);
+      for (let i = 0; i < pos.count; i++) { tmpN.fromBufferAttribute(nor, i); const c = fn(pos.getY(i), tmpN); cols.set([c.r, c.g, c.b], i * 3); }
+      geo.setAttribute('color', new THREE.BufferAttribute(cols, 3));
+      return geo;
     };
-    paint(trunk, 0x5a4a3a, 1); paint(canopy, 0x6f8f45, 1);
-    return mergeGeometries([trunk.toNonIndexed(), canopy.toNonIndexed()])!;
-  })();
+    const limb = (ax: number, ay: number, az: number, bx: number, by: number, bz: number, r0: number, r1: number) => {
+      const a = new THREE.Vector3(ax, ay, az), b = new THREE.Vector3(bx, by, bz), len = a.distanceTo(b);
+      const g = new THREE.CylinderGeometry(r1, r0, len, 5, 1); g.translate(0, len / 2, 0);
+      g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(UP, b.clone().sub(a).normalize())); g.translate(ax, ay, az);
+      parts.push(paintTo(g, (_y, n) => shade(n, bark, tmpC)));
+    };
+    limb(0, -0.3, 0, 0, 4.2, 0, 0.36, 0.26);
+    if (branches) { limb(0, 3.9, 0, 1.5, 6.6, 0.4, 0.2, 0.1); limb(0, 3.9, 0, -1.3, 6.8, -0.6, 0.2, 0.1); limb(0, 4.0, 0, 0.2, 7.2, 1.4, 0.18, 0.09); }
+    const leaf = new THREE.Color(0x5f8a3c), out = new THREE.Color();
+    clumps.forEach(([x, y, z, r], k) => {
+      const g = new THREE.IcosahedronGeometry(r, 0);
+      // Lumpy, not a ball.
+      const pp = g.attributes.position as THREE.BufferAttribute;
+      for (let i = 0; i < pp.count; i++) {
+        // Keyed by position so the corners shared between faces move together (no cracks).
+        const hsh = Math.abs(Math.round(pp.getX(i) * 997) * 73856093 ^ Math.round(pp.getY(i) * 997) * 19349663 ^ Math.round(pp.getZ(i) * 997) * 83492791 ^ k * 2654435761);
+        const j = 0.82 + ((hsh % 997) / 997) * 0.36;
+        pp.setXYZ(i, pp.getX(i) * j, pp.getY(i) * j * 0.85, pp.getZ(i) * j);
+      }
+      g.computeVertexNormals();
+      g.translate(x, y, z);
+      const tone = 0.88 + ((k * 37) % 11) / 11 * 0.24;
+      parts.push(paintTo(g, (py, n) => {
+        const up = THREE.MathUtils.clamp((py - 5.5) / 5.5, 0, 1);           // darker inside and underneath
+        const sun = Math.max(0, n.dot(SUN));
+        return out.copy(leaf).multiplyScalar((0.5 + 0.35 * up + 0.35 * sun) * tone);
+      }));
+    });
+    return mergeGeometries(parts)!;
+  };
+  const treeNear = treeModel([
+    [0, 8.4, 0, 3.0], [2.4, 7.6, 0.6, 2.3], [-2.2, 7.8, -0.8, 2.4], [0.7, 7.4, 2.3, 2.2], [-0.8, 7.5, -2.4, 2.2],
+    [1.4, 9.9, -0.6, 2.2], [-1.2, 10.1, 0.9, 2.0], [0.2, 6.5, 0.1, 2.4],
+  ], true);
+  const treeMid = treeModel([[0, 8.3, 0, 3.6], [2.0, 7.6, 0.4, 2.6], [-1.8, 7.9, -0.5, 2.6], [0.1, 9.9, 0.2, 2.5]], false);
   const treeFar = (() => {
     // Two crossed quads with a canopy blob and trunk, from a tiny canvas.
     const g = new THREE.BufferGeometry();
@@ -410,19 +446,22 @@ export async function buildPark(data: ParkData, opts: { drawDistance: number; on
   const tint = new THREE.Color();
   for (const [c, list] of byChunk) {
     const near = new THREE.InstancedMesh(treeNear, nearMat, list.length);
+    const mid = new THREE.InstancedMesh(treeMid, nearMat, list.length);
     const far = new THREE.InstancedMesh(treeFar, farMat, list.length);
     list.forEach((t, i) => {
       Q.setFromAxisAngle(UP, t.tint * Math.PI * 2);
-      S.setScalar(t.s); T.set(t.x, t.y - 0.2, t.z);
+      // Each tree its own proportions: some broad, some tall.
+      const w = 0.85 + ((t.tint * 9301) % 1) * 0.35, h = 0.85 + ((t.tint * 4973) % 1) * 0.4;
+      S.set(t.s * w, t.s * h, t.s * w); T.set(t.x, t.y - 0.2, t.z);
       M.compose(T, Q, S);
-      near.setMatrixAt(i, M); far.setMatrixAt(i, M);
-      tint.setHSL(0.22 + t.tint * 0.08, 0.35 + t.tint * 0.15, 0.75 + t.tint * 0.25);
-      near.setColorAt(i, tint); far.setColorAt(i, tint);
+      near.setMatrixAt(i, M); mid.setMatrixAt(i, M); far.setMatrixAt(i, M);
+      tint.setHSL(0.24 + t.tint * 0.07, 0.25 + t.tint * 0.2, 0.82 + t.tint * 0.2);
+      near.setColorAt(i, tint); mid.setColorAt(i, tint); far.setColorAt(i, tint);
     });
-    near.computeBoundingSphere(); far.computeBoundingSphere();
-    near.name = 'park:trees:near'; far.name = 'park:trees:far';
-    chunks[c].group.add(near, far);
-    chunks[c].near.push(near); chunks[c].far.push(far);
+    near.computeBoundingSphere(); mid.computeBoundingSphere(); far.computeBoundingSphere();
+    near.name = 'park:trees:near'; mid.name = 'park:trees:mid'; far.name = 'park:trees:far';
+    chunks[c].group.add(near, mid, far);
+    chunks[c].near.push(near); chunks[c].mid.push(mid); chunks[c].far.push(far);
   }
 
   // ── Skyline (always drawn, no fog: towers are visible from everywhere).
@@ -440,7 +479,8 @@ export async function buildPark(data: ParkData, opts: { drawDistance: number; on
   }
 
   let drawDistance = opts.drawDistance;
-  const NEAR_TREES = 170;
+  // Detailed trees in the chunks you're in or next to; simpler ones further out; cards beyond.
+  const NEAR_TREES = 40, MID_TREES = 170;
   return {
     group, collider, data,
     setDrawDistance(d) { drawDistance = d; },
@@ -450,9 +490,10 @@ export async function buildPark(data: ParkData, opts: { drawDistance: number; on
         const vis = d < drawDistance;
         ch.group.visible = vis;
         if (!vis) continue;
-        const nearTrees = d < NEAR_TREES;
-        for (const o of ch.near) o.visible = nearTrees;
-        for (const o of ch.far) o.visible = !nearTrees;
+        const lod = d < NEAR_TREES ? 0 : d < MID_TREES ? 1 : 2;
+        for (const o of ch.near) o.visible = lod === 0;
+        for (const o of ch.mid) o.visible = lod === 1;
+        for (const o of ch.far) o.visible = lod === 2;
       }
       for (const w of waterMeshes) w.mesh.visible = Math.hypot(w.center.x - viewer.x, w.center.z - viewer.z) - w.radius < drawDistance;
     },
@@ -508,19 +549,21 @@ export function tickWater(t: number) { (waterMat?.userData.tick as ((t: number) 
 /** A soft tree silhouette for the far cards: canopy blob over a trunk, white so instance colour tints it. */
 function treeCardTexture(): THREE.CanvasTexture {
   const c = document.createElement('canvas');
-  c.width = 64; c.height = 128;
+  c.width = 128; c.height = 256;
   const g = c.getContext('2d')!;
-  g.fillStyle = '#6e5a46';
-  g.fillRect(29, 70, 6, 58);
+  g.fillStyle = '#5a4838';
+  g.beginPath(); g.moveTo(58, 256); g.lineTo(70, 256); g.lineTo(67, 120); g.lineTo(61, 120); g.fill();
   const r = seeded(7);
-  for (let i = 0; i < 70; i++) {
-    const x = 32 + (r() - 0.5) * 50, y = 44 + (r() - 0.5) * 60, s = 6 + r() * 9;
-    const v = 95 + Math.floor(r() * 60);
-    g.fillStyle = `rgb(${v - 20},${v + 25},${v - 40})`;
-    g.beginPath(); g.arc(x, y, s, 0, Math.PI * 2); g.fill();
+  // Canopy clumps, darker low and inside, lighter on top and to the sun side.
+  for (let i = 0; i < 260; i++) {
+    const a = r() * Math.PI * 2, d = Math.sqrt(r());
+    const x = 64 + Math.cos(a) * d * 54, y = 88 + Math.sin(a) * d * 70;
+    const up = 1 - y / 170, sun = (x - 40) / 90;
+    const v = 70 + up * 70 + sun * 25 + r() * 25;
+    g.fillStyle = `rgb(${Math.round(v * 0.72)},${Math.round(v * 1.05)},${Math.round(v * 0.5)})`;
+    g.beginPath(); g.arc(x, y, 5 + r() * 9, 0, Math.PI * 2); g.fill();
   }
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace;
   return t;
 }
-
