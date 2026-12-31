@@ -403,7 +403,7 @@ LOOP_WAYPOINTS = [
     (40.7860, -73.9580, 'East Drive'),   # 90th
 ]
 # Cross drives and spurs that are not part of the loop.
-NOT_LOOP = ('Terrace Drive', 'Former Drive', 'Central Park Driveway')
+NOT_LOOP = ('Terrace Drive',)
 
 
 def loop_via_waypoints(drive_ways: list[dict], fr: Frame) -> tuple[np.ndarray, list[str]]:
