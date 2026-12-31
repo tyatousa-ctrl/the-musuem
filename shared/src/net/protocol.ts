@@ -57,6 +57,16 @@ export interface ClientMessages {
   elevator: { id: string; floor: number };
   /** Press the call button beside an elevator's door on your floor. */
   callElevator: { id: string; floor: number };
+  /** Key fob into the console beside a docked bike: yellow for 4 s, then green and released. */
+  bikeUnlock: { bikeId: string };
+  /** Take a released (green) or parked bike. */
+  bikeMount: { bikeId: string };
+  /** The rider's bike, sent with each pose while riding. */
+  bikeRide: { x: number; y: number; z: number; yaw: number; speed: number };
+  /** Get off and leave the bike where it stands. */
+  bikeLeave: Record<string, never>;
+  /** Ride into an empty slot to return the bike. */
+  bikeDock: Record<string, never>;
   selectMode: { mode: ModeId };
   setSetting: { key: string; value: number | string | boolean };
   startRound: Record<string, never>;
@@ -88,6 +98,8 @@ export interface ServerEvents {
   /** Crowd Control moments, for sounds and pop-ups. */
   crowd: { type: 'touched' | 'bonked' | 'routed' | 'wrongExit' | 'breach' | 'filming'; effect?: string; pos: [number, number, number] };
   grabRejected: { objectId: string; hand: Hand };
+  /** Citi Bike moments, for the console light, beeps and the dock clunk. */
+  bike: { type: 'unlocking' | 'unlocked' | 'relocked' | 'docked' | 'denied'; bikeId: string; pos: [number, number, number]; playerId: string };
   pong: { t: number; server: number };
 }
 

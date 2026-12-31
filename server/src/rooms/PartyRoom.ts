@@ -5,6 +5,7 @@ import {
 } from '@museum/shared';
 import { DoorT, PartyState, PlayerT, PoseT } from '../state/schema.js';
 import { Systems, feetPos } from '../systems/index.js';
+import { BikeSystem } from '../systems/bikes.js';
 import { MODE_FACTORIES } from '../modes/index.js';
 import type { ModeContext, ServerMode } from '../modes/types.js';
 
@@ -22,6 +23,7 @@ export class PartyRoom extends Room<{ state: PartyState }> {
   /** MUSEUM_TUNABLES (JSON) overrides defaults, for tests and server-side tuning. Never set by clients. */
   private tunables: Tunables = cloneTunables(process.env.MUSEUM_TUNABLES ? JSON.parse(process.env.MUSEUM_TUNABLES) : undefined);
   private systems!: Systems;
+  private bikes!: BikeSystem;
   private ctx!: ModeContext;
   private mode: ServerMode | null = null;
   private clientsByPlayer = new Map<string, Client>();
@@ -45,6 +47,7 @@ export class PartyRoom extends Room<{ state: PartyState }> {
     this.ctx = this.makeContext();
     this.systems = new Systems(state, museum, this.tunables, () => this.ctx, () => this.mode);
     this.ctx.systems = this.systems;
+    this.bikes = new BikeSystem(state, (type, msg) => this.broadcast(type, msg));
     this.spawnLobbyProps();
 
     this.setSimulationInterval((dt) => this.tick(dt), 1000 / this.tunables.net.serverTickHz);
@@ -141,6 +144,7 @@ export class PartyRoom extends Room<{ state: PartyState }> {
     if (!p) return;
 
     this.systems.objects.dropAll(p, feetPos(p));
+    this.bikes.dropRider(p);
     this.mode?.onPlayerLeave(this.ctx, p);
     this.state.players.delete(id);
     this.announceAll(`${p.name} left.`, 'info');
@@ -197,6 +201,11 @@ export class PartyRoom extends Room<{ state: PartyState }> {
       if (target) this.systems.combat.hit(p, target, m.kind === 'bonk' ? 'bonk' : 'shove', num(m.speed), vec(m.dir));
     });
     this.on('elevator', (p, m) => this.systems.elevators.press(p, String(m.id), Number(m.floor)));
+    this.on('bikeUnlock', (p, m) => this.bikes.unlock(p, String(m.bikeId)));
+    this.on('bikeMount', (p, m) => this.bikes.mount(p, String(m.bikeId)));
+    this.on('bikeRide', (p, m) => this.bikes.ride(p, { x: Number(m.x), y: Number(m.y), z: Number(m.z), yaw: Number(m.yaw), speed: Number(m.speed) }));
+    this.on('bikeLeave', (p) => this.bikes.leave(p));
+    this.on('bikeDock', (p) => this.bikes.dock(p));
     this.on('callElevator', (p, m) => this.systems.elevators.call(p, String(m.id), Number(m.floor)));
     this.on('touchAgent', (p, m) => {
       if (this.state.phase === 'playing') this.mode?.onRequest?.(this.ctx, p, 'touchAgent', { id: String(m.id) });
@@ -305,6 +314,7 @@ export class PartyRoom extends Room<{ state: PartyState }> {
     const now = Date.now();
     this.state.serverNow = now;
     this.systems.tick(dtMs);
+    this.bikes.tick();
     const phase = this.state.phase;
     if (phase === 'countdown' && now >= this.state.phaseEndsAt) {
       this.state.phase = 'playing';
@@ -369,6 +379,8 @@ export class PartyRoom extends Room<{ state: PartyState }> {
 
   /** Move a player: the client owns its pose, so the server tells it where to go. */
   private teleport(p: PlayerT, spawn: Spawn, opts: { fade?: boolean; keepYaw?: boolean } = {}) {
+    // Elevators carry you; anything else (round start, respawn) takes you off a bike.
+    if (!opts.keepYaw) this.bikes?.leave(p);
     this.teleportGrace.set(p.id, Date.now() + 1500);
     p.head.px = spawn.pos[0]; p.head.py = spawn.pos[1] + 1.6; p.head.pz = spawn.pos[2];
     p.feetY = spawn.pos[1];

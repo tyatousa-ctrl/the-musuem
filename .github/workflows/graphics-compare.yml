@@ -27,7 +27,7 @@ jobs:
       # gfx/displacement, which is not merged yet; set back to feat/first-playable after.
       # park/central-park builds on gfx/normal-maps (not merged yet).
       BASE_REF: gfx/normal-maps
-      SHOTS: park.fifth park.eastdrive park.reservoir park.greatlawn park.bethesda park.aerial exterior.steps north.temple
+      SHOTS: park.fifth park.eastdrive park.reservoir park.greatlawn park.bethesda park.aerial bikes.met exterior.steps
     steps:
       - uses: actions/checkout@v4
         with:

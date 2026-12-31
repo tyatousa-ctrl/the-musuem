@@ -7,6 +7,7 @@ import { getIdentity } from './core/identity';
 import { buildWorld, type World } from './world/world';
 import { loadPhotoSurfaces, radialTexture } from './world/textures';
 import { setSurfaceQuality } from './world/surface';
+import { BikeController } from './player/riding';
 import { BOOKMARKS } from './debug/bookmarks';
 import { PerfHud } from './debug/perf';
 import { DesktopInput, XRInput, emptyActions, type Actions } from './player/input';
@@ -43,6 +44,8 @@ export class Game {
   readonly renderer: THREE.WebGLRenderer;
   readonly scene = new THREE.Scene();
   private parkFog: THREE.Fog | null = null;
+  private bikes: BikeController | null = null;
+  private bikeHead = new THREE.Vector3();
   readonly camera = new THREE.PerspectiveCamera(75, innerWidth / innerHeight, 0.05, 1500);
   world!: World;
   player!: Player;
@@ -133,6 +136,17 @@ export class Game {
         isWater: (x, z) => park.isWater(x, z),
         covers: (x, z) => park.data.covers(x, z),
       };
+      // Citi Bikes: docks, the fob on your hip, riding.
+      this.bikes = new BikeController(this.player, {
+        groundAt: (x, z) => park.groundAt(x, z),
+        isWater: (x, z) => park.isWater(x, z),
+        colliders: [this.world.collider, ...(park.collider ? [park.collider] : [])],
+        send: (type, payload) => this.net?.send(type, payload as never),
+        sendRide: (x, y, z, yaw, speed) => this.net?.send('bikeRide', { x, y, z, yaw, speed }),
+        haptic: (h, strength, ms) => this.haptic(h, strength, ms),
+        hint: (text) => this.announcer.show(text, 'info'),
+      });
+      this.scene.add(this.bikes.group);
     }
     this.corner = new CornerTimer(this.camera);
     this.minimap = new MiniMap(this.scene, () => { this.mapButtonPressed = true; });
@@ -208,6 +222,12 @@ export class Game {
     net.on('ko', (m) => { this.audio.play('ko', m.pos); if (m.playerId === net.playerId) this.announcer.show('Seeing stars…', 'bad'); });
     net.on('hit', (m) => this.audio.play(m.kind === 'bonk' ? 'thud' : 'whoosh', m.pos));
     net.on('scored', () => this.audio.play('score'));
+    net.on('bike', (m) => {
+      if (m.type === 'unlocking') this.audio.play('click', m.pos);
+      else if (m.type === 'unlocked') { this.audio.play('ding', m.pos); if (m.playerId === net.playerId) this.announcer.show('Green light: grab the handlebars', 'good'); }
+      else if (m.type === 'docked') this.audio.play('thud', m.pos);
+      else if (m.type === 'denied' && m.playerId === net.playerId) this.audio.play('bad');
+    });
     net.on('grabRejected', (m) => { this.objects.rejectGrab(m.objectId); this.hands()[m.hand].heldId = ''; });
     // Lobby totem near the information desk, facing the arrivals.
     const block = museum.blocks.find((b) => b.id === 'lobbyPanel')!;
@@ -321,6 +341,7 @@ export class Game {
     // Late joiners in a timed mode spectate with a free-fly camera on desktop (brief §12.3).
     const spectating = me?.status === 'spectating';
 
+    this.bikes?.update(dt, a, this.net?.state, this.net?.playerId ?? '', this.player.hands, xr, this.player.headPosition(this.bikeHead));
     if ((this.spectate || spectating) && !xr) this.flyCamera(dt, a);
     else this.player.update(dt, a, this.menu.open);
 

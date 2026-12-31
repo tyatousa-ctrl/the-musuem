@@ -141,3 +141,19 @@ I can't put on a Quest, so this is your checklist. Run it after each milestone, 
 - [ ] **Quest frame rate.** Stand in the Great Hall facing a wall, then in the Egyptian corridor. Still 72 fps? Quest only does relief shading, but this is the first per-pixel cost on world materials.
 - [ ] **Wall joints (desktop).** Walk past a limestone wall at arm's length. Do the joints look cut into the stone, and do they shift as you move rather than swim?
 - [ ] **Grazing angles.** Look along a wall almost edge-on. Any shimmering or smearing near the far end?
+
+## Central Park
+
+- [ ] **Frame rate outdoors.** Walk from the plaza north along Fifth Avenue into the park, then stand on the Great Lawn and look south toward the skyline. Still 72 fps? (Quest draw distance 280 m.)
+- [ ] **Ground.** Walk up and down a hill (Cedar Hill, or the slope behind the Met). Do your feet stay on the ground without bouncing or sinking?
+- [ ] **Haze.** Is the edge of the drawn park hidden by the haze, or do you see chunks pop in?
+- [ ] **Scale.** Does the park feel the right size, and does the Met read as the Met from the East Drive?
+
+## Citi Bikes
+
+- [ ] **Fob.** Can you find the fob on your left hip without looking, and grab it?
+- [ ] **Console.** Does pushing the fob into the console's key slot register first time? Is the yellow-then-green light readable in daylight?
+- [ ] **Handlebars.** Grabbing a grip to mount, then steering by turning the bars: natural, too twitchy, or too slow?
+- [ ] **Comfort.** Ride the East Drive at full speed on an e-bike, including a turn. Any discomfort? Is the vignette enough?
+- [ ] **Hills.** Ride up Harlem Hill on a classic: does it feel like work? Coast down: does it feel fast but safe?
+- [ ] **Docking.** Ride into an empty slot at a dock and press A: does it dock?

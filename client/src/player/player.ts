@@ -40,6 +40,16 @@ export class Player {
   smoothTurn = loadPref('smoothTurn', false);
   private lastSafe = new THREE.Vector3();
   dynamicBoxes: DynamicBox[] = [];
+  /** Riding a bike: saddle position, bike heading and velocity (set each frame by the ride controller). */
+  ride: { x: number; y: number; z: number; yaw: number; vx: number; vz: number } | null = null;
+  private rideYaw: number | null = null;
+  /** Put the player down somewhere safe (getting off a bike). */
+  placeAt(x: number, y: number, z: number) {
+    this.headPosition(headWorld);
+    this.rig.position.set(x - (headWorld.x - this.rig.position.x), y, z - (headWorld.z - this.rig.position.z));
+    this.velocity.set(0, 0, 0);
+    this.lastSafe.copy(this.rig.position);
+  }
   /**
    * Outdoors beyond the museum's rooms (Central Park): extra colliders (walls,
    * buildings), ground from a height grid, and lakes you can't walk into.
@@ -239,6 +249,25 @@ export class Player {
     }
     this.rig.rotation.y = this.yaw;
 
+    // On a bike (park/riding.ts sets `ride`): the rig rides on it and turns with it; no walking.
+    if (this.ride) {
+      const r = this.ride;
+      if (this.rideYaw === null) this.rideYaw = r.yaw;
+      const dYaw = r.yaw - this.rideYaw;
+      this.rideYaw = r.yaw;
+      this.yaw += dYaw;
+      this.rig.rotation.y = this.yaw;
+      // Keep the head over the saddle (in VR the head can be off-centre in the rig).
+      this.headPosition(headWorld);
+      const offX = headWorld.x - this.rig.position.x, offZ = headWorld.z - this.rig.position.z;
+      this.rig.position.set(r.x - offX, r.y, r.z - offZ);
+      this.velocity.set(r.vx, 0, r.vz);
+      this.grounded = true;
+      this.comfort(dt, xr);
+      return;
+    }
+    this.rideYaw = null;
+
     // Movement relative to where the head looks (head-relative, brief §11.2).
     const move = this.frozen > 0 || menuOpen && !xr ? 0 : 1;
     this.camera.getWorldDirection(fwd);
@@ -303,6 +332,12 @@ export class Player {
       if (this.rig.position.y < floorLimit) this.rig.position.copy(this.lastSafe);
     } else if (this.grounded && !(outside && this.outdoor!.isWater(headWorld.x, headWorld.z))) this.lastSafe.copy(this.rig.position);
 
+    this.comfort(dt, xr);
+  }
+
+  /** Head-in-wall fade and the comfort vignette (also while riding). */
+  private comfort(dt: number, xr: boolean) {
+    const p = tunables.player;
     // Head poking into a wall: fade to black and nudge the rig back (VR only; desktop can't).
     let headFade = 0;
     if (xr) {
@@ -322,7 +357,7 @@ export class Player {
     fm.opacity = this.blackout ? 1 : fm.opacity + (fTarget - fm.opacity) * Math.min(1, dt * 6);
     this.fade.visible = fm.opacity > 0.01;
     this.vignette.visible = vm.opacity > 0.01;
-  }
+    }
 
   /** Rotate the rig about the head rather than the rig origin (no sideways lurch in VR). */
   private turnAroundHead(angle: number) {

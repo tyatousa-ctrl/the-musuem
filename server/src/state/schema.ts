@@ -112,6 +112,29 @@ export const DoorT = schema({
 }, 'Door');
 export type DoorT = SchemaType<typeof DoorT>;
 
+/** A Citi Bike (shared/src/rules/bikes.ts). */
+export const BikeT = schema({
+  id: t.string().default(''),
+  /** 'classic' | 'ebike' */
+  kind: t.string().default('classic'),
+  /** 'docked' | 'unlocking' | 'ready' | 'ridden' | 'parked' */
+  status: t.string().default('docked'),
+  dockId: t.string().default(''),
+  slot: t.int16().default(-1),
+  x: t.float32().default(0), y: t.float32().default(0), z: t.float32().default(0),
+  yaw: t.float32().default(0),
+  /** Riding speed, m/s (for wheels and sounds on other players' screens). */
+  speed: t.float32().default(0),
+  rider: t.string().default(''),
+  /** Who put their fob in (unlocking / ready). */
+  unlockBy: t.string().default(''),
+  /** Server clock when unlocking finishes, or when a released bike locks itself again. */
+  until: t.number().default(0),
+  /** E-bike battery, percent. */
+  battery: t.float32().default(100),
+}, 'Bike');
+export type BikeT = SchemaType<typeof BikeT>;
+
 export const PartyState = schema({
   slug: t.string().default(''),
   hostId: t.string().default(''),
@@ -148,5 +171,6 @@ export const PartyState = schema({
   doors: t.map(DoorT),
   agents: t.map(AgentT),
   elevators: t.map(ElevatorT),
+  bikes: t.map(BikeT),
 }, 'PartyState');
 export type PartyState = SchemaType<typeof PartyState>;
