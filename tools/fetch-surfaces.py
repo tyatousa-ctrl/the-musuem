@@ -21,6 +21,7 @@ import random
 import sys
 import time
 import urllib.request
+import zipfile
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
@@ -167,6 +168,34 @@ def map_url(files: dict, names: list[str], res: str) -> str | None:
             if fmt in r:
                 return r[fmt]['url']
     return None
+
+
+class AcgSource:
+    """An ambientCG material (CC0): a zip with Color, NormalGL and Displacement maps."""
+    def __init__(self, aid: str, res: str):
+        self.id = aid
+        self.name = aid
+        self.authors = 'ambientCG'
+        self.metres = 2.0
+        size = {'1k': '1K', '2k': '2K', '4k': '4K'}.get(res, '2K')
+        raw = get(f'https://ambientcg.com/get?file={aid}_{size}-JPG.zip')
+        self.files = {}
+        with zipfile.ZipFile(io.BytesIO(raw)) as z:
+            for n in z.namelist():
+                low = n.lower()
+                for key, tag in (('col', '_color.'), ('nor', '_normalgl.'), ('hgt', '_displacement.')):
+                    if tag in low:
+                        self.files[key] = z.read(n)
+        if 'col' not in self.files or 'nor' not in self.files:
+            raise RuntimeError(f'{aid}: zip lacks colour or normal map')
+
+    def _img(self, key, mode):
+        im = Image.open(io.BytesIO(self.files[key]))
+        return np.asarray(im.convert(mode), dtype=np.float32) / 255.0
+
+    def col(self): return self._img('col', 'RGB')
+    def nor(self): return self._img('nor', 'RGB')
+    def hgt(self): return self._img('hgt', 'L') if 'hgt' in self.files else None
 
 
 class Source:
@@ -355,13 +384,21 @@ def main():
     manifest = {'stamp': st, 'materials': {}}
     credits = []
     for key, m in cfg['materials'].items():
-        aid = pick(catalog, m)
-        if not aid:
+        src = None
+        for cand in [c for c in m.get('candidates', []) if c.startswith('acg:') or c in catalog] + ([pick(catalog, {'search': m['search'], 'exclude': m.get('exclude', [])})] if m.get('search') else []):
+            if not cand:
+                continue
+            try:
+                src = AcgSource(cand[4:], res) if cand.startswith('acg:') else Source(catalog, cand, res)
+                break
+            except Exception as e:
+                print(f'{key}: {cand} unavailable ({e})')
+        if not src:
             print(f'{key}: no source found, keeping procedural')
             continue
+        aid = src.id
         print(f'{key}: {aid} ({m["mode"]})')
         try:
-            src = Source(catalog, aid, res)
             rng = random.Random(key)
             mode = m['mode']
             if mode == 'courses':
@@ -375,7 +412,7 @@ def main():
                 metres = m['metres']
             else:
                 col, nrm, h = make_direct(src, m, rng)
-                metres = src.metres
+                metres = m.get('metres', src.metres)
         except Exception as e:
             print(f'{key}: failed ({e}), keeping procedural')
             continue
@@ -383,7 +420,7 @@ def main():
         save_rgb(enc(nrm), os.path.join(OUT, f'{key}_nor.jpg'), q=92)
         entry = {
             'col': f'textures/{key}_col.jpg', 'nor': f'textures/{key}_nor.jpg', 'metres': round(metres, 3),
-            'source': {'id': aid, 'name': src.name, 'authors': src.authors, 'url': f'https://polyhaven.com/a/{aid}'},
+            'source': {'id': aid, 'name': src.name, 'authors': src.authors, 'url': src_url(src)},
         }
         pom = float(m.get('pom', 0))
         hp = os.path.join(OUT, f'{key}_hgt.png')
@@ -395,10 +432,14 @@ def main():
         elif os.path.exists(hp):
             os.remove(hp)
         manifest['materials'][key] = entry
-        credits.append(f'| {key} | [{src.name}](https://polyhaven.com/a/{aid}) | {src.authors} | CC0 (Poly Haven) |')
+        credits.append(f'| {key} | [{src.name}]({src_url(src)}) | {src.authors} | CC0 ({"ambientCG" if isinstance(src, AcgSource) else "Poly Haven"}) |')
     json.dump(manifest, open(manifest_path, 'w'), indent=2)
     write_credits(credits)
     print(f'wrote {len(manifest["materials"])} surfaces')
+
+
+def src_url(src) -> str:
+    return f'https://ambientcg.com/view?id={src.id}' if isinstance(src, AcgSource) else f'https://polyhaven.com/a/{src.id}'
 
 
 def write_credits(lines: list[str]):
