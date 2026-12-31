@@ -10,6 +10,6 @@ drives by name: {'Center Drive': 916, 'Central Park Driveway': 200, 'East Drive'
 elevation: 30 tiles, -199.8..43.1 m
 water levels: [-23.84, -23.74, -23.04, -21.47, -21.19, -21.16, -17.7, -16.45]...
 height grid 386 x 1201 at 4.0 m; y -25.0..14.1
-loop: 11589 m (7.20 mi) via ['Center Drive', 'East Drive', 'Terrace Drive', 'West Drive']
+loop: 18524 m (11.51 mi) via ['Center Drive', 'East Drive', 'West Drive']
 docks: 25
 wrote /home/runner/work/the-musuem/the-musuem/client/public/assets/park/park.json (2.2 MB) and /home/runner/work/the-musuem/the-musuem/shared/src/park/park-meta.json
