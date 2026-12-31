@@ -1,21 +1,16 @@
 overpass query...
-  retry https://overpass-api.de/api/interpreter: <urlopen error [Errno 101] Network is unreachable>
-  retry https://overpass-api.de/api/interpreter: <urlopen error [Errno 101] Network is unreachable>
-  retry https://overpass-api.de/api/interpreter: <urlopen error [Errno 101] Network is unreachable>
-  retry https://overpass-api.de/api/interpreter: <urlopen error [Errno 101] Network is unreachable>
-overpass https://overpass-api.de/api/interpreter failed: <urlopen error [Errno 101] Network is unreachable>
-osm elements: 34438
+osm elements: 34430
 Met footprint: 1 candidates, chosen area 46191 m2
-Fifth Avenue ways: 44
+Fifth Avenue ways: 45
 Fifth Avenue bearing: 29.01 deg east of north
 anchor: Fifth Ave x=69.0 at the Met (lat 40.77952, lon -73.96354)
 park extents: x -779..60, z -2251..1846 (839 x 4097 m)
-drives by name: {'Center Drive': 917, 'Central Park Driveway': 200, 'East Drive': 5648, 'Former Drive': 396, 'Terrace Drive': 1275, 'West Drive': 5496}
-{'drives': 135, 'transverse': 73, 'paths': 1381, 'steps': 180, 'bridle': 26, 'streets': 597, 'water': 23, 'grass': 115, 'woods': 149, 'rock': 113, 'pitches': 100, 'buildings': 3851, 'trees': 3258}
+drives by name: {'Center Drive': 916, 'Central Park Driveway': 200, 'East Drive': 5648, 'Former Drive': 396, 'Terrace Drive': 1275, 'West Drive': 5496}
+{'drives': 135, 'transverse': 70, 'paths': 1384, 'steps': 180, 'bridle': 26, 'streets': 600, 'water': 23, 'grass': 115, 'woods': 149, 'rock': 113, 'pitches': 100, 'buildings': 3851, 'trees': 3258}
 elevation: 30 tiles, -199.8..43.1 m
 water levels: [-23.84, -23.74, -23.04, -21.47, -21.19, -21.16, -17.7, -16.45]...
 height grid 386 x 1201 at 4.0 m; y -25.0..14.1
 loop: joined 20 near-touching drive ends
 loop: 10053 m (6.25 mi) via ['Center Drive', 'East Drive', 'West Drive']
 docks: 25
-wrote /home/runner/work/the-musuem/the-musuem/client/public/assets/park/park.json (2.2 MB) and /home/runner/work/the-musuem/the-musuem/shared/src/park/park-meta.json
+wrote /home/runner/work/the-musuem/the-musuem/client/public/assets/park/park.json (2.8 MB) and /home/runner/work/the-musuem/the-musuem/shared/src/park/meta.ts
