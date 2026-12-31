@@ -3,7 +3,7 @@
   "resolution": "2k",
   "materials": {
     "limestone": { "mode": "courses", "candidates": ["beige_wall_001", "plastered_wall", "beige_wall_002"], "search": "beige_wall", "metres": 2.4, "size": 1024, "rows": 4, "cols": 2, "joint": 7, "groove": 0.9, "target": "#ece4d6", "sat": 0.5, "pom": 0.03 },
-    "marble": { "mode": "slabs", "candidates": ["marble_01", "white_marble_03", "marble_tiles", "tiled_floor_001"], "search": "marble", "metres": 2.4, "size": 1024, "slabs": 2, "joint": 6, "groove": 0.85, "light": "#efe7d8", "dark": "#cdbfa8", "sat": 0.6, "pom": 0.008 },
+    "marble": { "mode": "slabs", "candidates": ["white_marble_03", "marble_02", "polished_marble"], "search": "marble", "exclude": ["tile", "marble_01", "cliff", "rock"], "metres": 2.4, "size": 1024, "slabs": 2, "joint": 6, "groove": 0.85, "light": "#efe7d8", "dark": "#cdbfa8", "sat": 0.6, "pom": 0.008 },
     "block": { "mode": "courses", "candidates": ["painted_concrete_02", "painted_concrete"], "search": "painted_concrete", "metres": 2, "size": 512, "rows": 5, "cols": 2, "joint": 5, "groove": 0.8, "target": "#b8bcb6", "sat": 0.4, "pom": 0.014 },
     "sandstone": { "mode": "direct", "candidates": ["large_sandstone_blocks"], "search": "sandstone", "size": 1024, "target": "#c9a77a", "sat": 0.9, "pom": 0.035 },
     "parquet": { "mode": "direct", "candidates": ["herringbone_parquet", "diagonal_parquet"], "search": "parquet", "size": 1024, "target": "#9a6c45", "sat": 1.0, "pom": 0.0 },

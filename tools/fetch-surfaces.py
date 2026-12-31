@@ -146,7 +146,8 @@ def pick(catalog: dict, m: dict) -> str | None:
             return c
     s = m.get('search')
     if s:
-        hits = sorted(k for k in catalog if s in k)
+        bad = m.get('exclude', [])
+        hits = sorted(k for k in catalog if s in k and not any(b in k for b in bad))
         if hits:
             return hits[0]
     return None
@@ -177,7 +178,7 @@ class Source:
         dims = info.get('dimensions') or [2000, 2000]
         self.metres = max(0.2, float(dims[0]) / 1000.0)
         f = jget(f'{API}/files/{aid}')
-        self.col_url = map_url(f, ['Diffuse', 'diff', 'Color'], res)
+        self.col_url = map_url(f, ['Diffuse', 'diff', 'Color', 'col_01', 'col_1'], res)
         self.nor_url = map_url(f, ['nor_gl', 'Normal', 'nor'], res)
         self.hgt_url = map_url(f, ['Displacement', 'disp', 'Height'], res)
         if not self.col_url or not self.nor_url:
@@ -344,6 +345,12 @@ def main():
             return
     catalog = jget(f'{API}/assets?t=textures')
     print(f'catalogue: {len(catalog)} textures')
+    # Keep a copy of the catalogue (id, name, categories, tags, size) for choosing sources.
+    with open(os.path.join(ROOT, 'docs', 'textures-catalog.tsv'), 'w') as f:
+        f.write('id\tname\tcategories\ttags\tdimensions_mm\n')
+        for k in sorted(catalog):
+            i = catalog[k]
+            f.write(f"{k}\t{i.get('name', '')}\t{','.join(i.get('categories', []))}\t{','.join(i.get('tags', []))}\t{'x'.join(str(d) for d in i.get('dimensions', []))}\n")
     res = cfg.get('resolution', '2k')
     manifest = {'stamp': st, 'materials': {}}
     credits = []

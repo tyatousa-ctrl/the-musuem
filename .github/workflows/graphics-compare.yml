@@ -88,7 +88,7 @@ jobs:
           git clean -fq docs/screens/*.png || true
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          git add "$OUT" client/public/assets/textures docs/CREDITS.md
+          git add "$OUT" client/public/assets/textures docs/CREDITS.md docs/textures-catalog.tsv
           git commit -m "Before/after screenshots: $CHANGE ($(git rev-parse --short HEAD)) [skip ci]" || exit 0
           git push origin "HEAD:$GITHUB_REF_NAME"
 
