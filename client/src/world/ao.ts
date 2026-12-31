@@ -19,7 +19,9 @@ import type { World } from './world';
 
 const RAYS = 20;
 const REACH = 2.6;      // m: occluders further away than this don't darken
-const STRENGTH = 0.8;   // fully enclosed → 20 % brightness
+const STRENGTH = 0.7;   // fully enclosed → 30 % brightness
+/** Ceilings and soffits get a lighter touch: their big triangles smear vertex AO into bands. */
+const DOWN_STRENGTH = 0.3;
 
 /** Room meshes in a stable order: rooms in map order, meshes in build order. */
 function bakeable(world: World): THREE.Mesh[] {
@@ -30,6 +32,8 @@ function bakeable(world: World): THREE.Mesh[] {
       if (!m.isMesh || !m.geometry.attributes.color) return;
       const mat = m.material as THREE.MeshBasicMaterial;
       if (mat.transparent || !mat.vertexColors) return;
+      // Paintings, labels and light-giving surfaces keep their own brightness.
+      if (/:(emissive|labels|canvas\d*)$/.test(m.name)) return;
       out.push(m);
     });
   }
@@ -89,7 +93,7 @@ export async function bakeAO(world: World, onProgress?: (f: number) => void): Pr
         const hit = bvh.raycastFirst(ray, THREE.DoubleSide);
         if (hit && hit.distance < REACH) occ += 1 - hit.distance / REACH;
       }
-      const open = 1 - STRENGTH * (occ / RAYS);
+      const open = 1 - (n.y < -0.5 ? DOWN_STRENGTH : STRENGTH) * (occ / RAYS);
       data[k] = Math.round(Math.max(0, Math.min(1, open)) * 255);
     }
     onProgress?.(k / total);
