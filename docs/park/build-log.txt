@@ -4,11 +4,11 @@ Met footprint: 1 candidates, chosen area 46191 m2
 Fifth Avenue ways: 45
 Fifth Avenue bearing: 29.01 deg east of north
 anchor: Fifth Ave x=69.0 at the Met (lat 40.77952, lon -73.96354)
-park extents: x -738..-738, z -2249..-2249 (0 x 0 m)
-drives by name: {}
-{'drives': 0, 'transverse': 70, 'paths': 0, 'steps': 0, 'bridle': 0, 'streets': 72, 'water': 0, 'grass': 0, 'woods': 0, 'rock': 0, 'pitches': 0, 'buildings': 0, 'trees': 6}
-elevation: 30 tiles, -32768.0..43.1 m
-height grid 176 x 176 at 4.0 m; y -20.6..11.5
-loop: 0 m (0.00 mi) via []
-docks: 1
-wrote /home/runner/work/the-musuem/the-musuem/client/public/assets/park/park.json (0.1 MB) and /home/runner/work/the-musuem/the-musuem/shared/src/park/park-meta.json
+park extents: x -779..60, z -2251..1846 (839 x 4097 m)
+drives by name: {'Center Drive': 916, 'Central Park Driveway': 200, 'East Drive': 5648, 'Former Drive': 396, 'Terrace Drive': 1275, 'West Drive': 5496}
+{'drives': 135, 'transverse': 70, 'paths': 1384, 'steps': 180, 'bridle': 26, 'streets': 600, 'water': 23, 'grass': 115, 'woods': 149, 'rock': 113, 'pitches': 100, 'buildings': 3879, 'trees': 3258}
+elevation: 30 tiles, -199.8..43.1 m
+height grid 386 x 1201 at 4.0 m; y -24.5..14.1
+loop: 8156 m (5.07 mi) via ['East Drive', 'Terrace Drive', 'West Drive']
+docks: 25
+wrote /home/runner/work/the-musuem/the-musuem/client/public/assets/park/park.json (2.2 MB) and /home/runner/work/the-musuem/the-musuem/shared/src/park/park-meta.json
