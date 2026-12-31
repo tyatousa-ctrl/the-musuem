@@ -1,0 +1,14 @@
+overpass query...
+osm elements: 34430
+Met footprint: 1 candidates, chosen area 46191 m2
+Fifth Avenue ways: 45
+Fifth Avenue bearing: 29.01 deg east of north
+anchor: Fifth Ave x=69.0 at the Met (lat 40.77952, lon -73.96354)
+park extents: x -738..-738, z -2249..-2249 (0 x 0 m)
+drives by name: {}
+{'drives': 0, 'transverse': 70, 'paths': 0, 'steps': 0, 'bridle': 0, 'streets': 72, 'water': 0, 'grass': 0, 'woods': 0, 'rock': 0, 'pitches': 0, 'buildings': 0, 'trees': 6}
+elevation: 30 tiles, -32768.0..43.1 m
+height grid 176 x 176 at 4.0 m; y -20.6..11.5
+loop: 0 m (0.00 mi) via []
+docks: 1
+wrote /home/runner/work/the-musuem/the-musuem/client/public/assets/park/park.json (0.1 MB) and /home/runner/work/the-musuem/the-musuem/shared/src/park/park-meta.json

@@ -30,3 +30,13 @@ The game is not affiliated with or endorsed by the Met. The building is an origi
 | Vitest | MIT |
 | Playwright | Apache-2.0 |
 | TypeScript | Apache-2.0 |
+
+<!-- park:start -->
+## Central Park
+
+Built by `tools/fetch-park.py`.
+
+- Map data © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, ODbL 1.0.
+- Elevation: [AWS Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) (USGS 3DEP and others; see their attribution).
+- Citi Bike station locations: [Citi Bike GBFS feed](https://citibikenyc.com/system-data), used under its data licence.
+<!-- park:end -->
