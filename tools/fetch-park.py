@@ -386,6 +386,80 @@ def find_loop(drive_ways: list[dict], fr: Frame) -> tuple[np.ndarray, list[str]]
     return pts, used
 
 
+# Points the full 6.1-mile loop passes, listed from behind the Met (lat, lon): down the
+# East Drive to the south end past 6th Avenue, up the West Drive past Strawberry Fields,
+# over Harlem Hill at the north end, and back down the East Drive. They keep the route
+# off the cross drives. The result is reversed to run counter-clockwise, the direction
+# riders use (uptown on the East Drive).
+LOOP_WAYPOINTS = [
+    (40.7790, -73.9665),  # East Drive behind the Met
+    (40.7700, -73.9715),  # East Drive at 66th
+    (40.7663, -73.9760),  # south end, near 6th Avenue
+    (40.7690, -73.9800),  # West Drive at 63rd
+    (40.7770, -73.9745),  # West Drive at 72nd
+    (40.7880, -73.9660),  # West Drive at 86th
+    (40.7975, -73.9590),  # Harlem Hill, north end
+    (40.7950, -73.9530),  # East Drive at 104th
+    (40.7860, -73.9580),  # East Drive at 90th
+]
+
+
+def loop_via_waypoints(drive_ways: list[dict], fr: Frame) -> tuple[np.ndarray, list[str]]:
+    """Chain shortest paths through the drives between LOOP_WAYPOINTS (edges already used cost 20x)."""
+    import heapq
+    adj: dict[int, dict[int, float]] = {}
+    pos: dict[int, np.ndarray] = {}
+    names: dict[tuple[int, int], str] = {}
+    for w in drive_ways:
+        ids = w.get('nodes') or []
+        pts = way_pts(w, fr)
+        if len(ids) != len(pts):
+            continue
+        for i, nid in enumerate(ids):
+            pos[nid] = pts[i]
+        for a, b in zip(ids, ids[1:]):
+            d = float(np.linalg.norm(pos[a] - pos[b]))
+            adj.setdefault(a, {})[b] = d
+            adj.setdefault(b, {})[a] = d
+            names[(a, b)] = names[(b, a)] = w.get('tags', {}).get('name', '')
+    if not adj:
+        return np.zeros((0, 2)), []
+    ids = list(pos)
+    P = np.array([pos[i] for i in ids])
+    wps = []
+    for la, lo in LOOP_WAYPOINTS:
+        x, z = fr.xz(la, lo)
+        wps.append(ids[int(np.argmin(np.linalg.norm(P - np.array([float(x), float(z)]), axis=1)))])
+    used: set[tuple[int, int]] = set()
+    route = [wps[0]]
+    for a, b in zip(wps, wps[1:] + wps[:1]):
+        dist = {a: 0.0}; prev: dict[int, int] = {}
+        pq = [(0.0, a)]
+        while pq:
+            d, u = heapq.heappop(pq)
+            if u == b:
+                break
+            if d > dist.get(u, 1e18):
+                continue
+            for v, w in adj[u].items():
+                nd = d + w * (20 if (u, v) in used else 1)
+                if nd < dist.get(v, 1e18):
+                    dist[v] = nd; prev[v] = u; heapq.heappush(pq, (nd, v))
+        if b not in dist:
+            print(f'loop: no drive route between waypoints {a} -> {b}')
+            return np.zeros((0, 2)), []
+        seg = [b]
+        while seg[-1] != a:
+            seg.append(prev[seg[-1]])
+        seg.reverse()
+        for u, v in zip(seg, seg[1:]):
+            used.add((u, v)); used.add((v, u))
+        route += seg[1:]
+    pts = np.array([pos[n] for n in route[:-1]])
+    used_names = sorted({names.get((u, v), '') for u, v in zip(route, route[1:])} - {''})
+    return pts, used_names
+
+
 def resample(pts: np.ndarray, step: float) -> np.ndarray:
     seg = np.sqrt((np.diff(pts, axis=0) ** 2).sum(1))
     s = np.concatenate([[0], np.cumsum(seg)])
@@ -567,6 +641,9 @@ out geom;
                 # Skip anything that overlaps the game museum's footprint (it has its own building).
                 if -80 < c0[0] < 45 and -100 < c0[1] < 100:
                     continue
+                # ...and the block front across Fifth that the exterior already draws.
+                if 75 < c0[0] < 130 and abs(c0[1]) < 220:
+                    continue
                 rs = simplify(r, 0.8)
                 if len(rs) < 4 or abs(poly_area(rs)) < 12:
                     continue
@@ -604,19 +681,40 @@ out geom;
     w_lot = np.where(museum_lot, 1.0, feather(d_lot))
     Y = Y * (1 - w_ave) + AVENUE_Y * w_ave
     Y = Y * (1 - w_lot) + (-0.3) * w_lot
+    # Lakes: the elevation data has water surfaces near sea level. Set each body's level
+    # from its shoreline (just outside the edge) and carve a bed 1.2 m below it.
+    for wrec in out['water']:
+        ring = np.array(wrec['p']).reshape(-1, 2)
+        c0 = ring.mean(0)
+        out_ring = c0 + (ring - c0) * 1.0 + (ring - c0) / np.maximum(np.linalg.norm(ring - c0, axis=1, keepdims=True), 1e-6) * 6.0
+        sl, so = fr.latlon(out_ring[:, 0], out_ring[:, 1])
+        shore = elev.sample(sl, so) - h0 + AVENUE_Y
+        level = float(np.percentile(shore, 25)) - 0.4
+        wrec['y'] = round(level, 2)
+        x0r, z0r = ring.min(0); x1r, z1r = ring.max(0)
+        ix0 = max(0, int((x0r - gx[0]) / HEIGHT_RES)); ix1 = min(len(gx) - 1, int((x1r - gx[0]) / HEIGHT_RES) + 1)
+        iz0 = max(0, int((z0r - gz[0]) / HEIGHT_RES)); iz1 = min(len(gz) - 1, int((z1r - gz[0]) / HEIGHT_RES) + 1)
+        for iz in range(iz0, iz1 + 1):
+            for ix in range(ix0, ix1 + 1):
+                if point_in_poly(gx[ix], gz[iz], ring):
+                    Y[iz, ix] = level - 1.2
+                elif Y[iz, ix] < level and dist_to_ring(gx[ix], gz[iz], ring) < 8:
+                    Y[iz, ix] = level + 0.2   # lift the bank back up where the data dips
+    print(f'water levels: {sorted({w["y"] for w in out["water"]})[:8]}...')
     heights_dm = np.clip(np.round(Y * 10), -32768, 32767).astype('<i2')
     print(f'height grid {heights_dm.shape[1]} x {heights_dm.shape[0]} at {HEIGHT_RES} m; y {Y.min():.1f}..{Y.max():.1f}')
 
     # ── the loop and checkpoints
-    loop, loop_names = find_loop(drive_ways, fr)
+    loop, loop_names = loop_via_waypoints(drive_ways, fr)
+    if not len(loop):
+        loop, loop_names = find_loop(drive_ways, fr)
     loop_len = length(np.vstack([loop, loop[:1]])) if len(loop) else 0.0
     print(f'loop: {loop_len:.0f} m ({loop_len / 1609.34:.2f} mi) via {loop_names}')
     if len(loop):
         # Start/finish nearest the Met; run counter-clockwise (the direction riders use).
-        i0 = int(np.argmin(np.linalg.norm(loop - np.array([-150.0, 0.0]), axis=1)))
-        loop = np.vstack([loop[i0:], loop[:i0]])
-        if poly_area(loop) > 0:
+        if poly_area(loop) > 0:  # make sure it runs counter-clockwise on the map
             loop = loop[::-1]
+            loop = np.vstack([loop[-1:], loop[:-1]])
         loop_s = simplify(np.vstack([loop, loop[:1]]), 0.5)
         checkpoints = resample(np.vstack([loop, loop[:1]]), 400.0)
     else:
