@@ -23,8 +23,10 @@ jobs:
     runs-on: ubuntu-24.04   # Playwright 1.56 has no Chromium build for 26.04
     timeout-minutes: 45
     env:
-      BASE_REF: feat/first-playable
-      SHOTS: gfx.wall gfx.floor greathall.length egypt.mastaba north.temple service.corridor
+      # The branch this change builds on (its "before"). gfx/normal-maps builds on
+      # gfx/displacement, which is not merged yet; set back to feat/first-playable after.
+      BASE_REF: gfx/displacement
+      SHOTS: gfx.wall gfx.floor gfx.gallery greathall.length egypt.mastaba north.temple service.corridor
     steps:
       - uses: actions/checkout@v4
         with:
@@ -33,6 +35,14 @@ jobs:
         with:
           node-version: 22
           cache: npm
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fetch photo surfaces (only when tools/surfaces.json or the script changed)
+        run: |
+          pip install --quiet numpy pillow
+          python tools/fetch-surfaces.py
 
       - name: Install (this branch)
         run: npm ci
@@ -78,7 +88,7 @@ jobs:
           git clean -fq docs/screens/*.png || true
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          git add "$OUT"
+          git add "$OUT" client/public/assets/textures docs/CREDITS.md
           git commit -m "Before/after screenshots: $CHANGE ($(git rev-parse --short HEAD)) [skip ci]" || exit 0
           git push origin "HEAD:$GITHUB_REF_NAME"
 

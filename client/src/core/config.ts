@@ -35,6 +35,10 @@ export const flags = {
   clean: params.has('clean'),
   /** Turn off per-pixel displacement (before/after comparisons). */
   noDisp: params.has('nodisp'),
+  /** Turn off normal maps (before/after comparisons). */
+  noNormal: params.has('nonormal'),
+  /** Use procedural textures instead of photo surfaces. */
+  noPhoto: params.has('nophoto'),
   /** Show the controller button-index readout (milestone 2 menu-button test). */
   buttons: params.has('buttons'),
 };

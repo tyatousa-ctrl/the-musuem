@@ -35,4 +35,5 @@ export const BOOKMARKS: Bookmark[] = [
   // Graphics close-ups: surface detail at the distances where players notice it.
   { id: 'gfx.wall', pos: [36, 1.65, -26.2], yaw: 72, pitch: 4 },
   { id: 'gfx.floor', pos: [25.5, 1.65, 10], yaw: 30, pitch: -38 },
+  { id: 'gfx.gallery', pos: [10, 9.65, -14], yaw: 25, pitch: -8 },
 ];

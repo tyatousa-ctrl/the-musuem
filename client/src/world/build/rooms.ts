@@ -202,7 +202,7 @@ export function buildRoom(r: Room, ctx: BuildCtx): { group: THREE.Group; collide
 
     case 'gallery': case 'sculpture': {
       const sculpture = r.style === 'sculpture';
-      buildFloor(sink, r, sculpture ? 'marble' : 'wood', sculpture ? undefined : 0xb88a5c);
+      buildFloor(sink, r, sculpture ? 'marble' : 'parquet', sculpture ? undefined : 0xb88a5c);
       const wallTint = r.wallColor ?? 0x6e1f2a;
       const walls = buildWalls(sink, map, r, sculpture
         ? { mat: 'stone', tint: 0xefe6d6, cornice: r.ceilY - r.floorY - 1.9, trimMat: 'plaster', trimTint: 0xf3ead9 }
@@ -253,7 +253,7 @@ export function buildRoom(r: Room, ctx: BuildCtx): { group: THREE.Group; collide
     }
 
     case 'cultures': {
-      buildFloor(sink, r, 'wood', 0xe2b88f);
+      buildFloor(sink, r, 'parquet', 0xe2b88f);
       buildWalls(sink, map, r, { mat: 'plaster', tint: 0x7a4e3c, cornice: 9.5, trimMat: 'plaster', trimTint: 0x5a3a2c });
       buildFlatCeiling(sink, r, 'plaster', 0x3a2c24);
       // Track lights.
@@ -354,7 +354,7 @@ export function buildRoom(r: Room, ctx: BuildCtx): { group: THREE.Group; collide
 
     case 'american': case 'modern': {
       const modern = r.style === 'modern';
-      buildFloor(sink, r, modern ? 'terrazzo' : 'wood', modern ? 0xf2f0ec : 0xc8996a);
+      buildFloor(sink, r, modern ? 'terrazzo' : 'parquet', modern ? 0xf2f0ec : 0xc8996a);
       const walls = buildWalls(sink, map, r, modern
         ? { mat: 'plaster', tint: 0xf7f6f2, cornice: null, skirting: false, trimMat: 'plain', trimTint: 0xe9e7e2 }
         : { mat: 'plaster', tint: 0xeee5d2, cornice: r.ceilY - r.floorY - 0.9, trimMat: 'plaster', trimTint: 0xf6efe0 });

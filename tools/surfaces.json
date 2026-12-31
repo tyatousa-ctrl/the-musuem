@@ -1,0 +1,17 @@
+{
+  "_comment": "Photo surface sources (Poly Haven, CC0). tools/fetch-surfaces.py picks the first candidate in the catalogue, else the first id containing `search`. `target` is the mean sRGB colour the photo is balanced to: the old procedural base colour, so per-room tints and baked light look the same. `pom` is the parallax depth in metres (0 = no parallax). Modes: direct = the photo set as is; courses = running-bond ashlar cut from a stone-face photo; slabs = a checker of marble slabs cut from a marble photo; weave = the damask pattern embossed on a fabric photo.",
+  "resolution": "2k",
+  "materials": {
+    "limestone": { "mode": "courses", "candidates": ["beige_wall_001", "plastered_wall", "beige_wall_002"], "search": "beige_wall", "metres": 2.4, "size": 1024, "rows": 4, "cols": 2, "joint": 7, "groove": 0.9, "target": "#ece4d6", "sat": 0.5, "pom": 0.03 },
+    "marble": { "mode": "slabs", "candidates": ["marble_01", "white_marble_03", "marble_tiles", "tiled_floor_001"], "search": "marble", "metres": 2.4, "size": 1024, "slabs": 2, "joint": 6, "groove": 0.85, "light": "#efe7d8", "dark": "#cdbfa8", "sat": 0.6, "pom": 0.008 },
+    "block": { "mode": "courses", "candidates": ["painted_concrete_02", "painted_concrete"], "search": "painted_concrete", "metres": 2, "size": 512, "rows": 5, "cols": 2, "joint": 5, "groove": 0.8, "target": "#b8bcb6", "sat": 0.4, "pom": 0.014 },
+    "sandstone": { "mode": "direct", "candidates": ["large_sandstone_blocks"], "search": "sandstone", "size": 1024, "target": "#c9a77a", "sat": 0.9, "pom": 0.035 },
+    "parquet": { "mode": "direct", "candidates": ["herringbone_parquet", "diagonal_parquet"], "search": "parquet", "size": 1024, "target": "#9a6c45", "sat": 1.0, "pom": 0.0 },
+    "wood": { "mode": "direct", "candidates": ["wood_table_001", "dark_wood", "oak_veneer_01", "plywood"], "search": "wood", "size": 512, "target": "#7b5232", "sat": 1.0, "pom": 0.0 },
+    "plaster": { "mode": "direct", "candidates": ["plastered_wall", "white_plaster_02", "beige_wall_002"], "search": "plaster", "size": 512, "target": "#f0e9dc", "sat": 0.4, "pom": 0.0 },
+    "concrete": { "mode": "direct", "candidates": ["concrete_wall_008", "concrete_floor_02", "concrete_layers"], "search": "concrete", "size": 512, "target": "#9ea19c", "sat": 0.4, "pom": 0.006 },
+    "terrazzo": { "mode": "direct", "candidates": ["terrazzo", "terrazzo_floor", "terrazzo_02"], "search": "terrazzo", "size": 512, "target": "#d9d2c4", "sat": 0.8, "pom": 0.0 },
+    "asphalt": { "mode": "direct", "candidates": ["asphalt_02", "asphalt_01", "asphalt_03"], "search": "asphalt", "size": 512, "target": "#3c3d40", "sat": 0.5, "pom": 0.0 },
+    "damask": { "mode": "weave", "candidates": ["fabric_pattern_05", "fabric_pattern_07", "hessian_230"], "search": "fabric", "metres": 1.2, "size": 512, "sat": 0.0 }
+  }
+}

@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
-import { hasHeight, texture, type TexKey } from './textures';
-import { applyDisplacement } from './displacement';
+import { photoSurface, texture, type TexKey } from './textures';
+import { applySurface } from './surface';
 
 /**
  * Static world geometry is collected per material, given world-space UVs,
@@ -11,7 +11,7 @@ import { applyDisplacement } from './displacement';
 
 export type MatKey =
   | 'stone' | 'plaster' | 'marble' | 'terrazzo' | 'damask' | 'sandstone' | 'block' | 'concrete'
-  | 'wood' | 'asphalt' | 'facade' | 'foliage' | 'bone' | 'plain' | 'glass' | 'emissive' | 'water'
+  | 'wood' | 'parquet' | 'asphalt' | 'facade' | 'foliage' | 'bone' | 'plain' | 'glass' | 'emissive' | 'water'
   | `canvas${number}` | 'labels';
 
 interface MatSpec { tex?: TexKey; metres?: number; transparent?: boolean; opacity?: number; unbaked?: boolean; keepUV?: boolean; side?: THREE.Side; additive?: boolean }
@@ -26,6 +26,7 @@ const SPECS: Record<string, MatSpec> = {
   block: { tex: 'block', metres: 2 },
   concrete: { tex: 'concrete', metres: 2 },
   wood: { tex: 'wood', metres: 1 },
+  parquet: { tex: 'parquet', metres: 1 },
   asphalt: { tex: 'asphalt', metres: 4 },
   facade: { tex: 'facade', metres: 12 },
   foliage: { tex: 'foliage', metres: 2 },
@@ -62,9 +63,11 @@ export function material(key: MatKey): THREE.Material {
   if (m) return m;
   const spec = specFor(key);
   let map: THREE.Texture | null = null;
+  // A photo surface brings its own real-world tile size.
+  const metres = spec.tex ? photoSurface(spec.tex)?.metres ?? spec.metres! : 1;
   if (spec.tex) {
     map = texture(spec.tex).clone();
-    map.repeat.set(1 / spec.metres!, 1 / spec.metres!);
+    map.repeat.set(1 / metres, 1 / metres);
     map.needsUpdate = true;
   } else if (key.startsWith('canvas')) map = canvasAtlases[Number(key.slice(6))] ?? null;
   else if (key === 'labels') map = labelTexture;
@@ -77,8 +80,8 @@ export function material(key: MatKey): THREE.Material {
     side: spec.side ?? THREE.FrontSide,
     depthWrite: !spec.transparent,
   });
-  // Per-pixel displacement on stone, marble and block (desktop: parallax; Quest: relief shading only).
-  if (spec.tex && hasHeight(spec.tex) && !spec.transparent) applyDisplacement(m as THREE.MeshBasicMaterial, spec.tex, spec.metres!);
+  // Normal maps, displacement and polished-surface highlights (surface.ts).
+  if (spec.tex && !spec.transparent) applySurface(m as THREE.MeshBasicMaterial, spec.tex, metres);
   m.name = key;
   matCache.set(key, m);
   return m;

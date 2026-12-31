@@ -208,16 +208,18 @@ const bone: Paint = (g, s, rand) => {
 
 export type TexKey =
   | 'limestone' | 'plaster' | 'marble' | 'terrazzo' | 'damask' | 'sandstone'
-  | 'block' | 'concrete' | 'wood' | 'asphalt' | 'facade' | 'foliage' | 'bone';
+  | 'block' | 'concrete' | 'wood' | 'parquet' | 'asphalt' | 'facade' | 'foliage' | 'bone';
 
 const painters: Record<TexKey, [Paint, number]> = {
   limestone: [limestone, 512], plaster: [plaster, 256], marble: [marble, 512], terrazzo: [terrazzo, 256],
   damask: [damask, 256], sandstone: [sandstone, 512], block: [concreteBlock, 256], concrete: [concrete, 256],
-  wood: [wood, 256], asphalt: [asphalt, 256], facade: [facade, 256], foliage: [foliage, 128], bone: [bone, 128],
+  wood: [wood, 256], parquet: [wood, 256], asphalt: [asphalt, 256], facade: [facade, 256], foliage: [foliage, 128], bone: [bone, 128],
 };
 
 const cache = new Map<TexKey, THREE.Texture>();
 export function texture(key: TexKey): THREE.Texture {
+  const photo = photos.get(key);
+  if (photo) return photo.col;
   let t = cache.get(key);
   if (!t) {
     const [paint, size] = painters[key];
@@ -227,9 +229,46 @@ export function texture(key: TexKey): THREE.Texture {
   return t;
 }
 
+// ─── Photo surfaces ───────────────────────────────────────────────────────────
+/**
+ * CC0 photo-scanned surfaces (colour, normal, optional height), fetched and
+ * processed by tools/fetch-surfaces.py into public/assets/textures/. Any key
+ * without one keeps its procedural painter. Load before the world is built.
+ */
+export interface PhotoSurface { col: THREE.Texture; nor: THREE.Texture; hgt?: THREE.Texture; metres: number; depth?: number }
+interface PhotoEntry { col: string; nor: string; hgt?: string; metres: number; depth?: number }
+const photos = new Map<TexKey, PhotoSurface>();
+
+export async function loadPhotoSurfaces(): Promise<number> {
+  try {
+    const res = await fetch('/assets/textures/surfaces.json');
+    if (!res.ok) return 0;
+    const manifest = (await res.json()) as { materials: Record<string, PhotoEntry> };
+    const loader = new THREE.TextureLoader();
+    const load = async (file: string, srgb: boolean) => {
+      const t = await loader.loadAsync(`/assets/${file}`);
+      t.wrapS = t.wrapT = THREE.RepeatWrapping;
+      t.anisotropy = 4;
+      t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace;
+      t.minFilter = THREE.LinearMipmapLinearFilter;
+      t.generateMipmaps = true;
+      return t;
+    };
+    await Promise.all(Object.entries(manifest.materials).map(async ([key, e]) => {
+      if (!(key in painters)) return;
+      const [col, nor, hgt] = await Promise.all([load(e.col, true), load(e.nor, false), e.hgt ? load(e.hgt, false) : Promise.resolve(undefined)]);
+      photos.set(key as TexKey, { col, nor, hgt, metres: e.metres, depth: e.depth });
+    }));
+  } catch (err) {
+    console.warn('[surfaces] photo surfaces unavailable, using procedural', err);
+  }
+  return photos.size;
+}
+export function photoSurface(key: TexKey): PhotoSurface | undefined { return photos.get(key); }
+
 // ─── Height maps (displacement) ───────────────────────────────────────────────
 /**
- * Grey height maps for per-pixel displacement (see displacement.ts). White is
+ * Grey height maps for per-pixel displacement (see surface.ts). White is
  * the stone face, black the bottom of a joint. Each one draws its joints at the
  * same pixel positions as the matching colour map above, so relief and colour
  * line up. Linear data, not sRGB.
@@ -325,6 +364,42 @@ export function heightTexture(key: HeightKey): THREE.Texture {
   return t;
 }
 export function heightTextureSize(key: HeightKey): number { return heightSizes[key]; }
+
+/**
+ * Tangent-space normal map baked from a procedural height map (tileable Sobel),
+ * for materials with no photo surface. `depth` is the joint depth in metres and
+ * `metres` the tile size, so relief strength matches the parallax depth.
+ */
+const normalCache = new Map<HeightKey, THREE.Texture>();
+export function proceduralNormal(key: HeightKey, depth: number, metres: number): THREE.Texture {
+  let t = normalCache.get(key);
+  if (t) return t;
+  const size = heightSizes[key];
+  const src = document.createElement('canvas');
+  src.width = src.height = size;
+  const g = src.getContext('2d', { willReadFrequently: true })!;
+  heightPainters[key](g, size, seeded(key.length * 104729));
+  const h = g.getImageData(0, 0, size, size).data;
+  const out = g.createImageData(size, size);
+  const k = depth / (metres / size) / 255;
+  const at = (x: number, y: number) => h[(((y + size) % size) * size + ((x + size) % size)) * 4];
+  for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
+    const dx = (at(x + 1, y - 1) + 2 * at(x + 1, y) + at(x + 1, y + 1) - at(x - 1, y - 1) - 2 * at(x - 1, y) - at(x - 1, y + 1)) / 8;
+    const dy = (at(x - 1, y + 1) + 2 * at(x, y + 1) + at(x + 1, y + 1) - at(x - 1, y - 1) - 2 * at(x, y - 1) - at(x + 1, y - 1)) / 8;
+    // Canvas rows run down; the texture's +v (and the normal's +Y) runs up.
+    let nx = -dx * k, ny = dy * k, nz = 1;
+    const l = Math.hypot(nx, ny, nz); nx /= l; ny /= l; nz /= l;
+    const i = (y * size + x) * 4;
+    out.data[i] = (nx * 0.5 + 0.5) * 255; out.data[i + 1] = (ny * 0.5 + 0.5) * 255; out.data[i + 2] = (nz * 0.5 + 0.5) * 255; out.data[i + 3] = 255;
+  }
+  g.putImageData(out, 0, 0);
+  t = new THREE.CanvasTexture(src);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.anisotropy = 4;
+  t.minFilter = THREE.LinearMipmapLinearFilter;
+  normalCache.set(key, t);
+  return t;
+}
 
 /** Soft radial gradient used for light shafts, blob shadows and glows. */
 export function radialTexture(inner = 'rgba(255,255,255,1)', outer = 'rgba(255,255,255,0)'): THREE.CanvasTexture {
