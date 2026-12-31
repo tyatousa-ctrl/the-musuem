@@ -105,7 +105,7 @@ export class BikeController {
     this.prevGrab = { left: a.grabLeft, right: a.grabRight };
 
     // ── Server says who rides what.
-    const mine = bikes.find(([, b]) => b.rider === myId);
+    const mine = myId ? bikes.find(([, b]) => b.rider === myId) : undefined; // offline: nobody rides
     if (mine && !this.riding) {
       const [id, b] = mine;
       const g = this.ground(b.x, b.z);

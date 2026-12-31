@@ -44,5 +44,5 @@ export const BOOKMARKS: Bookmark[] = [
   { id: 'park.bethesda', pos: [-290.2, -10.08, 834.7], yaw: 35, pitch: 2 },
   { id: 'park.bowbridge', pos: [-466.4, -11.01, 742.9], yaw: -12, pitch: 2 },
   { id: 'park.aerial', pos: [-120, 140, 330], yaw: 8, pitch: -24 },
-  { id: 'bikes.met', pos: [56.8, -0.75, 34.5], yaw: -150, pitch: -18 },
+  { id: 'bikes.met', pos: [57.2, -0.75, 43.5], yaw: -42, pitch: -22 },
 ];
