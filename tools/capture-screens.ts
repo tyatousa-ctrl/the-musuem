@@ -34,7 +34,8 @@ for (const b of BOOKMARKS) {
     const i = g.renderer.info.render;
     return { calls: i.calls, tris: i.triangles, rooms: g.perf.rooms.length };
   });
-  await page.screenshot({ path: `${out}${b.id}.png` });
+  // Software rendering in CI is slow for heavy shaders; give the frame time to land.
+  await page.screenshot({ path: `${out}${b.id}.png`, timeout: 240_000 });
   const over = r.calls > 150 || r.tris > 350_000 ? '  OVER BUDGET' : '';
   console.log(`${b.id.padEnd(20)} draws ${String(r.calls).padStart(4)}  tris ${(r.tris / 1000).toFixed(0).padStart(4)}k  rooms ${r.rooms}${over}`);
   report.push(`${b.id}\t${r.calls}\t${r.tris}\t${r.rooms}`);
