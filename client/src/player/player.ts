@@ -40,6 +40,16 @@ export class Player {
   smoothTurn = loadPref('smoothTurn', false);
   private lastSafe = new THREE.Vector3();
   dynamicBoxes: DynamicBox[] = [];
+  /**
+   * Outdoors beyond the museum's rooms (Central Park): extra colliders (walls,
+   * buildings), ground from a height grid, and lakes you can't walk into.
+   */
+  outdoor: {
+    colliders: MeshBVH[];
+    groundAt(x: number, z: number): number;
+    isWater(x: number, z: number): boolean;
+    covers(x: number, z: number): boolean;
+  } | null = null;
   /** Jumping, climbing and pulling up onto ledges. */
   private coyote = 0;
   private climbAnchors: Partial<Record<Hand, THREE.Vector3>> = {};
@@ -139,7 +149,18 @@ export class Player {
     const offX = headWorld.x - this.rig.position.x, offZ = headWorld.z - this.rig.position.z;
     tmpV2.set(headWorld.x, this.rig.position.y, headWorld.z);
     const headHeight = xr ? Math.max(0.9, this.camera.position.y + 0.1) : this.camera.position.y + 0.12;
-    const { grounded } = resolveCapsule(this.bvh, tmpV2, p.radius, headHeight, this.dynamicBoxes);
+    let { grounded } = resolveCapsule(this.bvh, tmpV2, p.radius, headHeight, this.dynamicBoxes);
+    const out = this.outdoor;
+    if (out && out.covers(tmpV2.x, tmpV2.z)) {
+      for (const c of out.colliders) if (resolveCapsule(c, tmpV2, p.radius, headHeight).grounded) grounded = true;
+      // Lakes: step back out to the last dry ground.
+      if (out.isWater(tmpV2.x, tmpV2.z)) { tmpV2.x = this.lastSafe.x + offX; tmpV2.z = this.lastSafe.z + offZ; }
+      const g = out.groundAt(tmpV2.x, tmpV2.z);
+      if (Number.isFinite(g)) {
+        // Stand on the grid; within a hand's breadth above it still counts as standing (walking downhill).
+        if (tmpV2.y <= g + 0.08 || (this.grounded && tmpV2.y - g < 0.45 && this.velocity.y <= 0)) { tmpV2.y = g; grounded = true; }
+      }
+    }
     this.rig.position.set(tmpV2.x - offX, tmpV2.y, tmpV2.z - offZ);
     this.grounded = grounded;
     if (grounded) this.velocity.y = Math.max(0, this.velocity.y);
@@ -275,9 +296,12 @@ export class Player {
     this.collide(xr);
 
     // Fell out of the world (or a bad teleport): return to the last safe spot.
-    if (this.rig.position.y < -20 || !roomAt(museum, headWorld.x, this.rig.position.y + 1, headWorld.z)) {
-      if (this.rig.position.y < -20) this.rig.position.copy(this.lastSafe);
-    } else if (this.grounded) this.lastSafe.copy(this.rig.position);
+    const outside = this.outdoor?.covers(headWorld.x, headWorld.z) ?? false;
+    const ground = outside ? this.outdoor!.groundAt(headWorld.x, headWorld.z) : NaN;
+    const floorLimit = Number.isFinite(ground) ? ground - 15 : -20;
+    if (this.rig.position.y < floorLimit || (!outside && !roomAt(museum, headWorld.x, this.rig.position.y + 1, headWorld.z))) {
+      if (this.rig.position.y < floorLimit) this.rig.position.copy(this.lastSafe);
+    } else if (this.grounded && !(outside && this.outdoor!.isWater(headWorld.x, headWorld.z))) this.lastSafe.copy(this.rig.position);
 
     // Head poking into a wall: fade to black and nudge the rig back (VR only; desktop can't).
     let headFade = 0;

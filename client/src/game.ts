@@ -42,6 +42,7 @@ export class Game {
   readonly tier = detectTier();
   readonly renderer: THREE.WebGLRenderer;
   readonly scene = new THREE.Scene();
+  private parkFog: THREE.Fog | null = null;
   readonly camera = new THREE.PerspectiveCamera(75, innerWidth / innerHeight, 0.05, 1500);
   world!: World;
   player!: Player;
@@ -113,7 +114,10 @@ export class Game {
     this.overlay.status('Building the museum…');
     setSurfaceQuality(this.tier, { noDisp: flags.noDisp, noNormal: flags.noNormal });
     if (!flags.noPhoto) await loadPhotoSurfaces();
-    this.world = await buildWorld(museum, (s) => this.overlay.status(s));
+    // Central Park draws out to this distance (fog hides the edge); a headset gets less.
+    const parkDraw = this.tier === 'quest' ? 280 : this.tier === 'desktop-high' ? 900 : 650;
+    this.world = await buildWorld(museum, (s) => this.overlay.status(s), { parkDrawDistance: parkDraw });
+    this.parkFog = new THREE.Fog(0xd5dbe1, parkDraw * 0.35, parkDraw);
     // Breaking a painting or an exhibit removes it from the museum's own geometry (and puts it back next round).
     this.breakables.onFixture = (id, broken) => { if (broken) this.world.collapse(id); else this.world.restore(id); };
     this.scene.add(this.world.scene);
@@ -121,6 +125,15 @@ export class Game {
     this.scene.add(this.doors.group);
 
     this.player = new Player(this.camera, this.renderer, this.world.collider);
+    const park = this.world.park;
+    if (park) {
+      this.player.outdoor = {
+        colliders: park.collider ? [park.collider] : [],
+        groundAt: (x, z) => park.groundAt(x, z),
+        isWater: (x, z) => park.isWater(x, z),
+        covers: (x, z) => park.data.covers(x, z),
+      };
+    }
     this.corner = new CornerTimer(this.camera);
     this.minimap = new MiniMap(this.scene, () => { this.mapButtonPressed = true; });
     this.player.dynamicBoxes = this.doors.boxes; // breakables add theirs each frame
@@ -324,6 +337,8 @@ export class Game {
 
     const head = this.player.headPosition(tmpA);
     this.perf.rooms = this.world.cull(head);
+    // Haze only outdoors: it hides the park's draw-distance edge and never touches the galleries.
+    this.scene.fog = this.world.outdoors && this.world.park ? this.parkFog : null;
     this.dynCull.set(this.perf.rooms, head);
     this.world.update(dt, this.elapsed, this.camera);
     this.updateAudio(dt, head);

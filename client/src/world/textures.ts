@@ -200,6 +200,21 @@ const foliage: Paint = (g, s, rand) => {
   }
 };
 
+/** Park grass: white-ish so the terrain's vertex colour gives lawn, woodland floor or path verge. */
+const turf: Paint = (g, s, rand) => {
+  g.fillStyle = '#d6d6d6';
+  g.fillRect(0, 0, s, s);
+  noise(g, s, rand, 2500, 0.12, false);
+  noise(g, s, rand, 1500, 0.1, true);
+  g.lineCap = 'round';
+  for (let i = 0; i < 2200; i++) {
+    const x = rand() * s, y = rand() * s, l = 2 + rand() * 4, a = -Math.PI / 2 + (rand() - 0.5) * 0.9;
+    g.strokeStyle = rand() < 0.5 ? `rgba(255,255,255,${0.15 + rand() * 0.2})` : `rgba(0,0,0,${0.08 + rand() * 0.12})`;
+    g.lineWidth = 0.7;
+    g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); g.stroke();
+  }
+};
+
 const bone: Paint = (g, s, rand) => {
   g.fillStyle = '#b9a789';
   g.fillRect(0, 0, s, s);
@@ -208,12 +223,12 @@ const bone: Paint = (g, s, rand) => {
 
 export type TexKey =
   | 'limestone' | 'plaster' | 'marble' | 'terrazzo' | 'damask' | 'sandstone'
-  | 'block' | 'concrete' | 'wood' | 'parquet' | 'asphalt' | 'facade' | 'foliage' | 'bone';
+  | 'block' | 'concrete' | 'wood' | 'parquet' | 'asphalt' | 'facade' | 'foliage' | 'bone' | 'turf';
 
 const painters: Record<TexKey, [Paint, number]> = {
   limestone: [limestone, 512], plaster: [plaster, 256], marble: [marble, 512], terrazzo: [terrazzo, 256],
   damask: [damask, 256], sandstone: [sandstone, 512], block: [concreteBlock, 256], concrete: [concrete, 256],
-  wood: [wood, 256], parquet: [wood, 256], asphalt: [asphalt, 256], facade: [facade, 256], foliage: [foliage, 128], bone: [bone, 128],
+  wood: [wood, 256], parquet: [wood, 256], asphalt: [asphalt, 256], facade: [facade, 256], foliage: [foliage, 128], bone: [bone, 128], turf: [turf, 256],
 };
 
 const cache = new Map<TexKey, THREE.Texture>();

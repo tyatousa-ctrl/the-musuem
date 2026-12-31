@@ -8,7 +8,7 @@ name: Graphics before/after
 
 on:
   push:
-    branches: ['gfx/**']
+    branches: ['gfx/**', 'park/**']
   workflow_dispatch:
 
 permissions:
@@ -25,8 +25,9 @@ jobs:
     env:
       # The branch this change builds on (its "before"). gfx/normal-maps builds on
       # gfx/displacement, which is not merged yet; set back to feat/first-playable after.
-      BASE_REF: gfx/displacement
-      SHOTS: gfx.wall gfx.floor gfx.gallery greathall.length egypt.mastaba north.temple service.corridor
+      # park/central-park builds on gfx/normal-maps (not merged yet).
+      BASE_REF: gfx/normal-maps
+      SHOTS: park.fifth park.eastdrive park.reservoir park.greatlawn park.bethesda park.aerial exterior.steps north.temple
     steps:
       - uses: actions/checkout@v4
         with:

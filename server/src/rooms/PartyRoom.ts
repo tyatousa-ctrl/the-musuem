@@ -1,6 +1,6 @@
 import { type Client, Room, ServerError } from 'colyseus';
 import {
-  cloneTunables, groundHeightAt, MODE_CATALOG, museum, roomAt,
+  cloneTunables, groundHeightAt, inParkArea, MODE_CATALOG, museum, roomAt,
   type ClientMessages, type JoinOptions, type ModeId, type ServerEvents, type Spawn, type Team, type Tunables,
 } from '@museum/shared';
 import { DoorT, PartyState, PlayerT, PoseT } from '../state/schema.js';
@@ -248,13 +248,20 @@ export class PartyRoom extends Room<{ state: PartyState }> {
     const last = this.lastPoseAt.get(p.id) ?? 0;
     const dt = Math.max(0.03, (now - last) / 1000);
     const moved = Math.hypot(a[0] - p.head.px, a[2] - p.head.pz);
-    // Sanity checks (brief §4): plausible speed, inside the building or on the plaza.
+    // Sanity checks (brief §4): plausible speed, inside the building, on the plaza or in the park.
     if (now > graceUntil && last && moved / dt > this.tunables.net.maxPoseSpeed) return;
-    if (now > graceUntil && !roomAt(museum, a[0], a[1], a[2])) return;
+    const inMuseum = !!roomAt(museum, a[0], a[1], a[2]);
+    if (now > graceUntil && !inMuseum && !inParkArea(a[0], a[2])) return;
     this.lastPoseAt.set(p.id, now);
     setPose(p.head, a, 0); setPose(p.left, a, 7); setPose(p.right, a, 14);
     const ground = groundHeightAt(museum, a[0], a[1] - 0.3, a[2]);
-    p.feetY = Number.isFinite(m.feetY) && Math.abs(m.feetY - ground) < 1.5 ? m.feetY : ground;
+    if (inMuseum && Number.isFinite(ground)) {
+      p.feetY = Number.isFinite(m.feetY) && Math.abs(m.feetY - ground) < 1.5 ? m.feetY : ground;
+    } else {
+      // The park's ground is a height grid the server doesn't load: trust feet a plausible
+      // distance below the head.
+      p.feetY = Number.isFinite(m.feetY) && m.feetY <= a[1] && m.feetY > a[1] - 2.6 ? m.feetY : a[1] - 1.65;
+    }
     p.menuOpen = !!m.menuOpen;
   }
 

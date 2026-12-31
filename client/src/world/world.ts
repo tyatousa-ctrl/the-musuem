@@ -9,6 +9,8 @@ import { setArtTextures, setWorldTint, type FixtureRange } from './sink';
 import { shaftTexture, skyTexture, sunsetSkyTexture } from './textures';
 import { assets } from '../core/assets';
 import { pendingModels } from './build/exhibits';
+import { loadPark } from './park/data';
+import { buildPark, type Park } from './park/build';
 
 export interface World {
   scene: THREE.Group;
@@ -25,6 +27,10 @@ export interface World {
   restore(tag: string): void;
   /** Daylight, or the museum after closing at sunset (dimmer and warmer, a sunset sky). */
   setAtmosphere(a: Atmosphere): void;
+  /** Central Park and the city around it, if its data loaded. */
+  park: Park | null;
+  /** Is the viewer somewhere the park and sky are seen (outdoors, or a glass court)? Set by cull(). */
+  outdoors: boolean;
 }
 
 export type Atmosphere = 'day' | 'sunset';
@@ -58,9 +64,13 @@ function visibilitySets(map: MuseumMap): Map<RoomId, Set<RoomId>> {
   return vis;
 }
 
-const EXTERIOR_VISIBLE_FROM = new Set(['exterior', 'lobby', 'northCourt', 'southCourt']);
+const EXTERIOR_VISIBLE_FROM = new Set(['exterior', 'lobby', 'northCourt', 'southCourt', 'park']);
+/** Where Central Park is drawn from: outdoors, and the glass courts that look onto it. */
+const PARK_VISIBLE_FROM = new Set(['exterior', 'northCourt', 'southCourt', 'park']);
+/** Pseudo-room for anywhere outdoors beyond the museum's rooms. */
+const PARK_ROOM = 'park';
 
-export async function buildWorld(map: MuseumMap, onProgress?: (label: string) => void): Promise<World> {
+export async function buildWorld(map: MuseumMap, onProgress?: (label: string) => void, opts: { parkDrawDistance?: number } = {}): Promise<World> {
   await assets.load();
   onProgress?.('Hanging the paintings…');
   const art = await loadArtCatalogue();
@@ -173,6 +183,11 @@ export async function buildWorld(map: MuseumMap, onProgress?: (label: string) =>
   colliderMesh.name = 'collider';
   scene.add(colliderMesh);
 
+  // Central Park (optional: the museum works without it).
+  const parkData = await loadPark();
+  const park = parkData ? await buildPark(parkData, { drawDistance: opts.parkDrawDistance ?? 600, onProgress }) : null;
+  if (park) scene.add(park.group);
+
   // Sky dome follows the camera.
   const sky = new THREE.Mesh(new THREE.SphereGeometry(900, 24, 12), new THREE.MeshBasicMaterial({ map: skyTexture(), side: THREE.BackSide, depthWrite: false, fog: false }));
   const daySky = (sky.material as THREE.MeshBasicMaterial).map;
@@ -205,8 +220,8 @@ export async function buildWorld(map: MuseumMap, onProgress?: (label: string) =>
   }
   const reachedOtherwise = (room: RoomId, other: RoomId) => chained.get(room)!.has(other);
 
-  return {
-    scene, rooms, collider, colliderMesh, sky,
+  const world: World = {
+    scene, rooms, collider, colliderMesh, sky, park, outdoors: true,
     collapse(tag) { if (collapsed.has(tag)) return true; const ok = apply(tag, false); if (ok) collapsed.add(tag); return ok; },
     restore(tag) { if (!collapsed.has(tag)) return; apply(tag, true); collapsed.delete(tag); },
     setAtmosphere(a) {
@@ -221,7 +236,8 @@ export async function buildWorld(map: MuseumMap, onProgress?: (label: string) =>
       shaftMat.opacity = sunset ? 0.2 : 0.32;
     },
     cull(pos) {
-      const room = roomAt(map, pos.x, pos.y - 1.2, pos.z)?.id ?? lastRoom ?? 'exterior';
+      const inRoom = roomAt(map, pos.x, pos.y - 1.2, pos.z)?.id;
+      const room = inRoom ?? (park?.data.covers(pos.x, pos.z) ? PARK_ROOM : lastRoom ?? 'exterior');
       lastRoom = room;
       const visible = new Set(vis.get(room) ?? []);
       // A neighbour joined only by doorways high above you (the upstairs galleries off the
@@ -236,6 +252,9 @@ export async function buildWorld(map: MuseumMap, onProgress?: (label: string) =>
       if (EXTERIOR_VISIBLE_FROM.has(room)) visible.add('exterior');
       for (const [id, g] of rooms) g.visible = visible.has(id);
       sky.visible = visible.has('exterior') || room === 'northCourt' || room === 'southCourt';
+      const parkVisible = !!park && PARK_VISIBLE_FROM.has(room);
+      if (park) { park.group.visible = parkVisible; if (parkVisible) park.update(pos); }
+      world.outdoors = sky.visible;
       return [...visible];
     },
     update(dt, t, camera) {
@@ -243,4 +262,5 @@ export async function buildWorld(map: MuseumMap, onProgress?: (label: string) =>
       if (rooms.get('exterior')?.visible) exteriorDyn?.update(dt, t);
     },
   };
+  return world;
 }

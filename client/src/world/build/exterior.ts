@@ -69,10 +69,7 @@ export function buildExterior(r: Room, map: MuseumMap): { group: THREE.Group; co
   far('plain', 61.8, -2.75, -200, 62.1, -2.4, 200, { tint: 0x8d8a84 });
   for (let z = -200; z < 200; z += 6) far('plain', 68.9, -2.6, z, 69.1, -2.59, z + 3, { tint: 0xd8b23a, gain: 1.4 });
   for (let z = -6; z <= 6; z += 1.2) far('plain', 62.5, -2.6, z, 75.5, -2.59, z + 0.6, { tint: 0xeeeeee, gain: 1.2 });
-  // Park lawns behind the glass courts.
-  far('foliage', -100, -0.3, -160, 39, -0.05, BUILDING.z0 - 0.5, { tint: 0x7fa060 });
-  far('foliage', -100, -0.3, BUILDING.z1 + 0.5, 39, -0.05, 160, { tint: 0x7fa060 });
-  far('foliage', -160, -0.3, -160, BUILDING.x0 - 0.5, -0.05, 160, { tint: 0x7fa060 });
+  // The park around the building is Central Park itself (world/park), built from map data.
 
   // ── Terrace, front steps, cheeks, fountains, cart.
   buildPlatforms(sink, map, r.id, 'stone', 0xe3dccf, 'stone', 0xe3dccf);
@@ -136,22 +133,34 @@ export function buildExterior(r: Room, map: MuseumMap): { group: THREE.Group; co
   sink.box('stone', 39.5, 17.4, -15, 40.1, 23, 15, { tint: 0xeae0cd });
   sink.add('stone', moulding(PROFILES.cornice, 30, 1.2), faceAt(40.1, 22.2, 15), { tint: 0xf4ecdc });
 
-  // ── Fence colliders (invisible) around the walkable plaza.
+  // ── Kerb fence (invisible) along Fifth Avenue: walk the park-side sidewalk north and
+  // south into Central Park, but not into the traffic.
   const f = map.exteriorFence;
-  sink.collideBox(f.x1, -3, f.z0, f.x1 + 0.3, 3, f.z1);
-  sink.collideBox(f.x0, -3, f.z0 - 0.3, f.x1, 3, f.z0);
-  sink.collideBox(f.x0, -3, f.z1, f.x1, 3, f.z1 + 0.3);
-  // Low hedges marking the fence line.
-  sink.box('foliage', f.x0 + 14, -2.4, f.z0 - 0.6, f.x1, -1.6, f.z0, { tint: 0x8fb070 });
-  sink.box('foliage', f.x0 + 14, -2.4, f.z1, f.x1, -1.6, f.z1 + 0.6, { tint: 0x8fb070 });
+  sink.collideBox(f.x1, -3, -200, f.x1 + 0.3, 3, 200);
+
+  // ── Outside skin on the park-facing sides (room walls are drawn from inside only).
+  // Faces point outward, so from inside the courts they're back faces and you still see out.
+  const skinWall = (ax: number, az: number, bx: number, bz: number, h: number, mat: 'stone' | 'plain', tint: number) => {
+    const len = Math.hypot(bx - ax, bz - az);
+    const g = new THREE.PlaneGeometry(len, h + 0.5);
+    g.translate(0, (h + 0.5) / 2 - 0.5, 0);
+    g.rotateY(Math.atan2(-(bz - az), bx - ax) + Math.PI);
+    g.translate((ax + bx) / 2, -0.3, (az + bz) / 2);
+    sink.add(mat, g, undefined, { tint });
+  };
+  const B = BUILDING;
+  skinWall(B.x0 - 0.3, B.z1, B.x0 - 0.3, B.z0, 20, 'stone', 0xe6dccb);        // west, facing the park
+  skinWall(B.x0, B.z0 - 0.3, B.x1, B.z0 - 0.3, 22, 'plain', 0x3d4955);        // north glass court
+  skinWall(B.x1, B.z1 + 0.3, B.x0, B.z1 + 0.3, 22, 'plain', 0x3d4955);        // south glass court
+  for (let x = B.x0 + 3; x < B.x1; x += 3) {                                    // mullions on the glass
+    sink.box('plain', x - 0.08, -0.3, B.z0 - 0.45, x + 0.08, 21.7, B.z0 - 0.3, { tint: 0xc9c4b8 });
+    sink.box('plain', x - 0.08, -0.3, B.z1 + 0.3, x + 0.08, 21.7, B.z1 + 0.45, { tint: 0xc9c4b8 });
+  }
 
   // ── Street furniture: trees, lamps.
   const tr = (x: number, z: number, h: number) => { const t = tree(h); sink.add('wood', t.trunk, M(x, -2.4, z), { tint: 0x5a4030 }); sink.add('foliage', t.canopy, M(x, -2.4, z), { tint: 0xa8c27e }); };
   for (let z = -56; z <= 56; z += 8) if (Math.abs(z) > 20) tr(59.5, z, 8 + rand() * 2);
   for (let z = -190; z <= 190; z += 10) tr(79, z, 9 + rand() * 2);
-  // Central Park: trees beyond the park-side wall and outside both glass courts.
-  for (let z = -150; z <= 150; z += 9) for (let k = 0; k < 2; k++) tr(BUILDING.x0 - 6 - rand() * 50, z + rand() * 4, 9 + rand() * 6);
-  for (let x = BUILDING.x0 + 4; x < 36; x += 9) { tr(x + rand() * 3, BUILDING.z0 - 6 - rand() * 14, 10 + rand() * 5); tr(x + rand() * 3, BUILDING.z1 + 6 + rand() * 14, 10 + rand() * 5); }
   for (const z of [-34, -20, 20, 34]) {
     sink.box('plain', 58.9, -2.4, z - 0.07, 59.05, 2.4, z + 0.07, { tint: 0x2c2f2c });
     const globe = new THREE.SphereGeometry(0.28, 8, 6);
@@ -172,11 +181,6 @@ export function buildExterior(r: Room, map: MuseumMap): { group: THREE.Group; co
   for (let i = 0; i < 70; i++) {
     const x = 170 + rand() * 150, z = -260 + rand() * 520, w = 12 + rand() * 25, h = 40 + rand() ** 2 * 170;
     far('plain', x, -2.4, z, x + w, h, z + w * (0.6 + rand()), { tint: 0xa7b3c2 });
-  }
-  // Park-side skyline beyond the lawns (west).
-  for (let i = 0; i < 40; i++) {
-    const x = -260 - rand() * 120, z = -260 + rand() * 520, w = 15 + rand() * 25, h = 50 + rand() ** 2 * 140;
-    far('plain', x, -2.4, z, x + w, h, z + w, { tint: 0xb3bdca });
   }
 
   const light: RoomLight = {

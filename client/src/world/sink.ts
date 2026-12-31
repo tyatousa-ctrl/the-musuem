@@ -11,7 +11,7 @@ import { applySurface } from './surface';
 
 export type MatKey =
   | 'stone' | 'plaster' | 'marble' | 'terrazzo' | 'damask' | 'sandstone' | 'block' | 'concrete'
-  | 'wood' | 'parquet' | 'asphalt' | 'facade' | 'foliage' | 'bone' | 'plain' | 'glass' | 'emissive' | 'water'
+  | 'wood' | 'parquet' | 'asphalt' | 'facade' | 'foliage' | 'bone' | 'turf' | 'plain' | 'glass' | 'emissive' | 'water'
   | `canvas${number}` | 'labels';
 
 interface MatSpec { tex?: TexKey; metres?: number; transparent?: boolean; opacity?: number; unbaked?: boolean; keepUV?: boolean; side?: THREE.Side; additive?: boolean }
@@ -31,6 +31,7 @@ const SPECS: Record<string, MatSpec> = {
   facade: { tex: 'facade', metres: 12 },
   foliage: { tex: 'foliage', metres: 2 },
   bone: { tex: 'bone', metres: 1 },
+  turf: { tex: 'turf', metres: 1.5 },
   plain: {},
   glass: { transparent: true, opacity: 0.16, side: THREE.DoubleSide },
   emissive: { unbaked: true },
